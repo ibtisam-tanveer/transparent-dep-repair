@@ -1,0 +1,8 @@
+repository,clone_url,notebook_path,error_type,error_message,category,tier,python_version,repository_id,revision
+astropy/regions,pinned:15393a984d1bd93333805b4f0a9277e3e1ed7929:https://github.com/astropy/regions.git,envbench_check.py,,,A,confirmed,,22,15393a984d1bd93333805b4f0a9277e3e1ed7929
+fonttools/fontbakery,pinned:a5177215f7c8e168416771637af17ae8935f273f:https://github.com/fonttools/fontbakery.git,envbench_check.py,,,A,confirmed,,104,a5177215f7c8e168416771637af17ae8935f273f
+johnsnowlabs/nlu,pinned:506860e546076b353969b5a3216c05d080ad923e:https://github.com/johnsnowlabs/nlu.git,envbench_check.py,,,A,confirmed,,145,506860e546076b353969b5a3216c05d080ad923e
+microsoft/torchgeo,pinned:f2e17887c9f1ec32968fda21fbdcc049164ee70c:https://github.com/microsoft/torchgeo.git,envbench_check.py,,,A,confirmed,,184,f2e17887c9f1ec32968fda21fbdcc049164ee70c
+naomiproject/naomi,pinned:f0984bd57dd0adf3a379116f46316bd62bad2ace:https://github.com/naomiproject/naomi.git,envbench_check.py,,,A,confirmed,,195,f0984bd57dd0adf3a379116f46316bd62bad2ace
+skrub-data/skrub,pinned:0d69d97129aa638167e1e721686acb066daed007:https://github.com/skrub-data/skrub.git,envbench_check.py,,,A,confirmed,,277,0d69d97129aa638167e1e721686acb066daed007
+theislab/cellrank,pinned:6074913214f087301dd49bd9ef581c20ec56e759:https://github.com/theislab/cellrank.git,envbench_check.py,,,A,confirmed,,295,6074913214f087301dd49bd9ef581c20ec56e759

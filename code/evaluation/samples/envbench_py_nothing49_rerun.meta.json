@@ -1,0 +1,11 @@
+{
+  "what": "the part-A re-run list: the 49 minus the repositories whose cause is already diagnosed",
+  "not_re_run": {
+    "ciscotestautomation/genieparser": "pyright cannot finish on this size under emulation (up to ~3 h 20 min per attempt)",
+    "skrub-data/skrub": "its own Binder postBuild script deletes the working directory (deterministic)"
+  },
+  "repositories": 47,
+  "list_sha256": "42268cf3d9b525e3eadfe2d71728346bde1e5debfd0e0000c6e85243abbe3652",
+  "csv": "evaluation/samples/envbench_py_nothing49_rerun.csv",
+  "full_list_sha256": "3e204dc13b28a5c84a0ea8d962a92ecaa7cf226585dd9d1071f46eeb964113ec"
+}

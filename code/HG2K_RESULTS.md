@@ -208,8 +208,11 @@ notebooks remain the primary evaluation for those.
 The scope profile is also different. These gists were curated because they fail on an import, so in this dataset almost
 every failure is in principle in scope; yet the tool ends on a non-import cause for 24.8 % (syntax) plus 17.5 % (other
 runtime) of them once the imports are resolved. In the GigaScience pilot, by contrast, roughly two thirds of the
-examined failures were not package problems at all. The "two thirds out of scope" finding is therefore a property of
-scientific notebooks, not of dependency repair in general. That contrast is itself a result.
+examined failures were not package problems at all. However, because HG2.9K was curated to fail on imports, it cannot show
+the natural rate of out-of-scope failures, so it cannot prove that the two-thirds figure is specific to scientific notebooks.
+What it does show is that non-dependency walls appear even in simple single-file scripts once imports are resolved — so the
+out-of-scope problem may be general rather than notebook-specific. We flag this as an open question rather than a settled
+result, pending discussion with the supervisor.
 
 ## 8. Comparison with prior work
 

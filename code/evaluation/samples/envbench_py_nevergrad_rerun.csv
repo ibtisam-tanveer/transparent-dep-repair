@@ -1,0 +1,2 @@
+repository,clone_url,notebook_path,error_type,error_message,category,tier,python_version,repository_id,revision
+facebookresearch/nevergrad,pinned:c23f20406d9223afbe253f9807ca7e8ba993a1ac:https://github.com/facebookresearch/nevergrad.git,envbench_check.py,,,A,confirmed,,94,c23f20406d9223afbe253f9807ca7e8ba993a1ac

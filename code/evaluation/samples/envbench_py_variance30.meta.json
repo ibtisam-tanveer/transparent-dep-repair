@@ -1,0 +1,71 @@
+{
+  "what": "seeded stratified sample for the three-run variance part (NOT a random sample of the 329)",
+  "seed": 42,
+  "plan": [
+    [
+      "large",
+      3
+    ],
+    [
+      "nothing",
+      6
+    ],
+    [
+      "near_miss",
+      7
+    ],
+    [
+      "repaired",
+      8
+    ],
+    [
+      "other_failure",
+      6
+    ]
+  ],
+  "strata": {
+    "Quantum-Accelerators/quacc": "nothing",
+    "automl/neps": "other_failure",
+    "basxsoftwareassociation/basxconnect": "repaired",
+    "diefenbach/django-lfs": "other_failure",
+    "dlubal-software/rfem_python_client": "repaired",
+    "elifesciences/elife-bot": "nothing",
+    "ethereum/py-evm": "other_failure",
+    "fillll/reddit2telegram": "nothing",
+    "gazzolalab/miv-os": "near_miss",
+    "google-deepmind/acme": "nothing",
+    "hazyresearch/meerkat": "nothing",
+    "injectivelabs/sdk-python": "other_failure",
+    "jacebrowning/memegen": "repaired",
+    "juju/python-libjuju": "repaired",
+    "kevinmusgrave/pytorch-metric-learning": "near_miss",
+    "langchain-ai/langgraph": "repaired",
+    "lmcinnes/umap": "near_miss",
+    "menpo/menpo": "large",
+    "microsoftgraph/msgraph-sdk-python-core": "near_miss",
+    "mopidy/mopidy": "repaired",
+    "oarriaga/paz": "large",
+    "psf/pyperf": "near_miss",
+    "pureqml/qmlcore": "nothing",
+    "qiboteam/qibo": "near_miss",
+    "quantumjot/btrack": "near_miss",
+    "rlberry-py/rlberry": "other_failure",
+    "rollbar/pyrollbar": "large",
+    "smarr/rebench": "other_failure",
+    "tefra/xsdata": "repaired",
+    "uploadcare/pyuploadcare": "repaired"
+  },
+  "shortfall": {},
+  "max_main_run_seconds": 1800,
+  "excluded_known_limits": [
+    "ciscotestautomation/genieparser",
+    "johnsnowlabs/nlu",
+    "nschloe/meshio",
+    "skrub-data/skrub",
+    "theislab/cellrank"
+  ],
+  "repositories": 30,
+  "list_sha256": "ed0f90b1693fb0719e73b08fc1495ba1cedf2c6711812cf6e92951b38c49cd21",
+  "csv": "evaluation/samples/envbench_py_variance30.csv",
+  "full_list_sha256": "3e204dc13b28a5c84a0ea8d962a92ecaa7cf226585dd9d1071f46eeb964113ec"
+}

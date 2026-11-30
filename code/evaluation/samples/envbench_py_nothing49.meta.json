@@ -1,0 +1,12 @@
+{
+  "what": "main-run repositories on which the tool performed no fix action (attempted, not passed)",
+  "source": "evaluation/results/envbench_py_main.jsonl",
+  "not_re_run": {
+    "ciscotestautomation/genieparser": "pyright cannot finish on this size under emulation (up to ~3 h 20 min per attempt)",
+    "skrub-data/skrub": "its own Binder postBuild script deletes the working directory (deterministic)"
+  },
+  "repositories": 49,
+  "list_sha256": "18a6191dee9c29894b977626cf7af2bc5c67c4df76ae56c00c5bc2d2f803af14",
+  "csv": "evaluation/samples/envbench_py_nothing49.csv",
+  "full_list_sha256": "3e204dc13b28a5c84a0ea8d962a92ecaa7cf226585dd9d1071f46eeb964113ec"
+}

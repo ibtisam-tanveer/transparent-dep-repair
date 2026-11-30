@@ -1,0 +1,2 @@
+repository,clone_url,notebook_path,error_type,error_message,category,tier,python_version,repository_id,revision
+skrub-data/skrub,pinned:0d69d97129aa638167e1e721686acb066daed007:https://github.com/skrub-data/skrub.git,envbench_check.py,,,A,confirmed,,277,0d69d97129aa638167e1e721686acb066daed007
