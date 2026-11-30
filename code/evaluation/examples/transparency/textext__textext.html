@@ -1,0 +1,89 @@
+<!doctype html><meta charset=utf-8><title>Transparency report: textext/textext</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #bbb;padding:.2rem .5rem;text-align:left}code,pre{background:#f2f2f2;padding:.1rem .25rem}pre{padding:.5rem;overflow:auto}</style><h1>Transparency report: <code>textext/textext</code></h1>
+<p>Dataset: <strong>envbench</strong>. Source: recorded result row only; nothing was re-run.</p>
+<h2>A. Summary</h2>
+<ul>
+<li><strong>Result:</strong> passed - repaired by the tool.</li>
+<li><strong>Success definition:</strong> EnvBench&#x27;s own rule, scored in the environment the tool built: pyright reports zero <code>reportMissingImports</code> diagnostics.</li>
+<li><strong>Missing-import diagnostics:</strong> 17 at the start, 0 at the end.</li>
+<li><strong>Fix actions recorded:</strong> 6</li>
+<li><strong>Grounding (axis 1):</strong> 1 model-proposed, 5 registry-grounded</li>
+<li><strong>Verification (axis 2):</strong> 5 verified, 1 unverified</li>
+<li><strong>Confidence labels:</strong> 1 medium, 1 medium-high, 4 high</li>
+<li><strong>Weakest link (lowest confidence):</strong> action 5, <code>install_package gi</code> - metadata_grounded x unverified -&gt; <strong>medium</strong>.</li>
+<li><strong>Accepted fix (last verified action, as in <code>analyze_results.py</code>):</strong> action 6, <code>install_package PyGObject==3.47.0.dev0</code>, confidence medium-high.</li>
+</ul>
+<h2>B. Fix actions</h2>
+<h4>Action 1: <code>install_package Pillow==10.2.0</code></h4>
+<ul>
+<li><strong>Grounding:</strong> registry-grounded - the package name was confirmed to exist on PyPI by a registry lookup earlier in the run.</li>
+<li><strong>Verification:</strong> verified - the project&#x27;s check passed after this action (together with the others pending at that moment).</li>
+<li><strong>Confidence:</strong> high  (grounding x verification)</li>
+<li><strong>Flag:</strong> no flag</li>
+<li><strong>Version source recorded:</strong> <code>era_capped</code></li>
+<li><strong>Reason recorded:</strong> none in the result row (the model&#x27;s own wording is in the transcript, which this report does not read).</li>
+</ul>
+<h4>Action 2: <code>install_package lxml==5.1.0</code></h4>
+<ul>
+<li><strong>Grounding:</strong> registry-grounded - the package name was confirmed to exist on PyPI by a registry lookup earlier in the run.</li>
+<li><strong>Verification:</strong> verified - the project&#x27;s check passed after this action (together with the others pending at that moment).</li>
+<li><strong>Confidence:</strong> high  (grounding x verification)</li>
+<li><strong>Flag:</strong> no flag</li>
+<li><strong>Version source recorded:</strong> <code>era_capped</code></li>
+<li><strong>Reason recorded:</strong> none in the result row (the model&#x27;s own wording is in the transcript, which this report does not read).</li>
+</ul>
+<h4>Action 3: <code>install_package pytest==8.0.1</code></h4>
+<ul>
+<li><strong>Grounding:</strong> registry-grounded - the package name was confirmed to exist on PyPI by a registry lookup earlier in the run.</li>
+<li><strong>Verification:</strong> verified - the project&#x27;s check passed after this action (together with the others pending at that moment).</li>
+<li><strong>Confidence:</strong> high  (grounding x verification)</li>
+<li><strong>Flag:</strong> no flag</li>
+<li><strong>Version source recorded:</strong> <code>era_capped</code></li>
+<li><strong>Reason recorded:</strong> none in the result row (the model&#x27;s own wording is in the transcript, which this report does not read).</li>
+</ul>
+<h4>Action 4: <code>install_package inkex==1.3.0</code></h4>
+<ul>
+<li><strong>Grounding:</strong> registry-grounded - the package name was confirmed to exist on PyPI by a registry lookup earlier in the run.</li>
+<li><strong>Verification:</strong> verified - the project&#x27;s check passed after this action (together with the others pending at that moment).</li>
+<li><strong>Confidence:</strong> high  (grounding x verification)</li>
+<li><strong>Flag:</strong> no flag</li>
+<li><strong>Version source recorded:</strong> <code>era_capped</code></li>
+<li><strong>Lever recorded:</strong> <code>conda_fallback</code></li>
+<li><strong>Detail recorded:</strong> pip build failed -&gt; conda: specs=[&#x27;inkex&#x27;] ok=True </li>
+</ul>
+<h4>Action 5: <code>install_package gi</code></h4>
+<ul>
+<li><strong>Grounding:</strong> registry-grounded - the package name was confirmed to exist on PyPI by a registry lookup earlier in the run.</li>
+<li><strong>Verification:</strong> unverified - no passing check followed this action.</li>
+<li><strong>Confidence:</strong> medium  (grounding x verification)</li>
+<li><strong>Flag:</strong> be aware (unverified)</li>
+<li><strong>Version source recorded:</strong> <code>unconstrained</code></li>
+<li><strong>Reason recorded:</strong> none in the result row (the model&#x27;s own wording is in the transcript, which this report does not read).</li>
+</ul>
+<h4>Action 6: <code>install_package PyGObject==3.47.0.dev0</code></h4>
+<ul>
+<li><strong>Grounding:</strong> model-proposed - the package name was not confirmed by a registry lookup earlier in the run.</li>
+<li><strong>Verification:</strong> verified - the project&#x27;s check passed after this action (together with the others pending at that moment).</li>
+<li><strong>Confidence:</strong> medium-high  (grounding x verification)</li>
+<li><strong>Flag:</strong> be aware (model-proposed)</li>
+<li><strong>Version source recorded:</strong> <code>era_capped</code></li>
+<li><strong>Lever recorded:</strong> <code>conda_fallback</code></li>
+<li><strong>Detail recorded:</strong> pip build failed -&gt; conda: specs=[&#x27;pygobject&#x27;] ok=True </li>
+</ul>
+<h2>C. What to check</h2>
+<p><strong>Definitely check (0)</strong></p>
+<p>None.</p>
+<p><strong>Be aware (2)</strong></p>
+<table><tr><th>#</th><th>Action</th><th>Grounding</th><th>Verification</th><th>Confidence</th><th>Why flagged</th></tr><tr><td>5</td><td><code>install_package gi</code></td><td>metadata_grounded</td><td>unverified</td><td>medium</td><td>unverified</td></tr><tr><td>6</td><td><code>install_package PyGObject==3.47.0.dev0</code></td><td>llm_proposed</td><td>verified</td><td>medium-high</td><td>model-proposed</td></tr></table>
+<p>4 action(s) at confidence high are not listed.</p>
+<hr>
+<h3>How to read this report</h3>
+<p>Each action has two recorded axes - <strong>grounding</strong> (registry-backed or the model&#x27;s own proposal) and <strong>verification</strong> (a passing check followed it, or not). The confidence label is derived from them:</p>
+<table><tr><th>grounding</th><th>verification</th><th>confidence label</th></tr><tr><td>registry-grounded</td><td>verified</td><td>high</td></tr><tr><td>registry-grounded</td><td>unverified</td><td>medium</td></tr><tr><td>model-proposed</td><td>verified</td><td>medium-high</td></tr><tr><td>model-proposed</td><td>unverified</td><td>low</td></tr></table>
+<p><code>verified</code> is set by the agent loop when the project&#x27;s check (<code>run_target</code>, <code>verify</code>, or the downgrade search) passes after the action; every environment-changing action made since the last <code>verify</code> call is then marked verified together. It does not say that this particular action was the one needed, and <code>unverified</code> does not say the action was wrong: it means no passing check followed it. <code>verified</code> can only be set when a check passes, so in a project that did not finish nothing is verified (<code>repair_tool/agent.py</code>, lines 616-650).</p>
+<p>The label is a fixed table over the two recorded axes (<code>_CONFIDENCE</code> in <code>repair_tool/agent.py</code>). It is a structured, provenance-based confidence, not a calibrated probability: it has not been tested against the actual correctness of fixes.</p>
+<p>Flags:</p>
+<ul>
+<li><strong>definitely check</strong>: confidence <code>low</code> (model-proposed and unverified), or any axis <code>unknown</code> (the label cannot be assessed).</li>
+<li><strong>be aware</strong>: confidence <code>medium</code> (registry-grounded, but no passing check followed it) or <code>medium-high</code> (verified, but it is the model&#x27;s own proposal).</li>
+<li><strong>no flag</strong>: confidence <code>high</code> (registry-grounded and verified).</li>
+</ul>
