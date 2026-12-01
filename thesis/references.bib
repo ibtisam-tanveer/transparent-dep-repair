@@ -38,7 +38,8 @@
 }
 
 % The tool is called PyEGo in the paper (as in the task description); only the title is shown by Crossref.
-% 2026-12-01: venue, pages and date re-confirmed by Crossref (Proc. 44th ICSE, pp. 1245-1256, 21 May 2022). The paper text (ACM page 403, no open PDF on Semantic Scholar) could NOT be re-read: the figures 1,334 (46.14%), pipreqs 297, DockerizeMe 888 stay as checked in the earlier pass. TODO verify against the paper when it can be opened (e.g. TU Chemnitz network).
+% 2026-12-01: venue, pages and date confirmed by Crossref (Proc. 44th ICSE, pp. 1245-1256, 21 May 2022) and by the paper's own header/footer (ICSE '22, May 21-29, 2022, Pittsburgh).
+% VERIFIED 2026-12-01 in the published paper (author's PDF copy 3510003.3510127.pdf): Table 4 (p. 1253), HG2.9k block: PyEGo 46.14% (1334/2891), pipreqs 10.27% (297/2891), DockerizeMe 30.72% (888/2891); Sec. 5.2 (p. 1252): 1,334 of 2,891 gists, Python 3.9 for 765, 2.7 for 528, 3.8 for 41; Sec. 5.3 (p. 1253): DockerizeMe re-run gives 888 instead of 892 because packages were removed from PyPI; success = no ImportError (Sec. 5.1.2).
 @inproceedings{ye2022pyego,
   author    = {Ye, Hongjie and Chen, Wei and Dou, Wensheng and Wu, Guoquan and Wei, Jun},
   title     = {Knowledge-based environment dependency inference for {Python} programs},

@@ -221,9 +221,9 @@ All prior numbers are on the same 2,891 gists and come from the papers; none was
 | Tool | Fixed | Rate | Source and criterion |
 |---|---|---|---|
 | DockerizeMe (own paper) | 892 / 2,891 | 30.85 % | Horton & Parnin, ICSE 2019, Sec. VII-B1: "an additional 892 gists (31 %) executed without experiencing Python's ImportError"; clean Python 2.7.14; installation failures ignored |
-| DockerizeMe (PyEGo's re-run) | 888 / 2,891 | 30.72 % | Ye et al., ICSE 2022, Table 4; Python 2.7; 888 not 892 because some packages left PyPI |
-| pipreqs (PyEGo's run) | 297 / 2,891 | 10.27 % | Ye et al., ICSE 2022, Table 4 |
-| PyEGo (own paper) | 1,334 / 2,891 | 46.14 % | Ye et al., ICSE 2022, Sec. 5.2 / Table 4; "no longer experiences ImportErrors"; Python 2.7 for 528, 3.9 for 765, 3.8 for 41 of the 1,334 |
+| DockerizeMe (PyEGo's re-run) | 888 / 2,891 | 30.72 % | Ye et al., ICSE 2022, Table 4 (p. 1253) and Sec. 5.3; Python 2.7; 888 not 892 because some packages left PyPI (verified 2026-12-01) |
+| pipreqs (PyEGo's run) | 297 / 2,891 | 10.27 % | Ye et al., ICSE 2022, Table 4 (p. 1253), Python 2.7 (verified 2026-12-01) |
+| PyEGo (own paper) | 1,334 / 2,891 | 46.14 % | Ye et al., ICSE 2022, Sec. 5.2 (p. 1252) / Table 4 (p. 1253), verified 2026-12-01; "no longer experiences ImportErrors"; Python 2.7 for 528, 3.9 for 765, 3.8 for 41 of the 1,334 |
 | PyEGo (PLLM's re-run) | 1,302 / 2,891 | 45.04 % | Bartlett et al., arXiv:2501.16191v2, Table III |
 | ReadPyE (as measured by PLLM) | 1,365 / 2,891 | 47.22 % | same table; KG0, Python modules only. **ReadPyE's own figure: still `TODO verify`** (Cheng et al., TSE 2024 not accessible, see §10). The rates of the rows measured by PLLM are my division by 2,891; PLLM's Table III prints counts only |
 | PLLM, 10 runs aggregated | 1,583 / 2,891 | 54.76 % | same table; Gemma2-9B with RAG; "executed PLLM 10 times, aggregating the data"; success = no ImportError / ModuleNotFoundError / AttributeError / SyntaxError |
@@ -309,9 +309,20 @@ could not be text-extracted here; Crossref for venues):
   states no venue. Cite as a workshop paper (AgenticSE @ ASE 2025).
 - **PLLM Sec. VII (hybrid statement): verified**: "prompt-based and knowledge-based techniques offer complementary strengths" and
   the plan to "investigate hybrid architectures that combine prompt-based inference with knowledge graph approaches".
-- **PyEGo (ICSE 2022): not re-confirmed.** The ACM page returns 403 and Semantic Scholar lists no open PDF, so 1,334 / 46.14 %, pipreqs
-  297, DockerizeMe-888 and the 528/765/41 interpreter split are **still carried from the earlier pass** and could not be re-read
-  against the paper today. Crossref confirms only the venue data (Proc. 44th ICSE, pp. 1245–1256, 21 May 2022).
+- **PyEGo (ICSE 2022): verified (source: the author's copy of the published paper, `3510003.3510127.pdf`, read 2026-12-01; text
+  extracted with macOS PDFKit; no number changed).** The earlier flag "not re-confirmed" is closed. Exact locations:
+  - **Table 4** (p. 1253, "Dependency inference results of PyEGo and two state-of-the-art approaches", block HG2.9k, columns
+    ACC / ADP / ATP / AT): "PyEGo 46.14% (1334/2891)", "pipreqs 10.27% (297/2891)", "DockerizeMe 30.72% (888/2891)".
+  - **Sec. 5.2, RQ3 (p. 1252):** "PyEGo successfully infers dependencies for 1,334 out of 2,891 (46.14%) gists in HG2.9K"; "Among the
+    1,334 gists, PyEGo infers Python 3.9 for 765 gists, Python 2.7 for 528 gists, and Python 3.8 for 41 gists" (765 + 528 + 41 = 1,334).
+    The success criterion is Sec. 5.1.2: "an inference is considered successful only if the program does not encounter ImportErrors
+    anymore". The abstract (Sec. 1) also gives 46.14 %.
+  - **Sec. 5.3, RQ4 (p. 1253):** pipreqs and DockerizeMe "do not consider Python versions", so they are configured with Python 2.7 for
+    HG2.9k; "our replicated evaluation on DockerizeMe with HG2.9K is slightly different from the original, i.e., it successfully infers
+    dependencies for 888 instead of 892 gists. The reason is that some packages that DockerizeMe records have been removed from PyPI".
+  - **Citation detail corrected, not a number:** the 888 and its explanation are in **Sec. 5.3** (RQ4), and the table is on p. 1253;
+    the earlier note "Table 4 and Sec. 5.2" for 888 and pipreqs should read "Table 4 (Sec. 5.3 for the 888)". Venue and pages are as
+    printed: ICSE '22, May 21–29, 2022, Pittsburgh, pp. 1245–1256.
 
 Still open:
 
