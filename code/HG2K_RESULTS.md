@@ -225,7 +225,7 @@ All prior numbers are on the same 2,891 gists and come from the papers; none was
 | pipreqs (PyEGo's run) | 297 / 2,891 | 10.27 % | Ye et al., ICSE 2022, Table 4 |
 | PyEGo (own paper) | 1,334 / 2,891 | 46.14 % | Ye et al., ICSE 2022, Sec. 5.2 / Table 4; "no longer experiences ImportErrors"; Python 2.7 for 528, 3.9 for 765, 3.8 for 41 of the 1,334 |
 | PyEGo (PLLM's re-run) | 1,302 / 2,891 | 45.04 % | Bartlett et al., arXiv:2501.16191v2, Table III |
-| ReadPyE (as measured by PLLM) | 1,365 / 2,891 | 47.22 % | same table; KG0, Python modules only. **ReadPyE's own figure: `TODO verify`** (Cheng et al., TSE 2024 was not accessible) |
+| ReadPyE (as measured by PLLM) | 1,365 / 2,891 | 47.22 % | same table; KG0, Python modules only. **ReadPyE's own figure: still `TODO verify`** (Cheng et al., TSE 2024 not accessible, see §10). The rates of the rows measured by PLLM are my division by 2,891; PLLM's Table III prints counts only |
 | PLLM, 10 runs aggregated | 1,583 / 2,891 | 54.76 % | same table; Gemma2-9B with RAG; "executed PLLM 10 times, aggregating the data"; success = no ImportError / ModuleNotFoundError / AttributeError / SyntaxError |
 | PLLM, one run | about 1,440 / 2,891 | about 49.8 % | Bartlett et al., Sec. V-A, "~1,440 fixes" (approximate, as stated by the authors) |
 | **This tool**, import-resolved | 132 / 400 | **33.0 %** (CI 28.6–37.8 %) | this run, random sample |
@@ -280,19 +280,55 @@ All prior numbers are on the same 2,891 gists and come from the papers; none was
 
 ## 10. For the author: what to verify, and what is still `TODO verify`
 
-Numbers checked against the papers during this task: DockerizeMe 892 (31 %) (Sec. VII-B1); PyEGo 1,334 (46.14 %), pipreqs
-297, DockerizeMe 888 (Table 4 and Sec. 5.2); PLLM 1,583 / ReadPyE 1,365 / PyEGo 1,302 (Table III), the 10-run aggregation
+Numbers checked against the papers during this task (earlier pass): DockerizeMe 892 (31 %) (Sec. VII-B1); PyEGo 1,334 (46.14 %),
+pipreqs 297, DockerizeMe 888 (Table 4 and Sec. 5.2); PLLM 1,583 / ReadPyE 1,365 / PyEGo 1,302 (Table III), the 10-run aggregation
 and the "~1,440" single run.
+
+**Verification pass 2026-12-01** (arXiv HTML text of PLLM v2 and the ar5iv text of DockerizeMe, read through a page reader; the PDFs
+could not be text-extracted here; Crossref for venues):
+
+- **PLLM, Table III** (Sec. V-A; caption "Number successful and unsuccessful fixes produced by PLLM, PyEGo and ReadPyE…"; columns
+  "# Fixed | # Unfixed | Fix Time (IQR)"): **verified** PLLM 1583 / 1308, ReadPyE 1365 / 1526, PyEGo 1302 / 1589, and no other rows. **Correction:
+  the table has no percentage column and no DockerizeMe row.** The rates 54.76 %, 47.22 % and 45.04 % in the §8 table are my division by
+  2,891, not figures printed by PLLM.
+- **PLLM "about 1,440" single run: verified**, Sec. V-A: "A single run achieves ∼1,440 fixes, with additional runs uncovering more
+  unique solutions due to LLM stochasticity."
+- **PLLM "10 runs aggregated": partly verified.** Sec. IV-D: "we executed PLLM 10 times, aggregating the data to understand the full
+  extent of fixes", and the baselines "only required a single run". The text I read does not say in so many words that Table III's
+  1,583 is that aggregate; I take it to be (1,583 is above the single-run ~1,440, and Sec. V-B speaks of "a total of 1583 successful
+  fixes"), but that is an inference. The paper is also not consistent about run counts: Sec. IV-B and IV-D mention five runs per LLM
+  for the RQ1 comparison, and Sec. IV-D / Fig. 2 ten runs for the Gemma2-9B aggregate.
+- **DockerizeMe 892 (31 %): verified** (ar5iv text, Sec. VII-B1): "an additional 892 gists (31%) executed without experiencing
+  Python's ImportError", relative to "a total of 2,891 Python gists from HG2.9k"; Sec. VII-A: "pip in a clean Python 2.7.14",
+  "Installation failures encountered while evaluating a gist were ignored", "a gist [is] fixed … if its exit status is anything other
+  than ImportError". 892/2,891 = 30.85 % is my division. **Venue:** the arXiv copy prints none; the venue ICSE 2019 comes from
+  Crossref (DOI 10.1109/icse.2019.00047, "2019 IEEE/ACM 41st International Conference on Software Engineering (ICSE)", pp. 328–338,
+  May 2019), not from the paper text.
+- **PLLM venue: verified outside the paper text.** arXiv abstract page, Comments field: "Pre-print - Accepted at the first annual
+  workshop on Agentic Software Engineering (AgenticSE) co-located with ASE'25" (v2, 16 Oct 2025; no journal reference). The paper body
+  states no venue. Cite as a workshop paper (AgenticSE @ ASE 2025).
+- **PLLM Sec. VII (hybrid statement): verified**: "prompt-based and knowledge-based techniques offer complementary strengths" and
+  the plan to "investigate hybrid architectures that combine prompt-based inference with knowledge graph approaches".
+- **PyEGo (ICSE 2022): not re-confirmed.** The ACM page returns 403 and Semantic Scholar lists no open PDF, so 1,334 / 46.14 %, pipreqs
+  297, DockerizeMe-888 and the 528/765/41 interpreter split are **still carried from the earlier pass** and could not be re-read
+  against the paper today. Crossref confirms only the venue data (Proc. 44th ICSE, pp. 1245–1256, 21 May 2022).
 
 Still open:
 
-1. **ReadPyE's own HG2.9K figure.** `TODO verify` against Cheng, Hu and Ma, TSE 50(2), 2024 (DOI 10.1109/TSE.2023.3346474).
-   The IEEE page was not retrievable; only PLLM's measurement of ReadPyE is given, and labelled as such.
-2. **PLLM's venue.** The paper (arXiv:2501.16191v2) does not state one; the existing `references.bib` entry already carries a
-   `TODO verify` for the workshop claim.
-3. **PLLM Sec. VI** (threats to validity; "unresolvable due to module deprecation", "x86 Docker Linux only") has not been read
-   in full by me; do not cite it before reading the section. (2026-11-17: an earlier version of §5 gave PLLM's interpreter range as
-   2.7 to 3.7; that rested on this section and has been replaced by what Sections III-G and IV-C support.)
+1. **ReadPyE's own HG2.9K figure.** `TODO verify` against Cheng, Hu and Ma, TSE 50(2), 2024 (DOI 10.1109/TSE.2023.3346474). **Not
+   reached (2026-12-01):** IEEE Xplore returned empty pages; the code repository (github.com/nju-websoft/ReadPyE) has no results table and
+   no mention of HG2.9K, Gistable or 2,891 in its README, its `experiments/` folder holds only package lists, and the two Figshare
+   result links returned 403 (they might hold the results; open them from a browser). Crossref confirms only volume 50, issue 2, pp.
+   258–279, Feb 2024. Only PLLM's measurement of ReadPyE is given, and labelled as such. A search-result snippet quoted ReadPyE's abstract
+   as solving the exceptions for 79.75 % of single-file snippets, 93 % of projects and 63.34 % of program pairs on "three real-world
+   datasets"; I did not see that abstract myself and it names no dataset, so I do not use it.
+2. **PLLM's venue.** Resolved above (workshop; see the arXiv Comments field).
+3. **PLLM Sec. VI** (threats to validity; "unresolvable due to module deprecation", "x86 Docker Linux only"): a reader returned
+   truncated excerpts on 2026-12-01 that contain both phrases ("The HG2.9K dataset includes some Python programs that are
+   unresolvable due to module deprecation." and "our approach was validated only on x86 Docker Linux machines.", both under
+   Conclusion validity), but I have **not read the section in full myself**; do not cite it before doing so. (2026-11-17: an earlier
+   version of §5 gave PLLM's interpreter range as 2.7 to 3.7; that rested on this section and has been replaced by what Sections III-G
+   and IV-C support.)
 4. Optional cross-check: the PyEGo hard-gist results repository (<https://github.com/PyEGo/exp-gist>) and PLLM's replication package
    (Figshare DOI 10.6084/m9.figshare.29204693) were not opened.
 5. The reading of the missing-module names (§6.4) is by name only.

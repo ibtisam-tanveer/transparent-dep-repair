@@ -26,6 +26,7 @@
   doi     = {10.1093/gigascience/giad113}
 }
 
+% Verified 2026-12-01 in the arXiv:1905.11127 text (via the ar5iv copy), Sec. VII-B1: "an additional 892 gists (31%) executed without experiencing Python's ImportError", out of 2,891 gists from HG2.9k; Sec. VII-A: clean Python 2.7.14, installation failures ignored. The arXiv copy prints no venue; ICSE 2019, pp. 328-338 and the DOI are confirmed by Crossref (2019 IEEE/ACM 41st ICSE).
 @inproceedings{horton2019dockerizeme,
   author    = {Horton, Eric and Parnin, Chris},
   title     = {{DockerizeMe}: Automatic Inference of Environment Dependencies for {Python} Code Snippets},
@@ -37,6 +38,7 @@
 }
 
 % The tool is called PyEGo in the paper (as in the task description); only the title is shown by Crossref.
+% 2026-12-01: venue, pages and date re-confirmed by Crossref (Proc. 44th ICSE, pp. 1245-1256, 21 May 2022). The paper text (ACM page 403, no open PDF on Semantic Scholar) could NOT be re-read: the figures 1,334 (46.14%), pipreqs 297, DockerizeMe 888 stay as checked in the earlier pass. TODO verify against the paper when it can be opened (e.g. TU Chemnitz network).
 @inproceedings{ye2022pyego,
   author    = {Ye, Hongjie and Chen, Wei and Dou, Wensheng and Wu, Guoquan and Wei, Jun},
   title     = {Knowledge-based environment dependency inference for {Python} programs},
@@ -61,6 +63,7 @@
 % The tool is called ReadPyE. Mapping verified: the reference list of PLLM (arXiv:2501.16191, ref. [10]) cites exactly this paper for ReadPyE.
 % 2026-11-17: the full text was not accessible (IEEE page empty). The abstract (Semantic Scholar copy) confirms the tool name ReadPyE, the naming-similarity measure, the optimisation formulation and the iterative validation with exception templates.
 % TODO verify: ReadPyE's OWN HG2.9K figure (cite only the value measured by PLLM, arXiv:2501.16191 Table III, as 'measured by PLLM').
+% 2026-12-01 attempt: still NOT reached. IEEE Xplore returned empty pages; github.com/nju-websoft/ReadPyE has no results table and no mention of HG2.9K; its Figshare result links returned 403. Crossref confirms volume 50, issue 2, pp. 258-279, Feb 2024 (these could be added to the entry). PLLM's Table III value (1,365 of 2,891) stays labelled 'as measured by PLLM'.
 @article{cheng2024revisiting,
   author  = {Cheng, Wei and Hu, Wei and Ma, Xiaoxing},
   title   = {Revisiting Knowledge-Based Inference of {Python} Runtime Environments: A Realistic and Adaptive Approach},
@@ -85,8 +88,10 @@
   note      = {arXiv:2103.02959}
 }
 
-% Preprint (v2, 16 Oct 2025). The vision document says it was accepted at the AgenticSE workshop at ASE 2025; not verified in the paper text.
-% TODO verify: workshop acceptance / whether a peer-reviewed version exists before submission.
+% Preprint (v2, 16 Oct 2025). The paper body states no venue.
+% VERIFIED 2026-12-01 (arXiv abstract page, Comments field): "Pre-print - Accepted at the first annual workshop on Agentic Software Engineering (AgenticSE) co-located with ASE'25". No journal reference. So: workshop paper, not main track.
+% TODO verify (reduced): whether a proceedings version with pages/DOI exists before submission; until then the entry stays an arXiv preprint.
+% Table III (HG2.9K, 2,891 gists; counts only, no percentages): PLLM 1583, ReadPyE 1365, PyEGo 1302 fixed -- verified 2026-12-01. Sec. IV-D: "we executed PLLM 10 times, aggregating the data". Sec. V-A: single run "~1,440 fixes".
 % 2026-11-17 re-read (arXiv v2 HTML): no venue is stated anywhere in the paper; the hybrid / complementarity statements are in Section VII (Conclusion and Future Work). Section VI (threats to validity) is deliberately not cited.
 @misc{bartlett2025lastdependency,
   author       = {Bartlett, Antony and Liem, Cynthia and Panichella, Annibale},
@@ -105,8 +110,8 @@
   year         = {2025}
 }
 
-% The PDF header says 'Published as a conference paper at ICLR 2025'; the vision document says workshop DL4C at ICLR 2025.
-% TODO verify the exact venue (main conference vs. workshop) before citing it as peer-reviewed.
+% VERIFIED 2026-12-01: workshop. arXiv abstract page (only v1), Comments: "Accepted at the DL4Code workshop at ICLR'25"; the authors' GitHub BibTeX has booktitle "ICLR 2025 Third Workshop on Deep Learning for Code". (The earlier note that the PDF header reads 'Published as a conference paper at ICLR 2025' is the ICLR style line; not contradictory.) Cite as the DL4C workshop at ICLR 2025, not as an ICLR main-conference paper.
+% Verified 2026-12-01 in the arXiv v1 HTML (whole text): Table 1 Python pass@1, Bash Agent GPT-4o 22/329 = 6.69% is the best; no run count stated; Sec. 3.3 391 - 62 = 329; pyright named in Sec. 3.1 / App. A.2 without a version.
 % 2026-11-17 re-read of arXiv v1 HTML: 329 Python and 665 JVM repositories, best Python result 6.69% (Bash Agent, GPT-4o, Table 1), Python success measured with pyright (missing imports) -- no tests are run. The HTML front matter shows no venue.
 @misc{eliseeva2025envbench,
   author       = {Eliseeva, Aleksandra and Kovrigin, Alexander and Kholkin, Ilia and Bogomolov, Egor and Zharov, Yaroslav},

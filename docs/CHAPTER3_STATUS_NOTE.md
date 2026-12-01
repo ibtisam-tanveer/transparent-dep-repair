@@ -27,8 +27,8 @@ Chapter 3:
 2. ReadPyE: description rests on the abstract (third-party copy) and PLLM's description; journal paper unreadable. Its own HG2.9K figure is not used; only "as measured by" PLLM.
 3. PCREQ: venue (TOSEM per abstract page vs "JACM" in the HTML header) and what its "repair report" contains.
 4. Statement that the classical papers do not report per-choice evidence (based on their output formats; not every section read).
-5. PLLM: venue (none stated in the paper); whether it ever edits source code.
-6. Repo2Run and EnvBench: venues (neither arXiv version read states one; the bib keeps "NeurIPS 2025" / "ICLR 2025" as unverified).
+5. PLLM: ~~venue~~ resolved 2026-12-01 (arXiv Comments field: AgenticSE workshop at ASE'25; the paper body states none); whether it ever edits source code is still open.
+6. Repo2Run: venue (the arXiv version read states none; the bib keeps "NeurIPS 2025" as unverified). EnvBench: ~~venue~~ resolved 2026-12-01 (arXiv Comments field and authors' BibTeX: DL4C workshop at ICLR 2025).
 7. KGCompass: venue. TerraRepair: ESEM 2026 acceptance (arXiv comment only; event fields "TBD").
 8. Zhu et al. (ASE 2021): everything beyond title/authors/venue/pages (IEEE page empty); tool name "Relancer" unconfirmed. Jin et al. cited only at title level.
 9. Gistable: venue/pages/DOI (venue taken from DockerizeMe's reference list).

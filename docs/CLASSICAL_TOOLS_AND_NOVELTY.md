@@ -124,7 +124,7 @@ Sharp options, strongest first:
 - **(A) Transparency + hybrid.** *"A transparent, hybrid dependency-repair system that
   combines fast classical (knowledge-graph) resolution with LLM reasoning for the hard
   cases, and — unlike prior success-rate-only tools — explains and provides verifiable
-  evidence for every repair, enabling calibrated developer trust."* (Leans on your
+  evidence for every repair, enabling informed developer trust."* (Leans on your
   existing transparency work + fills PLLM's named hybrid gap.)
 - **(B) The hybrid efficiency claim.** *"Combining classical and LLM methods yields
   repair that is both more effective and more efficient than either alone — using the

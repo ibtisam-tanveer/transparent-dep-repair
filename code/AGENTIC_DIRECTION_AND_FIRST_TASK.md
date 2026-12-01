@@ -57,7 +57,7 @@ exists in prior work (RepairAgent, CLAUSE, Schwarz). So the contribution is **no
    repository scale* — unsolved; prior agentic work targets test-bearing repos and
    optimises only success rate.
 2. **Transparency as a first-class output:** a complete, auditable **repair trace**
-   where every decision carries a **provenance tag** and a **calibrated confidence**
+   where every decision carries a **provenance tag** and a **structured, provenance-based confidence**
    based on *how it was established*:
    - `solver_proven` / `metadata_verified` — a deterministic tool confirmed it (highest trust),
    - `execution_verified` — re-running the project confirmed it,

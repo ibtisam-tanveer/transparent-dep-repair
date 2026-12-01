@@ -26,7 +26,7 @@ tag. They must be separated:
   action?
 
 An action can be any combination of the two. Representing both — and deriving a
-calibrated confidence from the pair — is a richer, more honest transparency model
+structured, provenance-based confidence from the pair — is a richer, more honest transparency model
 than any existing dependency-repair tool, and it is the core of the contribution.
 
 ## Part A — the two-axis provenance model
@@ -157,7 +157,7 @@ Summary: 2 fix actions (1 grounded, 1 model-proposed). Project now runs.
 ## Why this is the right next step (not multi-agent)
 
 The multi-agent architecture is not the thesis's novelty — the transparent,
-calibrated, provenance-tagged trust model is. The numpy case showed that model has an
+provenance-tagged trust model with a structured, provenance-based confidence is. The numpy case showed that model has an
 unresolved design question; resolving it (two axes) and producing the first real
 transparency report advances the actual contribution. Adding more agents is more
 engineering on a pattern already proven, and can wait until the trust model is sound.

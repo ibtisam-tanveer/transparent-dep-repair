@@ -277,7 +277,9 @@ and the three workers share one laptop.
    iterations and a 300 s per-command timeout.
 3. **Different pyright.** 1.1.414, fixed; EnvBench installs pyright unpinned at evaluation time.
 4. **A "baseline failure" list that is not entirely unconfigurable under my check:** 8 repositories need nothing.
-5. **One run.** The paper's number of runs per configuration is not stated in the part of the paper I read (`TODO verify`).
+5. **One run.** The paper states no number of runs per configuration: Table 1 gives no standard deviation and Section 4.1 defines
+   pass@1 only as "a binary measure of success" (checked 2026-12-01 over the whole arXiv v1 HTML text; see §12 item 1). The
+   comparison therefore sets my single run against a figure whose own run count is unknown.
 6. **No replay validation.** I did not turn the tool's installs into a setup script and replay it in EnvBench's image.
 
 What the comparison does support: on a benchmark where the best published agent configures about one repository in fifteen under
@@ -436,15 +438,40 @@ iterations / 300 s command / 600 s container limits, and the six Python rows of 
 
 Still open:
 
-1. **EnvBench's exact Python success rule and the 6.69 % configuration.** The rule was read from the code, but I score in place and
-   not by replay. `TODO verify` that "Bash Agent, GPT-4o, 22/329 = 6.69 %" is the best Python configuration and what "pass@1" is
-   averaged over (number of runs per configuration is not stated in the part I read).
-2. **Dataset revision.** `d1e96e6…` is the revision I downloaded; `TODO verify` it is the revision the paper's numbers refer to.
-3. **Venue.** The repository's own citation says a workshop at ICLR 2025 (DL4C); the paper's front matter shows none. `TODO verify`.
-4. **The arithmetic 391 − 62 = 329.** The analysis prints that the baseline script sets up 62 Python repositories "that reached it";
-   `TODO verify` against the paper whether "reached" excludes unprocessable repositories.
-5. **pyright version differences.** I use 1.1.414 fixed; EnvBench installs pyright unpinned. `TODO verify` that a different
-   version would not change the diagnostics counted.
+*Verification pass 2026-12-01.* Items 1–5 were checked against the arXiv v1 HTML text of the paper (read in full, in two parts, through
+a page reader; the PDF itself could not be text-extracted here), the arXiv abstract page, the GitHub README, and the Hugging Face API
+(commit list and file listings per revision). Quotes are short and exact.
+
+1. **The 6.69 % configuration and the run count.** *Verified:* Table 1, Python columns (pass@1): Zero-shot GPT-4o 5.47 % (18/329),
+   Zero-shot GPT-4o-mini 4.56 % (15/329), Installamatic GPT-4o 4.86 % (16/329), Installamatic GPT-4o-mini 2.74 % (9/329),
+   **Bash Agent GPT-4o 6.69 % (22/329)**, Bash Agent GPT-4o-mini 5.47 % (18/329); Section 5 calls the Bash Agent with GPT-4o "the
+   best-performing" approach. *Run count: not stated.* Table 1 has no standard deviation or run count, Section 4.1 says only
+   "pass@1, a binary measure of success", and nothing in the main text or Appendices A–D mentions runs, seeds or repetitions (the
+   only resampling is a bootstrap in Appendix D for the 30 expert-script repositories, not for the LLM baselines). The caveat in
+   "Why this cannot be read…" item 5 stays; what is verified is that the paper does not say. My pass rule was read from the code
+   earlier (see above), not from the paper's text.
+2. **Dataset revision.** *Partly verified.* The paper names no dataset revision, release date or Hugging Face commit, so a
+   formal match to the paper is not possible. What can be shown: the file I used for the 329 repositories,
+   `splits/python_baseline_failure.jsonl`, has the same blob id (`e0bb4aadac…`) and size (30,626 bytes) at the first revision
+   (`101bfae4`, 10 Feb 2025), at the revision of 19 Mar 2025 (`cf5388d3`, the day after arXiv v1 of 18 Mar) and at `d1e96e6`
+   (6 May 2025, the current head). The later commits only add `python_baseline_failure_train/test.jsonl` and edit the README. So the
+   repository list itself did not change after the paper appeared.
+3. **Venue.** *Corrected: it is a workshop.* The arXiv abstract page, Comments field: "Accepted at the DL4Code workshop at ICLR'25"
+   (only v1 exists; no journal reference). The GitHub README's BibTeX: `booktitle = ICLR 2025 Third Workshop on Deep Learning for Code`.
+   The earlier note that the PDF header reads "Published as a conference paper at ICLR 2025" (in `references.bib`) is the ICLR style
+   line and is not a contradiction; I did not re-open the PDF. Cite it as the DL4C workshop at ICLR 2025.
+4. **The arithmetic 391 − 62 = 329.** *Verified in the paper, with one inference.* Section 3.3: 2,590 Python repositories cloned,
+   "we retain 743 repositories for Python", "we obtain 391 repositories for Python", the Python baseline script "sets up 62
+   repositories (15.9%)", and "After filtering out these unprocessable repositories, as well as those successfully configured by the
+   baseline scripts, we obtain a final dataset of 329 Python repositories and 665 JVM repositories." 391 − 62 = 329 exactly, so no
+   Python repository was dropped as unprocessable. The paper also says "we were unable to process 3 repositories" without saying which
+   language; the JVM arithmetic (977 − 309 − 3 = 665) fits them being JVM, which is my inference, not a statement in the paper. The
+   word "reached" is not in the paper; it is the wording of my analysis script, and what it counts (the 62) is as above.
+5. **pyright version.** *Not pinned in the paper.* Section 3.1: "we run a popular static analysis tool pyright … and count the
+   number of reported errors related to missing dependencies (specifically, of reportMissingImports type)". Appendix A.2 lists
+   "pyright for static analysis" among the preinstalled tools (next to pyenv 3.8–3.13, Poetry, uv, pipenv, conda). No version, install
+   method or interpreter for pyright is given. "EnvBench installs pyright unpinned" rests on my reading of their code, not on the paper.
+   Whether another version would change the counted diagnostics is **not tested**; the caveat stays.
 6. **No replay validation.** A fair comparison needs the tool's installs turned into a setup script and run in EnvBench's image.
    Not done.
 7. **Single-run variance.** Partly measured in §10A (Part A: 47 repositories, Part B: 30 repositories × 3 runs); both are small,
