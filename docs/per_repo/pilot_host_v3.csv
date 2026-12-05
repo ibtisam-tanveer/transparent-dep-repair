@@ -1,0 +1,27 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+AgileBioFoundry/Rt_IFO0880,not run,error: LLM call failed: the response contained no choices,1,0,n/a,unknown,2,1236,unknown,unknown,0,0,0,none (no actions),unknown
+Gardner-BinfLab/SoDoPE_paper_2020,failed,no_progress,1,0,n/a,unknown,17,576742,unknown,unknown,6,6,0,medium,unknown
+KULL-Centre/ProteinUnfolding2D,failed,no_progress,1,0,n/a,unknown,7,17546,unknown,unknown,3,3,0,medium,unknown
+MLWave/kepler-mapper,failed,no_progress,1,0,n/a,unknown,10,40551,unknown,unknown,4,0,4,low,unknown
+NCBI-Hackathons/TheHumanPangenome,failed,no_progress,1,0,n/a,unknown,5,22634,unknown,unknown,0,0,0,none (no actions),unknown
+RafalKucharskiPK/MaaSSim,failed,no_progress,1,0,n/a,unknown,30,136548,unknown,unknown,12,5,7,low,unknown
+Reosu/modulome_mtb,failed,no_progress,1,0,n/a,unknown,8,88490,unknown,unknown,2,1,1,low,unknown
+TimoHenry/MitochondrialRNAgranules,failed,no_progress,1,0,n/a,unknown,12,49315,unknown,unknown,4,4,0,medium,unknown
+atudell/Color-Cluster-Kit,failed,no_progress,1,0,n/a,unknown,15,49046,unknown,unknown,4,3,1,low,unknown
+basantab/NTF2Analysis,not run,not_run: worker exited 1: tkw7_o/Xtal_structure_pockets/pocket_detect/Rd1_NTF2_05_I64F_A8; error: worker exited 1: tkw7_o/Xtal_structure_pockets/pocket_detect/Rd1_NTF2_05_I64F_A80G_T94P_D101K_L106W_,1,0,n/a,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown,unknown
+blab/h5n1-cambodia,failed,no_progress,1,0,n/a,unknown,14,133828,unknown,unknown,5,2,3,low,unknown
+briney/grp_paper,failed,no_progress,1,0,n/a,unknown,10,351098,unknown,unknown,5,2,3,low,unknown
+csabaiBio/RBD-AlphaFold2-structures-and-phenotypic-information,failed,no_progress,1,0,n/a,unknown,6,16248,unknown,unknown,1,0,1,low,unknown
+dekkerlab/matrix_paper,failed,no_progress,1,0,n/a,unknown,30,423379,unknown,unknown,12,5,7,low,unknown
+dwslab/jRDF2Vec,failed,no_progress,1,0,n/a,unknown,10,41187,unknown,unknown,5,0,5,low,unknown
+jessegmeyerlab/MIMaL,failed,no_progress,1,0,n/a,unknown,16,55060,unknown,unknown,4,4,0,medium,unknown
+jrgreen7/SYSC4906,failed,no_progress,1,0,n/a,unknown,6,16790,unknown,unknown,1,0,1,low,unknown
+open2c/pairtools,failed,no_progress,1,0,n/a,unknown,6,11892,unknown,unknown,1,0,1,low,unknown
+pstjohn/bde_model_methods,failed,no_progress,1,0,n/a,unknown,19,388111,unknown,unknown,10,8,2,low,unknown
+samplchallenges/SAMPL8,failed,no_progress,1,0,n/a,unknown,7,13286,unknown,unknown,0,0,0,none (no actions),unknown
+spacetx/starfish,failed,no_progress,1,0,n/a,unknown,6,17260,unknown,unknown,0,0,0,none (no actions),unknown
+ssehztirom/interpretable-generative-deep-learning,failed,no_progress,1,0,n/a,unknown,7,64802,unknown,unknown,1,1,0,medium,unknown
+symbiologist/dualgenomewide,failed,no_progress,1,0,n/a,unknown,17,201025,unknown,unknown,7,3,4,low,unknown
+theislab/2022_Bakhti_pancreas_Syt13,failed,no_progress,1,0,n/a,unknown,26,168432,unknown,unknown,13,0,13,low,unknown
+theislab/singlecell_proteomics,failed,no_progress,1,0,n/a,unknown,11,49707,unknown,unknown,3,2,1,low,unknown
+volkamerlab/TeachOpenCADD,failed,no_progress,1,0,n/a,unknown,22,106677,unknown,unknown,5,5,0,medium,unknown

@@ -1,0 +1,2 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+facebookresearch/nevergrad,not run,error: LLM call failed: the response contained no choices,1,0,n/a,626.0,9,25719,183,183,0,0,0,none (no actions),none

@@ -1,0 +1,31 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+Quantum-Accelerators/quacc,failed,no_progress,1,0,n/a,208.1,8,27194,194,194,0,0,0,none (no actions),none
+automl/neps,failed,no_progress,1,0,n/a,167.1,9,29850,201,201,0,0,0,none (no actions),none
+basxsoftwareassociation/basxconnect,passed (fixed),fixed,1,1,n/a,142.1,4,8716,8,0,2,2,0,high,none
+diefenbach/django-lfs,failed,no_progress,1,0,n/a,542.0,13,49635,1766,72,4,4,0,medium,conda_fallback
+dlubal-software/rfem_python_client,passed (fixed),fixed,1,1,n/a,300.9,8,52659,23,0,12,12,0,medium,none
+elifesciences/elife-bot,failed,no_progress,1,0,n/a,646.6,19,102401,265,1,24,17,7,low,none
+ethereum/py-evm,failed,no_progress,1,0,n/a,414.3,11,50856,103,7,8,7,1,low,none
+fillll/reddit2telegram,failed,no_progress,1,0,n/a,115.1,8,18444,3,3,0,0,0,none (no actions),none
+gazzolalab/miv-os,failed,no_progress,1,0,n/a,240.8,11,43851,350,18,12,12,0,medium,system_deps
+google-deepmind/acme,failed,no_progress,1,0,n/a,310.6,10,33433,1047,1047,0,0,0,none (no actions),none
+hazyresearch/meerkat,failed,no_progress,1,0,n/a,961.3,9,30711,358,358,1,0,1,low,interpreter_down
+injectivelabs/sdk-python,failed,no_progress,1,0,n/a,268.1,15,44398,120,8,3,3,0,medium,none
+jacebrowning/memegen,passed (fixed),fixed,1,1,n/a,384.7,5,19908,74,0,14,13,1,medium-high,none
+juju/python-libjuju,passed (fixed),fixed,1,1,n/a,228.0,4,12297,22,0,3,3,0,high,none
+kevinmusgrave/pytorch-metric-learning,failed,no_progress,1,0,n/a,1619.9,11,44524,242,199,12,9,3,low,interpreter_down
+langchain-ai/langgraph,passed (fixed),fixed,1,1,n/a,191.1,5,20563,43,0,9,7,2,medium-high,none
+lmcinnes/umap,failed,no_progress,1,0,n/a,1101.0,13,57316,84,5,18,17,1,low,conda_fallback interpreter_down
+menpo/menpo,passed (fixed),fixed,1,1,n/a,476.3,16,84752,245,0,20,19,1,low,conda_fallback interpreter_down
+microsoftgraph/msgraph-sdk-python-core,failed,no_progress,1,0,n/a,194.2,14,52155,16,3,5,2,3,low,none
+mopidy/mopidy,failed,model_stopped,1,0,n/a,609.4,6,46705,89,59,1,1,0,medium,none
+oarriaga/paz,failed,no_progress,1,0,n/a,431.5,8,26752,245,245,0,0,0,none (no actions),none
+psf/pyperf,failed,no_progress,1,0,n/a,379.9,11,40709,8,2,3,3,0,medium,none
+pureqml/qmlcore,failed,no_progress,1,0,n/a,296.5,9,24624,5,5,0,0,0,none (no actions),none
+qiboteam/qibo,failed,no_progress,1,0,n/a,950.5,13,72208,102,5,14,14,0,medium,none
+quantumjot/btrack,failed,no_progress,1,0,n/a,269.6,11,41571,65,1,12,12,0,medium,none
+rlberry-py/rlberry,failed,no_progress,1,0,n/a,901.8,13,72662,255,181,8,8,0,medium,none
+rollbar/pyrollbar,failed,step_cap,1,0,n/a,1496.5,6,40350,539,539,62,51,11,low,none
+smarr/rebench,failed,no_progress,1,0,n/a,300.8,11,40839,28,27,1,1,0,medium,none
+tefra/xsdata,passed (fixed),fixed,1,1,n/a,141.7,5,16180,41,0,7,7,0,high,none
+uploadcare/pyuploadcare,passed (fixed),fixed,1,1,n/a,112.2,7,18903,54,0,4,4,0,medium,none

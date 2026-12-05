@@ -1,0 +1,910 @@
+{
+ "_about": "Hand-maintained notes for evaluation/run_log.py. 'status' and 'note' describe a run; 'recorded_elsewhere' values were not written into the run's own files and are quoted from a committed write-up; 'written_figures' are what 'run_log.py check' compares the ledger with.",
+ "runs": {
+  "pilot_docker_v4": {
+   "status": "final",
+   "note": "GigaScience pilot, container",
+   "evidence": [
+    {
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| **`pilot_docker_v4`, `pilot_host_v3`** | **final** |"
+    }
+   ],
+   "recorded_elsewhere": {
+    "wall_clock_time": {
+     "value": "51.9 min",
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| Wall time (26 repos, 2 workers) | 51.9 min | 56.6 min |"
+    },
+    "workers": {
+     "value": 2,
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| Wall time (26 repos, 2 workers) | 51.9 min | 56.6 min |"
+    }
+   }
+  },
+  "pilot_host_v3": {
+   "status": "final",
+   "note": "GigaScience pilot, native host",
+   "evidence": [
+    {
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| **`pilot_docker_v4`, `pilot_host_v3`** | **final** |"
+    }
+   ],
+   "recorded_elsewhere": {
+    "wall_clock_time": {
+     "value": "56.6 min",
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| Wall time (26 repos, 2 workers) | 51.9 min | 56.6 min |"
+    },
+    "workers": {
+     "value": 2,
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| Wall time (26 repos, 2 workers) | 51.9 min | 56.6 min |"
+    }
+   }
+  },
+  "pilot_docker_v1": {
+   "status": "superseded",
+   "note": "Superseded pilot attempt (Jupyter-kernel executor)",
+   "evidence": [
+    {
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| `pilot_docker_v1`, `v2` | **superseded** |"
+    }
+   ]
+  },
+  "pilot_docker_v2": {
+   "status": "superseded",
+   "note": "Superseded pilot attempt (Jupyter-kernel executor)",
+   "evidence": [
+    {
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| `pilot_docker_v1`, `v2` | **superseded** |"
+    }
+   ]
+  },
+  "pilot_docker_v3": {
+   "status": "superseded",
+   "note": "Superseded pilot attempt",
+   "evidence": [
+    {
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| `pilot_docker_v3` | **superseded** |"
+    }
+   ]
+  },
+  "pilot_host_v1": {
+   "status": "superseded",
+   "note": "Superseded pilot attempt",
+   "evidence": [
+    {
+     "file": "code/PILOT_SUMMARY.md",
+     "quote": "| `pilot_host_v1` | **superseded** |"
+    }
+   ]
+  },
+  "lever_base": {
+   "status": "superseded",
+   "note": "Before the conda-activation fix",
+   "evidence": [
+    {
+     "file": "code/LEVERS_RESULTS.md",
+     "quote": "Earlier `lever_base.jsonl` / `lever_all.jsonl` are superseded (before the conda-activation fix)."
+    }
+   ]
+  },
+  "lever_all": {
+   "status": "superseded",
+   "note": "Before the conda-activation fix",
+   "evidence": [
+    {
+     "file": "code/LEVERS_RESULTS.md",
+     "quote": "Earlier `lever_base.jsonl` / `lever_all.jsonl` are superseded (before the conda-activation fix)."
+    }
+   ]
+  },
+  "lever_base2": {
+   "note": "Levers experiment: paired 9 notebooks, levers off"
+  },
+  "lever_all2": {
+   "note": "Levers experiment: paired 9 notebooks, six levers"
+  },
+  "era_off6": {
+   "note": "Era resolution: six levers (off). Wall time overlapped other work",
+   "recorded_elsewhere": {
+    "wall_clock_time": {
+     "value": "36.3 min",
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "| Wall time (9 notebooks, 2 workers, overlapped runs) | 36.3 min | 45.2 min |"
+    },
+    "workers": {
+     "value": 2,
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "| Wall time (9 notebooks, 2 workers, overlapped runs) | 36.3 min | 45.2 min |"
+    }
+   }
+  },
+  "era_on7": {
+   "note": "Era resolution: six levers + era_resolve. Wall time overlapped other work",
+   "recorded_elsewhere": {
+    "wall_clock_time": {
+     "value": "45.2 min",
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "| Wall time (9 notebooks, 2 workers, overlapped runs) | 36.3 min | 45.2 min |"
+    },
+    "workers": {
+     "value": 2,
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "| Wall time (9 notebooks, 2 workers, overlapped runs) | 36.3 min | 45.2 min |"
+    }
+   }
+  },
+  "true_C9": {
+   "note": "True-era dating: full configuration. Wall time overlapped other work",
+   "recorded_elsewhere": {
+    "wall_clock_time": {
+     "value": "38.5 min",
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "wall time B 36.3 / A 45.2 / C 38.5 min"
+    }
+   }
+  },
+  "true_D9": {
+   "status": "partly invalid",
+   "note": "Rows of three notebooks invalid (network lost) and re-run as true_D9b",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "true_D9b": {
+   "note": "Re-run of the three notebooks of true_D9"
+  },
+  "c3_A_r1": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_A_r2": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_A_r3": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_B_r1": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_B_r2": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_B_r3": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_C_r1": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_C_r2": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3_C_r3": {
+   "status": "invalid",
+   "note": "Network lost while unattended; discarded and re-run as c3b_*",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "Superseded and invalid (network lost): `true_D9.jsonl` rows for three notebooks, `c3_*_r*.jsonl`."
+    }
+   ]
+  },
+  "c3b_A_r1": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_A_r2": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_A_r3": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_B_r1": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_B_r2": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_B_r3": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_C_r1": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_C_r2": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3b_C_r3": {
+   "note": "Cascade repeat (valid re-run)",
+   "evidence": [
+    {
+     "file": "code/TRUE_ERA_RESULTS.md",
+     "quote": "I discarded those rows and re-ran them under new tags (`c3b_*`, `true_D9b`)"
+    }
+   ]
+  },
+  "c3e_E_r1": {
+   "note": "Exploratory date ordering"
+  },
+  "c3e_E_r2": {
+   "note": "Exploratory date ordering"
+  },
+  "c3e_E_r3": {
+   "note": "Exploratory date ordering"
+  },
+  "h5_off_r1": {
+   "note": "h5n1 repeat, era_resolve off/on",
+   "evidence": [
+    {
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "`h5_off_r1-3`, `h5_on_r1-3`, one notebook each, all valid runs"
+    }
+   ]
+  },
+  "h5_off_r2": {
+   "note": "h5n1 repeat, era_resolve off/on",
+   "evidence": [
+    {
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "`h5_off_r1-3`, `h5_on_r1-3`, one notebook each, all valid runs"
+    }
+   ]
+  },
+  "h5_off_r3": {
+   "note": "h5n1 repeat, era_resolve off/on",
+   "evidence": [
+    {
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "`h5_off_r1-3`, `h5_on_r1-3`, one notebook each, all valid runs"
+    }
+   ]
+  },
+  "h5_on_r1": {
+   "note": "h5n1 repeat, era_resolve off/on",
+   "evidence": [
+    {
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "`h5_off_r1-3`, `h5_on_r1-3`, one notebook each, all valid runs"
+    }
+   ]
+  },
+  "h5_on_r2": {
+   "note": "h5n1 repeat, era_resolve off/on",
+   "evidence": [
+    {
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "`h5_off_r1-3`, `h5_on_r1-3`, one notebook each, all valid runs"
+    }
+   ]
+  },
+  "h5_on_r3": {
+   "note": "h5n1 repeat, era_resolve off/on",
+   "evidence": [
+    {
+     "file": "code/ERA_RESOLUTION_RESULTS.md",
+     "quote": "`h5_off_r1-3`, `h5_on_r1-3`, one notebook each, all valid runs"
+    }
+   ]
+  },
+  "abl_h5n1_all_rep": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_down": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_none": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_sys_code": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_sys_code_nudge": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_sys_down": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_sys_down_code": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "abl_h5n1_sysdeps": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo_no_code": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo_no_conda": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo_no_downgrade": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo_no_interp": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo_no_nudge": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo2_no_code": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo2_no_conda": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "loo2_no_nudge": {
+   "note": "h5n1 lever attribution, one notebook"
+  },
+  "kiste_smoke_v2": {
+   "status": "superseded",
+   "note": "Erratum: per-cell timeout was silently disabled (v2-v5)",
+   "evidence": [
+    {
+     "file": "code/INTERPRETER_REPAIR_SUMMARY.md",
+     "quote": "Every run below (v2–v5) executed"
+    }
+   ]
+  },
+  "kiste_smoke_v3": {
+   "status": "superseded",
+   "note": "Erratum: per-cell timeout was silently disabled (v2-v5)",
+   "evidence": [
+    {
+     "file": "code/INTERPRETER_REPAIR_SUMMARY.md",
+     "quote": "Every run below (v2–v5) executed"
+    }
+   ]
+  },
+  "kiste_smoke_v5_covid": {
+   "status": "superseded",
+   "note": "Erratum: per-cell timeout was silently disabled (v2-v5)",
+   "evidence": [
+    {
+     "file": "code/INTERPRETER_REPAIR_SUMMARY.md",
+     "quote": "Every run below (v2–v5) executed"
+    }
+   ]
+  },
+  "kiste_smoke_v5": {
+   "status": "partly invalid",
+   "note": "Erratum (per-cell timeout disabled); covid rows of this pass had no model connection and were re-run as kiste_smoke_v5_covid",
+   "evidence": [
+    {
+     "file": "code/INTERPRETER_REPAIR_SUMMARY.md",
+     "quote": "Every run below (v2–v5) executed"
+    },
+    {
+     "file": "code/INTERPRETER_REPAIR_SUMMARY.md",
+     "quote": "The covid rows in the first v5 pass were all"
+    }
+   ]
+  },
+  "kiste_smoke_v6": {
+   "note": "3 repos / 51 labelled notebooks",
+   "evidence": [
+    {
+     "file": "code/PREPILOT_FIXES_SUMMARY.md",
+     "quote": "**Run used for the numbers:** `kiste_smoke_v6`"
+    }
+   ]
+  },
+  "kiste_smoke": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "smoke": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "smoke2": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "pilot_smoke3": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "docker_smoke": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "hg2k_smoke": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "envbench_smoke": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "envbench_smoke2": {
+   "status": "smoke",
+   "note": "Smoke test"
+  },
+  "demo_live": {
+   "note": "Demonstration run, one repository"
+  },
+  "covid_retry": {
+   "note": "Re-run of one repository (35 notebook rows)"
+  },
+  "hg2k_main": {
+   "status": "recorded",
+   "note": "HG2.9K main run, 400 seeded gists. hg2k_main.hg2k_summary.json covers this file only; the write-up reports the merged view (hg2k_headline)",
+   "recorded_elsewhere": {
+    "workers": {
+     "value": 3,
+     "file": "code/HG2K_RESULTS.md",
+     "quote": "| Runtime | Docker, `linux/amd64`, 3 workers, one container per gist |"
+    }
+   }
+  },
+  "hg2k_retry": {
+   "status": "recorded",
+   "note": "Retry of the 2 gists that stopped on an empty model response"
+  },
+  "envbench_py_cap30_aborted": {
+   "status": "aborted",
+   "note": "30-tool-call cap; stopped and discarded",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "**A first attempt with a step cap of 30 (22 repositories, `envbench_py_cap30_aborted`) was stopped and discarded.**"
+    }
+   ]
+  },
+  "envbench_py_main": {
+   "status": "final",
+   "note": "EnvBench main run, 329 repositories; paused and resumed. Repositories mid-run at a pause were redone, so totals are a lower bound",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "each resume skipped the repositories already finished and redid the ones that were mid-run."
+    }
+   ]
+  },
+  "envbench_py_retry": {
+   "status": "recorded",
+   "note": "Retry of the 7 repositories that ended for technical reasons",
+   "recorded_elsewhere": {
+    "workers": {
+     "value": 1,
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "the 7 repositories that ended for technical reasons, one worker at a time."
+    }
+   }
+  },
+  "envbench_py_skrub_nopostbuild": {
+   "status": "recorded",
+   "note": "skrub side run without postBuild; not part of the headline"
+  },
+  "envbench_py_rerun49": {
+   "status": "recorded",
+   "note": "Variance Part A: second attempt on repositories that installed nothing"
+  },
+  "envbench_py_rerun49_nevergrad": {
+   "status": "recorded",
+   "note": "Separate re-run of nevergrad; stopped on an empty model response, counted as not run",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "`nevergrad` did not run twice"
+    }
+   ]
+  },
+  "envbench_py_var_run1": {
+   "status": "recorded",
+   "note": "Variance Part B, run 1 of 3 (30 repositories)"
+  },
+  "envbench_py_var_run2": {
+   "status": "recorded",
+   "note": "Variance Part B, run 2 of 3 (30 repositories)"
+  },
+  "envbench_py_var_run3": {
+   "status": "recorded",
+   "note": "Variance Part B, run 3 of 3 (30 repositories)"
+  },
+  "invalid_no_llm_connection/envbench_py_rerun49": {
+   "status": "invalid",
+   "note": "VPN-off attempt, discarded: no model connection",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "A first attempt of Parts A and B was **invalid**: the university VPN was off"
+    }
+   ]
+  },
+  "invalid_no_llm_connection/envbench_py_var_run1": {
+   "status": "invalid",
+   "note": "VPN-off attempt, discarded: no model connection",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "A first attempt of Parts A and B was **invalid**: the university VPN was off"
+    }
+   ]
+  },
+  "invalid_no_llm_connection/envbench_py_var_run2": {
+   "status": "invalid",
+   "note": "VPN-off attempt, discarded: no model connection",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "A first attempt of Parts A and B was **invalid**: the university VPN was off"
+    }
+   ]
+  },
+  "invalid_no_llm_connection/envbench_py_var_run3": {
+   "status": "invalid",
+   "note": "VPN-off attempt, discarded: no model connection",
+   "evidence": [
+    {
+     "file": "code/ENVBENCH_RESULTS.md",
+     "quote": "A first attempt of Parts A and B was **invalid**: the university VPN was off"
+    }
+   ]
+  }
+ },
+ "composites": [
+  {
+   "tag": "envbench_py_headline",
+   "files": [
+    "envbench_py_main",
+    "envbench_py_retry"
+   ]
+  },
+  {
+   "tag": "hg2k_headline",
+   "files": [
+    "hg2k_main",
+    "hg2k_retry"
+   ]
+  }
+ ],
+ "per_repo": [
+  "pilot_docker_v4",
+  "pilot_host_v3",
+  "hg2k_main",
+  "hg2k_retry",
+  "envbench_py_main",
+  "envbench_py_retry",
+  "envbench_py_skrub_nopostbuild",
+  "envbench_py_rerun49",
+  "envbench_py_rerun49_nevergrad",
+  "envbench_py_var_run1",
+  "envbench_py_var_run2",
+  "envbench_py_var_run3"
+ ],
+ "excluded": {
+  "kiste_smoke_v5_merged": "a merge of kiste_smoke_v5 and kiste_smoke_v5_covid, so counting it would double the cost"
+ },
+ "written_figures": [
+  {
+   "tag": "envbench_py_headline",
+   "file": "code/ENVBENCH_RESULTS.md",
+   "quote": "| Model calls | 3,494 in total; mean 10.6, median 11, max 32 per repository |",
+   "expect": {
+    "model_calls_total": [
+     3494,
+     0
+    ],
+    "model_calls_mean": [
+     10.6,
+     0.05
+    ]
+   }
+  },
+  {
+   "tag": "envbench_py_headline",
+   "file": "code/ENVBENCH_RESULTS.md",
+   "quote": "| Tokens | 15,767,673 in total; mean 47,926, median 39,184, max 438,503 per repository |",
+   "expect": {
+    "tokens_total": [
+     15767673,
+     0
+    ],
+    "tokens_mean": [
+     47926,
+     0.6
+    ]
+   }
+  },
+  {
+   "tag": "envbench_py_headline",
+   "file": "code/ENVBENCH_RESULTS.md",
+   "quote": "| Worker time per repository | mean 380 s, median 220 s, max 8,911 s; 125,125 s (34.8 h) in total |",
+   "expect": {
+    "worker_time_total_s": [
+     125125,
+     0.6
+    ],
+    "time_per_repo_mean_s": [
+     380,
+     0.5
+    ],
+    "time_per_repo_median_s": [
+     220,
+     0.5
+    ],
+    "time_per_repo_max_s": [
+     8911,
+     0.5
+    ]
+   },
+   "result_contains": [
+    "104/329",
+    "31.6 %"
+   ]
+  },
+  {
+   "tag": "hg2k_headline",
+   "file": "code/HG2K_RESULTS.md",
+   "quote": "| Model calls | 4,723 | 11.8 / 10 / 30 |",
+   "expect": {
+    "model_calls_total": [
+     4723,
+     0
+    ],
+    "model_calls_mean": [
+     11.8,
+     0.05
+    ]
+   }
+  },
+  {
+   "tag": "hg2k_headline",
+   "file": "code/HG2K_RESULTS.md",
+   "quote": "| Tokens | 15.1 M | 37.7 k / 27.6 k / 340 k |",
+   "expect": {
+    "tokens_total": [
+     15100000,
+     50000
+    ],
+    "tokens_mean": [
+     37700,
+     60
+    ]
+   }
+  },
+  {
+   "tag": "hg2k_headline",
+   "file": "code/HG2K_RESULTS.md",
+   "quote": "| Seconds (container + repair) | 51,343 (14.3 h of worker time) | 128 / 51 / 1,987 |",
+   "expect": {
+    "worker_time_total_s": [
+     51343,
+     0.6
+    ],
+    "time_per_repo_mean_s": [
+     128,
+     0.5
+    ],
+    "time_per_repo_median_s": [
+     51,
+     0.5
+    ],
+    "time_per_repo_max_s": [
+     1987,
+     0.5
+    ]
+   },
+   "result_contains": [
+    "import-resolved 132/400",
+    "strict 77/400"
+   ]
+  },
+  {
+   "tag": "pilot_docker_v4",
+   "file": "code/PILOT_SUMMARY.md",
+   "quote": "| LLM calls / tokens | 299 / 1.18 M | 319 / 3.04 M |",
+   "expect": {
+    "model_calls_total": [
+     299,
+     0
+    ],
+    "tokens_total": [
+     1180000,
+     5000
+    ]
+   },
+   "result_contains": [
+    "1/26"
+   ]
+  },
+  {
+   "tag": "pilot_host_v3",
+   "file": "code/PILOT_SUMMARY.md",
+   "quote": "| LLM calls / tokens | 299 / 1.18 M | 319 / 3.04 M |",
+   "expect": {
+    "model_calls_total": [
+     319,
+     0
+    ],
+    "tokens_total": [
+     3040000,
+     5000
+    ]
+   },
+   "result_contains": [
+    "0/26"
+   ]
+  },
+  {
+   "tag": "lever_base2",
+   "file": "code/LEVERS_RESULTS.md",
+   "quote": "**Model calls:** 122 → 172 (+41%)",
+   "expect": {
+    "model_calls_total": [
+     122,
+     0
+    ]
+   }
+  },
+  {
+   "tag": "lever_all2",
+   "file": "code/LEVERS_RESULTS.md",
+   "quote": "**Model calls:** 122 → 172 (+41%)",
+   "expect": {
+    "model_calls_total": [
+     172,
+     0
+    ]
+   }
+  },
+  {
+   "tag": "era_off6",
+   "file": "code/ERA_RESOLUTION_RESULTS.md",
+   "quote": "| Model calls / agent steps | 171 / 171 | 179 / 179 (+4.7%) |",
+   "expect": {
+    "model_calls_total": [
+     171,
+     0
+    ]
+   }
+  },
+  {
+   "tag": "era_on7",
+   "file": "code/ERA_RESOLUTION_RESULTS.md",
+   "quote": "| Model calls / agent steps | 171 / 171 | 179 / 179 (+4.7%) |",
+   "expect": {
+    "model_calls_total": [
+     179,
+     0
+    ]
+   }
+  },
+  {
+   "tag": "envbench_py_var_run1",
+   "file": "code/ENVBENCH_RESULTS.md",
+   "quote": "The pass count per run was 8, 7, 8 (main run: 8).",
+   "result_contains": [
+    "8/30"
+   ]
+  },
+  {
+   "tag": "envbench_py_var_run2",
+   "file": "code/ENVBENCH_RESULTS.md",
+   "quote": "The pass count per run was 8, 7, 8 (main run: 8).",
+   "result_contains": [
+    "7/30"
+   ]
+  },
+  {
+   "tag": "envbench_py_var_run3",
+   "file": "code/ENVBENCH_RESULTS.md",
+   "quote": "The pass count per run was 8, 7, 8 (main run: 8).",
+   "result_contains": [
+    "8/30"
+   ]
+  }
+ ]
+}

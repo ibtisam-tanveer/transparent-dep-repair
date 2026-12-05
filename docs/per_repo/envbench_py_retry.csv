@@ -1,0 +1,8 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+astropy/regions,failed,no_progress,1,0,n/a,266.7,18,97470,239,7,14,12,2,low,none
+fonttools/fontbakery,failed,no_progress,1,0,n/a,268.3,20,116568,266,2,33,28,5,low,none
+johnsnowlabs/nlu,not run,error: LLM call failed: the response contained no choices,1,0,n/a,286.8,4,7623,363,363,0,0,0,none (no actions),none
+microsoft/torchgeo,failed,no_progress,1,0,n/a,1026.8,25,157288,1597,1,29,28,1,low,system_deps
+naomiproject/naomi,failed,no_progress,1,0,n/a,468.4,19,104120,77,34,23,22,1,low,interpreter_down
+skrub-data/skrub,failed,no_progress,1,0,n/a,65.8,8,16857,unknown,unknown,0,0,0,none (no actions),none
+theislab/cellrank,failed,no_progress,1,0,n/a,6609.5,15,69236,370,30,18,17,1,low,conda_fallback interpreter_down system_deps

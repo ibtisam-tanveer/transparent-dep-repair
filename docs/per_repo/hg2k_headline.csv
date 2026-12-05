@@ -1,0 +1,401 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+hg2k/00056d4304c58a035c87cdf5ff1e5e3e,passed (fixed),fixed,1,1,yes,30.4,4,20393,unknown,unknown,1,1,0,high,none
+hg2k/005ceac0483fc5a581cc,failed,no_progress,1,0,no,31.0,9,19781,unknown,unknown,1,0,1,low,none
+hg2k/00e9638c0efad1adac878522cf172484,failed,no_progress,1,0,no,235.3,23,135984,unknown,unknown,4,3,1,low,downgrade
+hg2k/0115e0ce312f26ff59f4fbf4f5821ca2,failed,no_progress,1,0,no,23.5,10,22463,unknown,unknown,2,0,2,low,none
+hg2k/01886b6f79ba0c4dce66,failed,no_progress,1,0,no,59.4,11,33495,unknown,unknown,2,1,1,low,none
+hg2k/054023c4fca5369ffdb2,passed (fixed),fixed,1,1,yes,56.1,14,34744,unknown,unknown,4,1,3,low,none
+hg2k/05aadb969e43788593d3,failed,no_progress,1,0,no,25.2,9,19596,unknown,unknown,2,0,2,low,none
+hg2k/0b677b13fca6cd0905ca,failed,no_progress,1,0,yes,133.8,28,110798,unknown,unknown,7,4,3,low,none
+hg2k/0bc7d313e7a84b708374,passed (fixed),fixed,1,1,yes,14.4,4,9975,unknown,unknown,1,1,0,high,none
+hg2k/0bdd7059a08cbcd00898,failed,no_progress,1,0,no,936.9,27,136840,unknown,unknown,10,7,3,low,downgrade interpreter_down
+hg2k/0db840f27f1f0fd0747f13ab80d0ca37,failed,no_progress,1,0,yes,719.2,14,62542,unknown,unknown,3,2,1,low,none
+hg2k/0efb90d998c59d5926ca7f4e79054361,failed,no_progress,1,0,no,72.2,19,58239,unknown,unknown,5,1,4,low,none
+hg2k/10010307,failed,no_progress,1,0,no,55.0,10,24544,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/10206392,failed,no_progress,1,0,no,30.7,9,19670,unknown,unknown,0,0,0,none (no actions),none
+hg2k/10438748,failed,no_progress,1,0,no,120.2,9,22748,unknown,unknown,3,1,2,low,interpreter_down
+hg2k/1065196,failed,no_progress,1,0,no,48.5,11,28945,unknown,unknown,1,1,0,medium,none
+hg2k/1077318,failed,no_progress,1,0,no,36.7,9,20168,unknown,unknown,1,0,1,low,none
+hg2k/1083908,failed,no_progress,1,0,no,37.1,12,27447,unknown,unknown,2,0,2,low,none
+hg2k/1104553,failed,no_progress,1,0,no,121.9,13,37287,unknown,unknown,5,3,2,low,downgrade interpreter_down
+hg2k/11375647,failed,no_progress,1,0,no,28.9,8,17428,unknown,unknown,2,0,2,low,none
+hg2k/11378945,failed,no_progress,1,0,no,41.3,12,40788,unknown,unknown,2,1,1,low,none
+hg2k/1147973,failed,no_progress,1,0,yes,1320.3,14,45281,unknown,unknown,2,1,1,low,none
+hg2k/1186126,failed,no_progress,1,0,no,86.8,10,24131,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/1207636,passed (fixed),fixed,1,1,yes,13.8,4,8170,unknown,unknown,1,1,0,high,none
+hg2k/1229685,passed (fixed),fixed,1,1,yes,22.4,4,8190,unknown,unknown,1,1,0,high,none
+hg2k/1234843,passed (fixed),fixed,1,1,yes,36.3,9,22189,unknown,unknown,3,2,1,medium,none
+hg2k/1239674,failed,no_progress,1,0,yes,43.9,15,36748,unknown,unknown,2,0,2,low,none
+hg2k/1248728,failed,no_progress,1,0,no,31.2,10,39855,unknown,unknown,1,1,0,medium,none
+hg2k/1254809,failed,no_progress,1,0,no,128.2,10,23799,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/1265346,passed (fixed),fixed,1,1,yes,28.3,7,16316,unknown,unknown,2,2,0,medium,none
+hg2k/12da69b95d010c8a810fd384cca8d02a,failed,no_progress,1,0,yes,1569.5,9,71950,unknown,unknown,1,0,1,low,none
+hg2k/1323194,failed,no_progress,1,0,no,45.7,9,20023,unknown,unknown,0,0,0,none (no actions),none
+hg2k/1342942,failed,no_progress,1,0,no,72.7,11,25761,unknown,unknown,1,1,0,medium,none
+hg2k/134acb5f7423312effcc98ec56679136,failed,no_progress,1,0,no,21.7,8,16740,unknown,unknown,0,0,0,none (no actions),none
+hg2k/1411980,failed,no_progress,1,0,no,46.1,12,29437,unknown,unknown,4,0,4,low,none
+hg2k/1436671,failed,no_progress,1,0,no,30.7,10,21668,unknown,unknown,3,0,3,low,none
+hg2k/144747,passed (fixed),fixed,1,1,yes,20.5,4,8196,unknown,unknown,1,1,0,high,none
+hg2k/1526444,failed,no_progress,1,0,no,28.6,10,29038,unknown,unknown,1,1,0,medium,none
+hg2k/152f15b2dadca9a74039aeab944714af,failed,no_progress,1,0,no,33.8,12,28655,unknown,unknown,1,1,0,medium,none
+hg2k/1589531,failed,no_progress,1,0,no,29.5,9,19940,unknown,unknown,2,0,2,low,none
+hg2k/1650115,failed,no_progress,1,0,no,48.3,10,24810,unknown,unknown,1,1,0,medium,none
+hg2k/1650418,failed,no_progress,1,0,no,43.1,10,22479,unknown,unknown,4,0,4,low,none
+hg2k/166499794efcdfde4d00,failed,no_progress,1,0,no,65.8,16,40134,unknown,unknown,3,0,3,low,none
+hg2k/1693769,failed,no_progress,1,0,no,28.1,8,18345,unknown,unknown,0,0,0,none (no actions),none
+hg2k/1727204,failed,no_progress,1,0,no,43.0,10,28492,unknown,unknown,1,1,0,medium,none
+hg2k/1757c55017ef2bfcc070909bdf0e6547,failed,no_progress,1,0,no,32.6,10,22121,unknown,unknown,4,0,4,low,none
+hg2k/1761714,failed,no_progress,1,0,no,26.2,12,28420,unknown,unknown,4,0,4,low,none
+hg2k/177e37756c833768a21d446cc4921c6e,failed,no_progress,1,0,no,1987.4,27,96196,unknown,unknown,8,5,3,low,downgrade
+hg2k/1810707,failed,no_progress,1,0,yes,30.9,15,38855,unknown,unknown,2,1,1,low,none
+hg2k/1871929,failed,no_progress,1,0,no,73.5,11,26796,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/1876859,failed,no_progress,1,0,no,26.1,10,22890,unknown,unknown,1,0,1,low,none
+hg2k/1877577,failed,no_progress,1,0,no,81.9,11,26558,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/187895beb89f0a1b3a54,not run,error: LLM call failed: Error code: 400 - {'error': {'message': 'Prompt too long: 446751 tokens exceeds max,1,0,no,160.4,13,77014,unknown,unknown,5,1,4,low,none
+hg2k/1879626,failed,no_progress,1,0,no,32.4,9,19928,unknown,unknown,1,0,1,low,none
+hg2k/18e6b6ed5d69b057e773,failed,no_progress,1,0,no,202.1,29,98611,unknown,unknown,10,2,8,low,downgrade interpreter_down
+hg2k/1911238,failed,no_progress,1,0,no,48.4,12,30437,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/1927a29f642593861afc,passed (fixed),fixed,1,1,yes,640.8,15,39469,unknown,unknown,6,3,3,low,none
+hg2k/1943426,passed (fixed),fixed,1,1,yes,83.5,19,55388,unknown,unknown,6,2,4,low,downgrade
+hg2k/1b94c541ffc158d3e668810b75d69405,failed,no_progress,1,0,yes,77.9,15,52882,unknown,unknown,2,2,0,medium,none
+hg2k/1cb65c4b5be2575ea3ab,failed,no_progress,1,0,no,56.9,10,22354,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/1cec2b3d8aeaaa102e3b,failed,no_progress,1,0,no,26.4,8,17522,unknown,unknown,0,0,0,none (no actions),none
+hg2k/1f66e4d58074d64c8268,failed,no_progress,1,0,no,68.8,13,39483,unknown,unknown,2,2,0,medium,none
+hg2k/2020955,failed,no_progress,1,0,no,43.9,9,20938,unknown,unknown,1,0,1,low,none
+hg2k/2184906,failed,no_progress,1,0,no,18.2,8,17003,unknown,unknown,1,0,1,low,none
+hg2k/2203822,failed,no_progress,1,0,no,128.6,15,37188,unknown,unknown,4,2,2,low,interpreter_down
+hg2k/2205aa857901be69a4186b7a74334a41,failed,no_progress,1,0,no,78.2,18,87617,unknown,unknown,4,2,2,low,none
+hg2k/2220293,failed,no_progress,1,0,no,52.8,11,25015,unknown,unknown,4,0,4,low,interpreter_down
+hg2k/2232681,failed,no_progress,1,0,no,66.0,12,28313,unknown,unknown,4,2,2,low,interpreter_down
+hg2k/2245426,failed,no_progress,1,0,no,223.1,25,84296,unknown,unknown,8,6,2,low,downgrade interpreter_down
+hg2k/22935c16da4eda92762f,failed,no_progress,1,0,no,34.1,9,20054,unknown,unknown,0,0,0,none (no actions),none
+hg2k/2351079,passed (fixed),fixed,1,1,yes,13.7,4,8173,unknown,unknown,1,1,0,high,none
+hg2k/23585f7f50005408fc72,failed,no_progress,1,0,no,47.0,8,19246,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/2395528ca82e1a9b1b5f34391f00e19c,failed,no_progress,1,0,yes,52.7,10,35748,unknown,unknown,1,1,0,medium,none
+hg2k/2397ca6bea914adedb30b8bad4d14686,failed,no_progress,1,0,no,58.0,14,32887,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/2471505,failed,no_progress,1,0,no,68.4,10,22348,unknown,unknown,1,1,0,medium,none
+hg2k/2511464,failed,no_progress,1,0,yes,1150.2,15,39608,unknown,unknown,4,2,2,low,downgrade
+hg2k/263113,failed,no_progress,1,0,no,67.4,17,52480,unknown,unknown,3,2,1,low,none
+hg2k/2632394,failed,no_progress,1,0,no,18.9,8,17566,unknown,unknown,1,0,1,low,none
+hg2k/2638485,passed (fixed),fixed,1,1,yes,41.8,9,20985,unknown,unknown,4,0,4,low,none
+hg2k/2692786,failed,no_progress,1,0,yes,68.9,19,51107,unknown,unknown,4,1,3,low,none
+hg2k/2708979,failed,no_progress,1,0,no,95.7,11,25230,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/271862,failed,no_progress,1,0,no,47.0,9,20032,unknown,unknown,1,0,1,low,interpreter_down
+hg2k/2773137,failed,no_progress,1,0,no,48.1,10,26773,unknown,unknown,3,3,0,medium,none
+hg2k/27737c5f2de213216360,failed,no_progress,1,0,yes,33.4,14,37447,unknown,unknown,2,1,1,low,none
+hg2k/2821544,passed (fixed),fixed,1,1,yes,105.8,17,59016,unknown,unknown,5,2,3,low,downgrade
+hg2k/2838603,failed,no_progress,1,0,no,59.9,10,24181,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/2901479,passed (fixed),fixed,1,1,yes,100.7,19,61270,unknown,unknown,6,5,1,low,none
+hg2k/2913338,passed (fixed),fixed,1,1,yes,27.8,4,8175,unknown,unknown,1,1,0,high,none
+hg2k/2915436,failed,no_progress,1,0,no,16.0,8,17346,unknown,unknown,1,0,1,low,none
+hg2k/2968620,failed,no_progress,1,0,no,31.3,12,28175,unknown,unknown,1,0,1,low,none
+hg2k/2973355,failed,no_progress,1,0,no,254.4,24,340427,unknown,unknown,6,4,2,low,none
+hg2k/2a1df455e7643926739e934e910cbf2e,passed (fixed),fixed,1,1,yes,106.9,5,9937,unknown,unknown,1,1,0,high,none
+hg2k/2aa18ba3b821b2f580a2,failed,no_progress,1,0,no,23.8,9,20402,unknown,unknown,1,0,1,low,none
+hg2k/2aa430e00dde0cf905a9,failed,no_progress,1,0,no,20.3,9,19909,unknown,unknown,1,0,1,low,none
+hg2k/2c6abf964810ed74802c,failed,no_progress,1,0,no,86.5,13,31213,unknown,unknown,6,0,6,low,interpreter_down
+hg2k/2c7b95beed642248487a,passed (fixed),fixed,1,1,yes,111.7,10,32001,unknown,unknown,2,2,0,medium,none
+hg2k/2e466ff4e6b3425aba3c,failed,no_progress,1,0,no,93.5,9,20271,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/2ec85f1f8fe0d4f44b6f,failed,no_progress,1,0,no,61.9,10,23238,unknown,unknown,2,0,2,low,none
+hg2k/2f1b9a255993bf9b2629,passed (fixed),fixed,1,1,yes,107.3,13,43296,unknown,unknown,4,2,2,low,none
+hg2k/2ff89e40721d1f1a007449f02aee3990,not run,error: LLM call failed: Error code: 400 - {'error': {'message': 'Prompt too long: 363930 tokens exceeds max,1,0,no,135.3,8,18302,unknown,unknown,3,1,2,low,none
+hg2k/3001099,failed,no_progress,1,0,no,69.6,15,37145,unknown,unknown,3,1,2,low,none
+hg2k/3012318,passed (fixed),fixed,1,1,yes,51.4,12,31165,unknown,unknown,4,1,3,low,none
+hg2k/3081369,failed,no_progress,1,0,no,56.0,9,20232,unknown,unknown,1,0,1,low,interpreter_down
+hg2k/3094847,passed (fixed),fixed,1,1,yes,20.0,4,8176,unknown,unknown,1,1,0,high,none
+hg2k/3097851,failed,no_progress,1,0,no,100.5,13,40097,unknown,unknown,4,2,2,low,downgrade
+hg2k/3153844,failed,no_progress,1,0,no,108.8,13,36605,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/31eee50b9aaebf387b380f70054575c5,failed,no_progress,1,0,yes,450.9,14,91407,unknown,unknown,2,2,0,medium,none
+hg2k/33150bde6bd296310e41ea5d018fce51,failed,no_progress,1,0,no,86.8,17,64890,unknown,unknown,3,3,0,medium,none
+hg2k/3390999,failed,no_progress,1,0,yes,38.1,12,28480,unknown,unknown,1,0,1,low,none
+hg2k/3427750,failed,no_progress,1,0,no,131.8,10,22668,unknown,unknown,6,3,3,low,interpreter_down
+hg2k/342989,failed,no_progress,1,0,yes,235.5,15,85626,unknown,unknown,3,1,2,low,none
+hg2k/347596,passed (fixed),fixed,1,1,yes,46.4,4,8178,unknown,unknown,1,1,0,high,none
+hg2k/3488502,failed,no_progress,1,0,no,18.5,7,14906,unknown,unknown,0,0,0,none (no actions),none
+hg2k/3494560,failed,no_progress,1,0,no,20.7,10,21837,unknown,unknown,3,0,3,low,none
+hg2k/3563671,passed (fixed),fixed,1,1,yes,60.3,11,28054,unknown,unknown,3,2,1,low,none
+hg2k/3676137,failed,no_progress,1,0,no,26.9,10,30664,unknown,unknown,1,1,0,medium,none
+hg2k/3699110,failed,no_progress,1,0,no,105.6,22,62201,unknown,unknown,6,2,4,low,downgrade
+hg2k/3699696,failed,no_progress,1,0,no,50.0,12,27508,unknown,unknown,2,0,2,low,none
+hg2k/373f0857211e860c7591,failed,no_progress,1,0,no,22.1,10,22163,unknown,unknown,3,0,3,low,none
+hg2k/3750225,failed,no_progress,1,0,no,91.2,21,63906,unknown,unknown,6,1,5,low,none
+hg2k/3750993,failed,no_progress,1,0,no,91.0,19,56627,unknown,unknown,5,1,4,low,none
+hg2k/375397bc942d134a3c82d0dd514f3fea,failed,no_progress,1,0,no,23.7,10,22816,unknown,unknown,3,0,3,low,none
+hg2k/3893296,passed (fixed),fixed,1,1,yes,71.0,8,18258,unknown,unknown,2,1,1,medium,none
+hg2k/3912465,failed,no_progress,1,0,no,88.6,14,34354,unknown,unknown,2,1,1,low,interpreter_down
+hg2k/3948701,failed,no_progress,1,0,no,57.0,8,19052,unknown,unknown,1,0,1,low,none
+hg2k/3978565,failed,no_progress,1,0,no,39.0,7,14802,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/3989161,failed,no_progress,1,0,yes,114.4,16,39782,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/39c2f27b581720482bc0,failed,no_progress,1,0,yes,45.5,12,28464,unknown,unknown,2,1,1,low,none
+hg2k/39c53f824daef7d363db,failed,no_progress,1,0,no,109.2,24,75022,unknown,unknown,7,3,4,low,none
+hg2k/3abc9577bede0aeef25526b201732246,failed,no_progress,1,0,no,137.4,11,30182,unknown,unknown,2,1,1,low,interpreter_down
+hg2k/3c2e5bf1e77986dfd51f,failed,step_cap,1,0,no,470.6,30,206667,unknown,unknown,13,5,8,low,downgrade interpreter_down
+hg2k/3f3b547ff68effb03e20c470af22c696,failed,no_progress,1,0,no,473.3,28,131432,unknown,unknown,10,4,6,low,downgrade interpreter_down
+hg2k/3fb234c37b5c2c934b79,passed (fixed),fixed,1,1,yes,32.9,7,15757,unknown,unknown,2,2,0,medium,none
+hg2k/403306854d457c284d02,failed,no_progress,1,0,no,43.2,11,25466,unknown,unknown,3,0,3,low,none
+hg2k/4050951,failed,no_progress,1,0,no,941.8,27,91800,unknown,unknown,9,3,6,low,downgrade interpreter_down
+hg2k/4093759,failed,no_progress,1,0,no,62.9,10,23311,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/4110897,failed,no_progress,1,0,no,55.9,17,42129,unknown,unknown,3,0,3,low,none
+hg2k/4132799,failed,no_progress,1,0,no,38.0,10,21720,unknown,unknown,3,0,3,low,none
+hg2k/4133c66ccf65c0ba1f5f5a5bc4fb7298,failed,no_progress,1,0,no,709.9,19,48419,unknown,unknown,7,4,3,low,none
+hg2k/4173945,failed,no_progress,1,0,no,38.9,10,23104,unknown,unknown,1,1,0,medium,none
+hg2k/4174069,failed,no_progress,1,0,no,51.0,14,34694,unknown,unknown,4,0,4,low,none
+hg2k/4176623,passed (fixed),fixed,1,1,yes,69.5,4,8184,unknown,unknown,1,1,0,high,none
+hg2k/4217925,failed,no_progress,1,0,no,231.7,20,65008,unknown,unknown,5,2,3,low,downgrade interpreter_down
+hg2k/4222418,failed,no_progress,1,0,yes,87.0,21,60390,unknown,unknown,6,1,5,low,none
+hg2k/4260442,failed,no_progress,1,0,yes,110.4,15,44719,unknown,unknown,5,2,3,low,downgrade
+hg2k/4365631,failed,no_progress,1,0,no,40.7,10,22822,unknown,unknown,2,0,2,low,none
+hg2k/436e19a22f570f1cce2f,failed,no_progress,1,0,no,135.6,11,36028,unknown,unknown,4,3,1,low,interpreter_down
+hg2k/4413863,failed,no_progress,1,0,yes,401.9,17,48155,unknown,unknown,3,2,1,low,none
+hg2k/446bcbe699d4fb54972f,failed,no_progress,1,0,no,127.7,16,43221,unknown,unknown,7,3,4,low,interpreter_down
+hg2k/4504341,failed,no_progress,1,0,no,27.7,10,22463,unknown,unknown,3,0,3,low,none
+hg2k/4547295,failed,no_progress,1,0,no,82.7,16,38683,unknown,unknown,2,0,2,low,none
+hg2k/4555911,failed,no_progress,1,0,no,46.8,10,22359,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/45ce9f33615a3b24c51f,failed,no_progress,1,0,yes,95.6,23,69408,unknown,unknown,7,3,4,low,downgrade
+hg2k/4604508,failed,no_progress,1,0,no,47.2,13,31068,unknown,unknown,2,1,1,low,none
+hg2k/4636851,failed,no_progress,1,0,no,79.2,14,48339,unknown,unknown,4,2,2,low,interpreter_down
+hg2k/4667205,failed,no_progress,1,0,yes,24.4,8,25048,unknown,unknown,0,0,0,none (no actions),none
+hg2k/4684752,failed,no_progress,1,0,yes,75.5,8,25140,unknown,unknown,0,0,0,none (no actions),none
+hg2k/4707012,failed,no_progress,1,0,no,44.0,9,19563,unknown,unknown,2,0,2,low,none
+hg2k/4712723,failed,no_progress,1,0,no,22.0,9,19858,unknown,unknown,1,0,1,low,none
+hg2k/4745061,failed,no_progress,1,0,yes,22.8,7,20308,unknown,unknown,0,0,0,none (no actions),none
+hg2k/4760272,failed,no_progress,1,0,no,130.5,18,47056,unknown,unknown,3,2,1,low,none
+hg2k/4761479,failed,no_progress,1,0,no,293.2,21,72972,unknown,unknown,7,3,4,low,downgrade interpreter_down
+hg2k/4972374,failed,no_progress,1,0,no,32.3,9,20135,unknown,unknown,1,0,1,low,none
+hg2k/4aed548e606f11971f5a,failed,no_progress,1,0,no,45.4,11,32204,unknown,unknown,1,1,0,medium,none
+hg2k/4c10830640d325e0cab978bc18c6263a,failed,no_progress,1,0,no,307.3,16,82309,unknown,unknown,3,2,1,low,none
+hg2k/4f4934893388f971c6c5,passed as is,unknown,1,1,yes,4.0,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/5036f784eec2036252e1990da21eda18,failed,no_progress,1,0,no,90.0,12,29928,unknown,unknown,4,0,4,low,interpreter_down
+hg2k/504232,failed,no_progress,1,0,no,41.8,18,47032,unknown,unknown,6,1,5,low,none
+hg2k/5104071,failed,no_progress,1,0,no,91.0,19,55034,unknown,unknown,2,2,0,medium,downgrade
+hg2k/5116241,failed,no_progress,1,0,no,485.5,23,136341,unknown,unknown,5,4,1,low,downgrade
+hg2k/5167728,failed,no_progress,1,0,no,119.4,12,29225,unknown,unknown,4,3,1,low,interpreter_down
+hg2k/5170087,passed (fixed),fixed,1,1,yes,166.7,19,66256,unknown,unknown,6,5,1,medium,downgrade
+hg2k/5263533,failed,no_progress,1,0,no,24.9,10,21787,unknown,unknown,3,0,3,low,none
+hg2k/5284646,failed,no_progress,1,0,no,32.9,9,22162,unknown,unknown,1,0,1,low,none
+hg2k/5329310,passed (fixed),fixed,1,1,yes,23.6,7,16154,unknown,unknown,2,2,0,medium,none
+hg2k/5352608,passed (fixed),fixed,1,1,yes,88.7,12,34186,unknown,unknown,5,3,2,low,downgrade interpreter_down
+hg2k/5355925,passed (fixed),fixed,1,1,yes,25.3,4,9707,unknown,unknown,1,1,0,high,none
+hg2k/5409581,failed,no_progress,1,0,no,50.1,8,17381,unknown,unknown,0,0,0,none (no actions),none
+hg2k/5420652,failed,no_progress,1,0,no,21.6,10,22377,unknown,unknown,3,0,3,low,none
+hg2k/5478642,passed (fixed),fixed,1,1,yes,115.6,9,21180,unknown,unknown,4,0,4,low,none
+hg2k/5502087,failed,no_progress,1,0,no,21.6,9,19371,unknown,unknown,2,0,2,low,none
+hg2k/5540702,failed,no_progress,1,0,yes,34.5,13,35476,unknown,unknown,2,1,1,low,none
+hg2k/5553364,failed,no_progress,1,0,no,15.6,7,14859,unknown,unknown,0,0,0,none (no actions),none
+hg2k/5598271,failed,no_progress,1,0,no,42.5,15,38203,unknown,unknown,1,0,1,low,none
+hg2k/5606474,failed,no_progress,1,0,no,55.1,18,45632,unknown,unknown,5,1,4,low,none
+hg2k/5612981,failed,no_progress,1,0,no,70.2,14,35123,unknown,unknown,7,5,2,low,interpreter_down
+hg2k/5623772,failed,no_progress,1,0,yes,58.6,15,39145,unknown,unknown,4,1,3,low,none
+hg2k/5633266,failed,no_progress,1,0,yes,181.0,21,64051,unknown,unknown,6,2,4,low,none
+hg2k/5665472,failed,no_progress,1,0,no,50.0,10,30437,unknown,unknown,1,1,0,medium,none
+hg2k/566ebde618ec18f2bea6,passed (fixed),fixed,1,1,yes,46.0,8,26111,unknown,unknown,2,1,1,medium,none
+hg2k/5679049,failed,no_progress,1,0,no,304.0,22,179931,unknown,unknown,9,3,6,low,downgrade
+hg2k/5703516,failed,no_progress,1,0,no,51.4,10,24073,unknown,unknown,1,1,0,medium,none
+hg2k/5720029,failed,no_progress,1,0,no,38.2,12,28130,unknown,unknown,1,0,1,low,none
+hg2k/5778557,failed,no_progress,1,0,no,53.5,8,17320,unknown,unknown,5,3,2,low,interpreter_down
+hg2k/5781308,failed,no_progress,1,0,no,22.8,7,14759,unknown,unknown,0,0,0,none (no actions),none
+hg2k/5807738,failed,no_progress,1,0,no,34.3,10,23136,unknown,unknown,1,1,0,medium,none
+hg2k/5809279,failed,no_progress,1,0,yes,41.6,11,25997,unknown,unknown,1,1,0,medium,none
+hg2k/5862530,failed,no_progress,1,0,no,31.3,10,22198,unknown,unknown,3,0,3,low,none
+hg2k/5888967,passed (fixed),fixed,1,1,yes,26.4,7,16157,unknown,unknown,2,2,0,medium,none
+hg2k/5907109,failed,no_progress,1,0,no,188.5,23,79898,unknown,unknown,6,2,4,low,interpreter_down
+hg2k/5911624,failed,no_progress,1,0,no,694.1,26,126361,unknown,unknown,8,4,4,low,downgrade interpreter_down
+hg2k/5a4c39e4c02502a8451d,failed,no_progress,1,0,yes,70.5,13,34276,unknown,unknown,2,1,1,low,none
+hg2k/5b769cd2a86bb1270188ffa423941d5f,failed,model_stopped,1,0,no,1654.0,24,311764,unknown,unknown,7,4,3,low,downgrade
+hg2k/5bcffaac23236a78ea14,failed,no_progress,1,0,no,26.4,9,19991,unknown,unknown,0,0,0,none (no actions),none
+hg2k/5ce8bb1f4c55d17b5b25,failed,no_progress,1,0,no,48.6,12,35897,unknown,unknown,2,1,1,low,none
+hg2k/5d7c8763d1345eedee4408e2392bc5e0,failed,no_progress,1,0,yes,136.6,26,104408,unknown,unknown,8,3,5,low,none
+hg2k/5e9a7c0d46cfdfe00104,failed,no_progress,1,0,no,202.0,13,44829,unknown,unknown,3,2,1,low,downgrade interpreter_down
+hg2k/5f2fd870eb8a2325c0842dbd787574c3,failed,no_progress,1,0,no,45.9,8,17612,unknown,unknown,0,0,0,none (no actions),none
+hg2k/5f54de51270d4c2d2747,passed (fixed),fixed,1,1,yes,14.0,4,8188,unknown,unknown,1,1,0,high,none
+hg2k/6049584,failed,no_progress,1,0,yes,55.5,11,29714,unknown,unknown,2,1,1,low,none
+hg2k/6085344,failed,no_progress,1,0,no,32.2,10,22119,unknown,unknown,3,0,3,low,none
+hg2k/6094449,failed,no_progress,1,0,no,96.5,22,73078,unknown,unknown,6,3,3,low,downgrade
+hg2k/6165747,failed,no_progress,1,0,no,23.7,9,20250,unknown,unknown,1,0,1,low,none
+hg2k/6168003,failed,no_progress,1,0,no,37.4,14,41222,unknown,unknown,2,2,0,medium,none
+hg2k/61a82e7c920468325ea8,passed (fixed),fixed,1,1,yes,24.6,6,18587,unknown,unknown,2,1,1,medium,none
+hg2k/6334787,failed,no_progress,1,0,no,39.5,9,20780,unknown,unknown,1,0,1,low,none
+hg2k/63e115cc0c79b4f6b8b3a6b797e485c7,failed,no_progress,1,0,yes,1469.4,7,14095,unknown,unknown,0,0,0,none (no actions),none
+hg2k/642535b8baeaedb02a56,failed,no_progress,1,0,no,64.9,11,38268,unknown,unknown,1,1,0,medium,none
+hg2k/6462976,failed,no_progress,1,0,no,126.4,18,60552,unknown,unknown,6,3,3,low,downgrade interpreter_down
+hg2k/6483510,failed,no_progress,1,0,no,56.6,10,22946,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/6551668,failed,no_progress,1,0,no,27.7,7,15283,unknown,unknown,0,0,0,none (no actions),none
+hg2k/65538,failed,no_progress,1,0,no,119.1,19,68605,unknown,unknown,6,4,2,low,downgrade interpreter_down
+hg2k/6553a21faade20f72e9f,failed,no_progress,1,0,no,49.4,14,32466,unknown,unknown,1,0,1,low,none
+hg2k/6572592,failed,no_progress,1,0,no,53.1,10,22946,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/6623972,failed,no_progress,1,0,no,46.5,13,30463,unknown,unknown,2,0,2,low,none
+hg2k/66f1569ebb0d878748fe,failed,no_progress,1,0,no,40.8,12,28349,unknown,unknown,4,0,4,low,none
+hg2k/6799568,passed (fixed),fixed,1,1,yes,86.0,10,28736,unknown,unknown,3,3,0,medium,none
+hg2k/67c14af0d5afaae5b18c,failed,no_progress,1,0,no,21.7,8,17215,unknown,unknown,0,0,0,none (no actions),none
+hg2k/6856389,failed,no_progress,1,0,no,83.9,16,48437,unknown,unknown,9,1,8,low,interpreter_down
+hg2k/6893b83409ae4575e2bd,failed,no_progress,1,0,no,703.0,15,85066,unknown,unknown,8,6,2,low,downgrade interpreter_down
+hg2k/69da10ec6f22c6d7b92deefdb4a4f475,failed,no_progress,1,0,no,56.2,12,41132,unknown,unknown,1,1,0,medium,none
+hg2k/6a9e5ef2921c0214eeeb,failed,no_progress,1,0,no,59.3,10,23450,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/6b2944d74ec9dd229938,failed,no_progress,1,0,no,121.9,13,46222,unknown,unknown,5,3,2,low,interpreter_down
+hg2k/6ca93b8309f05055c6a3,failed,no_progress,1,0,no,396.4,10,21628,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/701416,passed (fixed),fixed,1,1,yes,25.7,10,23211,unknown,unknown,3,1,2,low,none
+hg2k/7025496,passed (fixed),fixed,1,1,yes,16.1,4,8180,unknown,unknown,1,1,0,high,none
+hg2k/70df4922fec74ea87405b83840b45d57,failed,no_progress,1,0,no,52.2,12,34309,unknown,unknown,2,1,1,low,none
+hg2k/70ed63ee8992c401a9dd,passed (fixed),fixed,1,1,yes,22.5,6,12343,unknown,unknown,1,0,1,medium-high,none
+hg2k/7131909,passed (fixed),fixed,1,1,yes,30.2,7,17285,unknown,unknown,2,1,1,medium,none
+hg2k/7285154,passed (fixed),fixed,1,1,yes,549.1,2,10798,unknown,unknown,0,0,0,none (no actions),none
+hg2k/72e709ba8a3a7c6affa1,failed,no_progress,1,0,no,50.3,8,17950,unknown,unknown,1,0,1,low,none
+hg2k/7398239,failed,no_progress,1,0,yes,90.2,17,53411,unknown,unknown,3,3,0,medium,none
+hg2k/742160,passed (fixed),fixed,1,1,yes,14.9,4,8187,unknown,unknown,1,1,0,high,none
+hg2k/7551089,failed,no_progress,1,0,no,61.7,10,22858,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/755524,failed,no_progress,1,0,no,39.3,8,17738,unknown,unknown,0,0,0,none (no actions),none
+hg2k/756c86fdad219867c0f4,failed,no_progress,1,0,yes,50.7,12,29464,unknown,unknown,2,2,0,medium,none
+hg2k/757191,passed (fixed),fixed,1,1,yes,269.9,8,18143,unknown,unknown,2,2,0,medium,none
+hg2k/7671688,failed,no_progress,1,0,no,30.7,10,22179,unknown,unknown,2,0,2,low,none
+hg2k/76fa64ee8380763871ab,failed,no_progress,1,0,no,59.4,15,88248,unknown,unknown,3,1,2,low,none
+hg2k/7812916,passed (fixed),fixed,1,1,yes,23.6,6,12456,unknown,unknown,1,0,1,medium-high,none
+hg2k/7870550,failed,no_progress,1,0,no,41.9,18,46860,unknown,unknown,3,1,2,low,none
+hg2k/78e41a5065136e41bccbffdaab108492,failed,no_progress,1,0,no,51.5,9,20665,unknown,unknown,1,0,1,low,interpreter_down
+hg2k/7946246,failed,no_progress,1,0,no,57.6,12,27233,unknown,unknown,5,0,5,low,none
+hg2k/79d38da49cb4f4a511d74d780e53743a,failed,no_progress,1,0,yes,141.1,14,75839,unknown,unknown,2,2,0,medium,none
+hg2k/7a3fc9739b7778f6673a458605e18963,passed (fixed),fixed,1,1,yes,25.1,7,16147,unknown,unknown,2,2,0,medium,none
+hg2k/7a56a1253355c0f4442d,failed,no_progress,1,0,no,49.1,8,17419,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/7b64238424175742a8a1,failed,no_progress,1,0,yes,86.7,11,37609,unknown,unknown,1,0,1,low,none
+hg2k/7b75093ec0d5ecc8d95e,failed,no_progress,1,0,no,18.4,8,17002,unknown,unknown,0,0,0,none (no actions),none
+hg2k/7c3070bc1c2766633b8ff1d4d51089cf,failed,no_progress,1,0,no,59.7,16,40571,unknown,unknown,1,0,1,low,none
+hg2k/7c3d01ad13b0e7e5985a,failed,no_progress,1,0,no,64.2,14,40366,unknown,unknown,3,2,1,low,none
+hg2k/7c87c10921f0ed0c4f7641b4e14f2071,failed,no_progress,1,0,no,106.3,13,68440,unknown,unknown,2,2,0,medium,none
+hg2k/7ccd43b1f2f79f1bb23c70920f75cec4,failed,no_progress,1,0,no,28.2,11,24773,unknown,unknown,2,2,0,medium,none
+hg2k/7ec5bf797308279dc587,failed,no_progress,1,0,no,1192.0,21,104324,unknown,unknown,7,4,3,low,downgrade interpreter_down
+hg2k/7eca8b9f0ff5b3bfb742,passed as is,unknown,1,1,yes,23.3,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/7ef2ef722e4520fba09c9f4d83ecc453,failed,no_progress,1,0,yes,36.1,7,22022,unknown,unknown,0,0,0,none (no actions),none
+hg2k/7f73238f55b7158b6852,passed (fixed),fixed,1,1,yes,11.7,4,8163,unknown,unknown,1,1,0,high,none
+hg2k/8020379,passed as is,unknown,1,1,yes,3.5,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/8054226,failed,no_progress,1,0,yes,88.7,14,41423,unknown,unknown,4,2,2,low,none
+hg2k/8067e173121625e79498,failed,no_progress,1,0,yes,106.6,23,72129,unknown,unknown,10,0,10,low,interpreter_down
+hg2k/8112114,failed,no_progress,1,0,no,300.9,14,51023,unknown,unknown,5,1,4,low,none
+hg2k/8185b3dcf08ec728fb22b99016dd533f,failed,no_progress,1,0,no,33.2,10,22576,unknown,unknown,3,0,3,low,none
+hg2k/8209b67ff556cb18651d,failed,no_progress,1,0,no,35.1,11,26289,unknown,unknown,3,0,3,low,none
+hg2k/8248457,failed,no_progress,1,0,no,105.8,10,24835,unknown,unknown,3,0,3,low,interpreter_down
+hg2k/8285428,failed,no_progress,1,0,yes,47.3,12,28779,unknown,unknown,2,1,1,low,none
+hg2k/82d3bb091d45b59c1d7674727b1292a7,failed,no_progress,1,0,no,21.5,9,20347,unknown,unknown,1,0,1,low,none
+hg2k/8372494,failed,no_progress,1,0,no,36.0,11,33800,unknown,unknown,1,1,0,medium,none
+hg2k/83e4136803ca67b4955a,failed,no_progress,1,0,no,70.9,14,37170,unknown,unknown,3,1,2,low,none
+hg2k/8447221,failed,no_progress,1,0,no,171.9,18,65944,unknown,unknown,2,2,0,medium,downgrade
+hg2k/846545,failed,no_progress,1,0,yes,47.9,12,40085,unknown,unknown,2,1,1,low,none
+hg2k/8470123,failed,no_progress,1,0,no,163.3,17,48530,unknown,unknown,7,3,4,low,downgrade interpreter_down
+hg2k/8543933,failed,no_progress,1,0,no,190.2,26,90024,unknown,unknown,8,5,3,low,downgrade
+hg2k/8555297,failed,no_progress,1,0,no,45.7,14,35824,unknown,unknown,2,1,1,low,none
+hg2k/8588668,passed (fixed),fixed,1,1,yes,16.4,4,10446,unknown,unknown,1,1,0,high,none
+hg2k/85c2ea78ba8de11cdaa14c75e740d633,failed,no_progress,1,0,yes,37.2,13,31554,unknown,unknown,2,1,1,low,none
+hg2k/8616550,failed,no_progress,1,0,no,25.7,9,20355,unknown,unknown,1,0,1,low,none
+hg2k/872145,failed,no_progress,1,0,no,54.6,10,27059,unknown,unknown,1,1,0,medium,none
+hg2k/8722026,passed as is,unknown,1,1,yes,3.7,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/8752582,failed,no_progress,1,0,no,44.1,14,36923,unknown,unknown,2,1,1,low,none
+hg2k/87e9a3e0539ce268222d1d597864c098,passed (fixed),fixed,1,1,yes,122.5,7,37365,unknown,unknown,2,2,0,medium,none
+hg2k/8818209,failed,no_progress,1,0,no,68.5,14,35867,unknown,unknown,2,1,1,low,none
+hg2k/8831412,failed,no_progress,1,0,no,63.9,10,22285,unknown,unknown,3,0,3,low,none
+hg2k/8846206,passed (fixed),fixed,1,1,yes,80.9,10,24416,unknown,unknown,3,3,0,medium,none
+hg2k/8883307,failed,no_progress,1,0,no,34.3,10,23252,unknown,unknown,2,0,2,low,none
+hg2k/891080,failed,no_progress,1,0,no,41.9,14,32602,unknown,unknown,2,0,2,low,none
+hg2k/8957990,failed,no_progress,1,0,no,26.8,11,25769,unknown,unknown,1,0,1,low,none
+hg2k/8a8095721ee81d49f16c,failed,no_progress,1,0,no,46.3,11,27025,unknown,unknown,3,0,3,low,none
+hg2k/8ce64008710128f3a076,failed,no_progress,1,0,no,247.6,21,94734,unknown,unknown,10,3,7,low,downgrade interpreter_down
+hg2k/8e4bea946ab9c05347fe,failed,model_stopped,1,0,no,910.5,12,65321,unknown,unknown,5,2,3,low,none
+hg2k/8f07d0bfadffd40fcf40cd49cb77382d,failed,no_progress,1,0,no,131.0,18,64652,unknown,unknown,10,7,3,low,downgrade interpreter_down
+hg2k/8ff8e31ee1a2a9585a5a,failed,no_progress,1,0,no,17.7,7,15021,unknown,unknown,0,0,0,none (no actions),none
+hg2k/9000222,failed,no_progress,1,0,no,87.7,8,17306,unknown,unknown,5,3,2,low,interpreter_down
+hg2k/9012444,failed,no_progress,1,0,no,205.0,21,68695,unknown,unknown,6,2,4,low,downgrade interpreter_down
+hg2k/9089444,passed (fixed),fixed,1,1,yes,20.5,5,10599,unknown,unknown,1,1,0,high,none
+hg2k/9090456,failed,no_progress,1,0,no,34.2,9,20441,unknown,unknown,2,0,2,low,none
+hg2k/9132441,failed,no_progress,1,0,yes,31.7,12,28580,unknown,unknown,2,1,1,low,none
+hg2k/91334d590b6592c0c960,failed,no_progress,1,0,no,366.8,16,62084,unknown,unknown,4,3,1,low,interpreter_down
+hg2k/931406,failed,model_stopped,1,0,no,1387.9,12,66759,unknown,unknown,6,3,3,low,downgrade
+hg2k/9343730,failed,no_progress,1,0,no,39.1,15,36344,unknown,unknown,2,0,2,low,none
+hg2k/939252,failed,no_progress,1,0,no,43.6,12,27753,unknown,unknown,5,0,5,low,none
+hg2k/94412c4808421acbd1d0,failed,no_progress,1,0,no,22.2,9,20147,unknown,unknown,1,0,1,low,none
+hg2k/946c4d9aa7a74828bc12,failed,no_progress,1,0,no,50.0,13,38411,unknown,unknown,2,2,0,medium,none
+hg2k/9481236,failed,no_progress,1,0,no,18.6,8,17639,unknown,unknown,0,0,0,none (no actions),none
+hg2k/9542707,failed,no_progress,1,0,no,24.6,9,19986,unknown,unknown,1,0,1,low,none
+hg2k/95a2a749ceb47ad4eb1ff6d1f8d73c5c,failed,no_progress,1,0,no,63.9,16,45262,unknown,unknown,3,1,2,low,none
+hg2k/95c66d564c58361ecf9f,failed,no_progress,1,0,no,27.2,8,17472,unknown,unknown,1,0,1,low,none
+hg2k/9667052,passed (fixed),fixed,1,1,yes,22.4,5,10043,unknown,unknown,1,1,0,high,none
+hg2k/9768713,failed,no_progress,1,0,yes,76.7,14,40953,unknown,unknown,2,1,1,low,none
+hg2k/9773143,failed,no_progress,1,0,no,23.7,8,17775,unknown,unknown,0,0,0,none (no actions),none
+hg2k/9822570,failed,no_progress,1,0,no,118.0,12,40573,unknown,unknown,3,2,1,low,downgrade interpreter_down
+hg2k/98b4d7288a2ee7b1319a8ff71d3e2c7b,failed,no_progress,1,0,no,264.4,30,142029,unknown,unknown,9,3,6,low,downgrade
+hg2k/9927923,passed (fixed),fixed,1,1,yes,134.1,15,45353,unknown,unknown,5,2,3,low,none
+hg2k/996771,failed,no_progress,1,0,no,103.0,10,23646,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/9c1614281797ce620c6069476d39c7b8,failed,no_progress,1,0,yes,77.6,14,37165,unknown,unknown,3,0,3,low,none
+hg2k/9d0bf77bf070262ab3cddfc4b79d031b,failed,no_progress,1,0,yes,26.8,7,22217,unknown,unknown,0,0,0,none (no actions),none
+hg2k/9fd4304148b398983b3c,failed,no_progress,1,0,no,43.6,10,24755,unknown,unknown,1,1,0,medium,none
+hg2k/a003ace716c278ab87669f2fbd37727b,failed,no_progress,1,0,no,171.1,12,70826,unknown,unknown,6,3,3,low,downgrade interpreter_down
+hg2k/a027a9fc5aac66e6a382,passed (fixed),fixed,1,1,yes,90.6,20,65098,unknown,unknown,6,3,3,low,interpreter_down
+hg2k/a05a9ed37a3096cffef80bdc7fee31bc,failed,no_progress,1,0,no,79.7,13,41513,unknown,unknown,8,5,3,low,interpreter_down
+hg2k/a3dd4a35ecd94660411112999923d561,passed (fixed),fixed,1,1,yes,35.3,10,27602,unknown,unknown,3,3,0,medium,none
+hg2k/a428ef783211b0ffdee1,failed,no_progress,1,0,yes,40.8,7,29987,unknown,unknown,0,0,0,none (no actions),none
+hg2k/a48feaecfdb9e0609c6a02590fd1f91b,passed (fixed),fixed,1,1,yes,639.2,10,54299,unknown,unknown,3,1,2,low,none
+hg2k/a52b036424bd9975d719f224ca8cc8d5,failed,no_progress,1,0,no,26.6,7,14685,unknown,unknown,0,0,0,none (no actions),none
+hg2k/a5407ce6b5061525e7f2,failed,no_progress,1,0,no,29.2,8,17643,unknown,unknown,0,0,0,none (no actions),none
+hg2k/a54e7e182ddf564f6a5c1fe50db556a2,failed,no_progress,1,0,no,18.1,9,19779,unknown,unknown,2,0,2,low,none
+hg2k/a5b640e4368204426310,failed,no_progress,1,0,no,127.6,17,41945,unknown,unknown,6,0,6,low,interpreter_down
+hg2k/a6a32bd87fdfe5529f0e908ed743f779,failed,no_progress,1,0,no,65.3,16,40777,unknown,unknown,5,1,4,low,interpreter_down
+hg2k/a8c96f1aeb41393dadf6,failed,no_progress,1,0,no,35.4,9,19683,unknown,unknown,2,0,2,low,none
+hg2k/a9f0b1ca7e98391a5067,failed,no_progress,1,0,no,72.7,10,34932,unknown,unknown,1,1,0,medium,none
+hg2k/aa3d19a12b74e9ab7941,failed,no_progress,1,0,no,54.1,12,31320,unknown,unknown,1,1,0,medium,none
+hg2k/aa46105d34349543582b177ae79f32f0,failed,no_progress,1,0,yes,41.8,14,37627,unknown,unknown,3,2,1,low,none
+hg2k/abca49bf36433fd1f9d1,failed,no_progress,1,0,no,34.1,7,14699,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/ac9170132e5abfc5381353428e70f1d9,failed,no_progress,1,0,no,23.4,9,20043,unknown,unknown,1,0,1,low,none
+hg2k/aea4329b760eb3e72f4d,passed (fixed),fixed,1,1,yes,40.7,8,33083,unknown,unknown,2,1,1,medium,none
+hg2k/af5bc4fae39b16f8d505,failed,no_progress,1,0,no,105.6,14,49412,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/b02bac4b48f780bee77b,passed (fixed),fixed,1,1,yes,32.8,7,20426,unknown,unknown,2,2,0,medium,none
+hg2k/b46119196c75d6ef20ff,failed,no_progress,1,0,no,100.4,13,44753,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/b48d48fc1b6eb080412129e596ab2193,passed (fixed),fixed,1,1,yes,49.5,7,23002,unknown,unknown,3,1,2,medium,none
+hg2k/b59679e31dbdb01064d6bceb827ed88b,failed,no_progress,1,0,yes,81.8,16,39715,unknown,unknown,2,0,2,low,none
+hg2k/b82da1cb8f3afe5ccb643f87e2f853b0,passed (fixed),fixed,1,1,yes,129.9,4,20339,unknown,unknown,1,1,0,high,none
+hg2k/bcd8b4002b6cbf77dd89,passed as is,unknown,1,1,yes,11.0,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/bdb31b04fb1e69fa5346,failed,no_progress,1,0,no,135.6,11,73734,unknown,unknown,1,1,0,medium,none
+hg2k/bf576ee091e75071bc66,passed (fixed),fixed,1,1,yes,38.3,12,29170,unknown,unknown,4,1,3,low,none
+hg2k/c18bfe4fd96008ffa0aef25001a2e88f,passed (fixed),fixed,1,1,yes,21.1,7,16248,unknown,unknown,2,2,0,medium,none
+hg2k/c28329f12711a914c7a8cbe6eeb947c0,failed,no_progress,1,0,no,40.7,10,23663,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/c3a540563e0774489ceafb3156b318a2,failed,no_progress,1,0,yes,27.4,8,19805,unknown,unknown,0,0,0,none (no actions),none
+hg2k/c503014bbb03088bec37a61231036461,failed,no_progress,1,0,yes,43.9,8,20676,unknown,unknown,0,0,0,none (no actions),none
+hg2k/c6936d219db8e6635d25,failed,no_progress,1,0,no,50.3,9,20396,unknown,unknown,1,0,1,low,interpreter_down
+hg2k/c6b3e4d47d933b057aab32c9c29c4221,failed,no_progress,1,0,no,490.0,17,94372,unknown,unknown,4,2,2,low,downgrade
+hg2k/c7e9a91256c9c5db1676aa3c240531cf,passed (fixed),fixed,1,1,yes,53.4,4,9351,unknown,unknown,1,1,0,high,none
+hg2k/c7ec9a30052127c7a1ad169eeb83f159,failed,no_progress,1,0,no,24.7,8,17322,unknown,unknown,0,0,0,none (no actions),none
+hg2k/c97fe158082000ae06ad624527433de6,passed as is,unknown,1,1,yes,3.5,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/ca851e39229551208c0d,failed,no_progress,1,0,no,148.2,14,77440,unknown,unknown,6,4,2,low,downgrade interpreter_down
+hg2k/cb0833a03a7d30c6d6e0,failed,no_progress,1,0,no,125.4,11,58399,unknown,unknown,4,2,2,low,interpreter_down
+hg2k/cd045c3663f0fe2cd0e92d88a8ae2274,failed,no_progress,1,0,no,112.3,13,46530,unknown,unknown,6,2,4,low,interpreter_down
+hg2k/cf4b324f8955bc56ce0ff9399d9fdea6,failed,no_progress,1,0,no,37.5,13,30805,unknown,unknown,1,0,1,low,none
+hg2k/cfaad5763fb7471aed85,failed,no_progress,1,0,no,99.1,16,56959,unknown,unknown,8,4,4,low,interpreter_down
+hg2k/d0bb1f94cda69a5e7c96d1742cc5adca,passed (fixed),fixed,1,1,yes,79.5,4,20340,unknown,unknown,1,1,0,high,none
+hg2k/d11c77c5565482e965d1919291044470,failed,no_progress,1,0,no,26.6,7,14747,unknown,unknown,0,0,0,none (no actions),none
+hg2k/d1899f011ae41b26fb6e,passed (fixed),fixed,1,1,yes,108.2,17,89301,unknown,unknown,5,5,0,medium,none
+hg2k/d1af2b73d38fbceee5c848fc9cf641ce,failed,no_progress,1,0,no,25.5,9,19962,unknown,unknown,0,0,0,none (no actions),none
+hg2k/d3bf8d7a1867aed16d30,failed,no_progress,1,0,no,66.0,17,44959,unknown,unknown,5,3,2,low,interpreter_down
+hg2k/d44fde5d323473ce8be7,passed (fixed),fixed,1,1,yes,24.5,4,8174,unknown,unknown,1,1,0,high,none
+hg2k/d6aa922505c4e5f21f2f,failed,no_progress,1,0,no,60.4,10,31307,unknown,unknown,4,3,1,low,interpreter_down
+hg2k/d97eb37da84ce7329de6,passed (fixed),fixed,1,1,yes,28.0,4,15383,unknown,unknown,1,1,0,high,none
+hg2k/da6c11fad0fc1966aa057e62bacccb2d,failed,no_progress,1,0,no,78.8,11,29622,unknown,unknown,3,2,1,low,interpreter_down
+hg2k/db7b6db7035dd48e5902,failed,no_progress,1,0,no,25.3,8,17414,unknown,unknown,0,0,0,none (no actions),none
+hg2k/dffb8de093502b153e85,failed,no_progress,1,0,no,26.7,10,22067,unknown,unknown,0,0,0,none (no actions),none
+hg2k/e294562759ff2755486e,failed,no_progress,1,0,no,29.4,7,14747,unknown,unknown,0,0,0,none (no actions),none
+hg2k/e4907ccc9f6c1bb49b17,failed,no_progress,1,0,yes,1475.1,7,15673,unknown,unknown,0,0,0,none (no actions),none
+hg2k/e5fe0a832872c2b1cebe473c7cf6fb07,passed (fixed),fixed,1,1,yes,21.1,7,22571,unknown,unknown,2,2,0,medium,none
+hg2k/e68c2bcb3d0893eafc0025d1104a8c4a,failed,no_progress,1,0,yes,145.2,15,53777,unknown,unknown,2,2,0,medium,none
+hg2k/e6e53cbe679d3ec77e25,failed,no_progress,1,0,no,44.9,13,30500,unknown,unknown,1,1,0,medium,none
+hg2k/e93532d5e7ddf0ec56c336499165c4dc,passed (fixed),fixed,1,1,yes,25.7,8,17087,unknown,unknown,2,1,1,low,none
+hg2k/e9421f06ea3a62bfbb8c,failed,no_progress,1,0,no,152.3,20,79403,unknown,unknown,6,0,6,low,none
+hg2k/ead9898bd3c973c40429,failed,no_progress,1,0,no,36.5,8,17222,unknown,unknown,3,0,3,low,none
+hg2k/eba2bf1a0ecd3e541146e98f35d49739,failed,model_stopped,1,0,yes,1664.0,28,179876,unknown,unknown,7,4,3,low,downgrade interpreter_down
+hg2k/ec3adc02d927375f13d0,failed,no_progress,1,0,no,37.9,10,24294,unknown,unknown,1,1,0,medium,none
+hg2k/ec8ddab12364323c97d4e36459174f0d,failed,no_progress,1,0,no,91.3,23,75853,unknown,unknown,3,3,0,medium,downgrade
+hg2k/ef4fc7fb905be7191cc2beb1421da37c,failed,step_cap,1,0,no,783.9,30,140003,unknown,unknown,11,3,8,low,none
+hg2k/efbe081b2bde5662cc1e76db0e12289e,passed (fixed),fixed,1,1,yes,29.6,6,15047,unknown,unknown,2,1,1,medium,none
+hg2k/f112560fd04ce43c53d4,passed (fixed),fixed,1,1,yes,10.7,5,10200,unknown,unknown,1,1,0,high,none
+hg2k/f150b59dd68500099a56184dc25f1300,failed,no_progress,1,0,no,51.2,9,19798,unknown,unknown,0,0,0,none (no actions),none
+hg2k/f18b7b54830270b01b99ba5e78024a39,failed,no_progress,1,0,yes,262.0,25,119719,unknown,unknown,10,6,4,low,interpreter_down
+hg2k/f1c94490e636a4ed54b4,passed (fixed),fixed,1,1,yes,18.8,4,10494,unknown,unknown,1,1,0,high,none
+hg2k/f2608cbe54403edb0b13,passed as is,unknown,1,1,yes,43.6,0,0,unknown,unknown,0,0,0,none (no actions),none
+hg2k/f3ce814ee66c965638fe,failed,no_progress,1,0,no,39.6,12,31799,unknown,unknown,2,0,2,low,none
+hg2k/f435aa0ccd498b0840d2407d599bf31d,failed,no_progress,1,0,no,49.6,9,19819,unknown,unknown,2,0,2,low,interpreter_down
+hg2k/f66cb485a3f3353402a5,failed,no_progress,1,0,no,181.1,13,31467,unknown,unknown,4,0,4,low,interpreter_down
+hg2k/f940f98fbbac84d35e8d,failed,no_progress,1,0,no,101.2,10,27009,unknown,unknown,5,4,1,low,interpreter_down
+hg2k/fbca5503c391c265f958f49b60af6bae,failed,no_progress,1,0,yes,24.9,11,26591,unknown,unknown,1,1,0,medium,none

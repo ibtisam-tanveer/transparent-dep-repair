@@ -1,0 +1,31 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+Quantum-Accelerators/quacc,failed,no_progress,1,0,n/a,256.2,8,27297,194,194,0,0,0,none (no actions),none
+automl/neps,failed,no_progress,1,0,n/a,849.8,14,49303,201,123,10,9,1,low,interpreter_down
+basxsoftwareassociation/basxconnect,passed (fixed),fixed,1,1,n/a,187.3,4,8712,8,0,2,2,0,high,none
+diefenbach/django-lfs,not run,error: LLM call failed: Request timed out.,1,0,n/a,1063.3,6,15100,1766,80,4,4,0,medium,conda_fallback
+dlubal-software/rfem_python_client,passed (fixed),fixed,1,1,n/a,325.4,8,52452,23,0,12,12,0,medium,none
+elifesciences/elife-bot,failed,no_progress,1,0,n/a,443.1,18,93889,265,1,22,21,1,low,none
+ethereum/py-evm,failed,no_progress,1,0,n/a,209.5,9,27256,103,103,0,0,0,none (no actions),none
+fillll/reddit2telegram,failed,no_progress,1,0,n/a,126.3,8,18455,3,3,0,0,0,none (no actions),none
+gazzolalab/miv-os,failed,no_progress,1,0,n/a,549.4,16,95390,350,1,20,19,1,low,system_deps
+google-deepmind/acme,failed,no_progress,1,0,n/a,274.4,9,31287,1047,1047,0,0,0,none (no actions),none
+hazyresearch/meerkat,failed,no_progress,1,0,n/a,694.0,8,26632,358,358,0,0,0,none (no actions),none
+injectivelabs/sdk-python,failed,no_progress,1,0,n/a,243.0,14,41461,120,8,3,2,1,low,none
+jacebrowning/memegen,passed (fixed),fixed,1,1,n/a,226.9,5,19936,74,0,14,13,1,medium-high,none
+juju/python-libjuju,passed (fixed),fixed,1,1,n/a,326.0,4,12313,22,0,3,3,0,high,none
+kevinmusgrave/pytorch-metric-learning,failed,no_progress,1,0,n/a,1171.5,14,54301,242,2,7,7,0,medium,none
+langchain-ai/langgraph,passed (fixed),fixed,1,1,n/a,159.1,5,20526,43,0,9,7,2,medium-high,none
+lmcinnes/umap,failed,no_progress,1,0,n/a,1096.2,12,53308,84,4,13,13,0,medium,conda_fallback
+menpo/menpo,failed,no_progress,1,0,n/a,669.4,13,72207,245,2,17,16,1,low,conda_fallback interpreter_down
+microsoftgraph/msgraph-sdk-python-core,failed,no_progress,1,0,n/a,276.2,13,45337,16,3,5,1,4,low,interpreter_down
+mopidy/mopidy,failed,no_progress,1,0,n/a,220.3,13,39203,89,1,5,5,0,medium,none
+oarriaga/paz,not run,error: LLM call failed: Request timed out.,1,0,n/a,596.2,0,0,unknown,unknown,0,0,0,none (no actions),none
+psf/pyperf,failed,no_progress,1,0,n/a,343.0,11,40713,8,2,3,3,0,medium,none
+pureqml/qmlcore,failed,no_progress,1,0,n/a,173.2,9,24659,5,5,0,0,0,none (no actions),none
+qiboteam/qibo,not run,error: LLM call failed: Request timed out.,1,0,n/a,1060.7,4,10693,102,102,12,12,0,medium,none
+quantumjot/btrack,failed,no_progress,1,0,n/a,326.7,16,77209,65,1,12,12,0,medium,none
+rlberry-py/rlberry,failed,no_progress,1,0,n/a,877.4,12,68709,255,181,8,8,0,medium,none
+rollbar/pyrollbar,failed,step_cap,1,0,n/a,659.8,4,33666,539,539,0,0,0,none (no actions),none
+smarr/rebench,failed,no_progress,1,0,n/a,395.0,11,40571,28,27,1,1,0,medium,none
+tefra/xsdata,passed (fixed),fixed,1,1,n/a,263.2,5,16172,41,0,7,7,0,high,none
+uploadcare/pyuploadcare,passed (fixed),fixed,1,1,n/a,125.3,7,18906,54,0,4,4,0,medium,none

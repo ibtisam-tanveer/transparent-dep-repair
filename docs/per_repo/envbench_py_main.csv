@@ -1,0 +1,330 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+Lightning-AI/litgpt,failed,step_cap,1,0,n/a,1333.8,17,137158,436,436,68,62,6,low,none
+Mirascope/mirascope,passed (fixed),fixed,1,1,n/a,721.9,10,66502,187,0,49,20,29,low,conda_fallback
+Modalities/modalities,failed,no_progress,1,0,n/a,558.8,11,66450,275,275,44,42,2,low,none
+Quantum-Accelerators/quacc,failed,no_progress,1,0,n/a,245.0,8,27421,194,194,0,0,0,none (no actions),none
+The-OpenROAD-Project/OpenLane,failed,no_progress,1,0,n/a,154.9,10,33876,17,11,6,6,0,medium,none
+adamchainz/django-mysql,passed (fixed),fixed,1,1,n/a,88.3,7,16626,25,0,4,4,0,high,none
+adbar/trafilatura,failed,no_progress,1,0,n/a,206.4,11,48434,42,3,22,16,6,low,none
+ai4co/rl4co,failed,no_progress,1,0,n/a,1591.7,17,116161,555,8,36,27,9,low,interpreter_down
+ajenti/ajenti,failed,no_progress,1,0,n/a,233.8,12,42506,439,439,1,0,1,low,none
+alexhernandezgarcia/gflownet,failed,step_cap,1,0,n/a,1171.7,10,64069,425,53,33,33,0,medium,conda_fallback
+alteryx/featuretools,passed (fixed),fixed,1,1,n/a,229.9,8,29391,144,0,11,10,1,low,none
+amperser/proselint,failed,no_progress,1,0,n/a,108.0,10,36125,10,2,11,8,3,low,none
+andreidrang/python-rucaptcha,passed (fixed),fixed,1,1,n/a,50.7,4,8415,25,0,1,1,0,high,none
+andrew-codechimp/HA-Battery-Notes,passed (fixed),fixed,1,1,n/a,127.9,4,7935,1,0,1,1,0,high,none
+ansible/ansible-zuul-jobs,passed (fixed),fixed,1,1,n/a,125.6,6,15156,6,0,5,5,0,high,none
+ansible/molecule,passed (fixed),fixed,1,1,n/a,125.6,5,14862,113,0,11,8,3,medium-high,none
+apiflask/apiflask,failed,no_progress,1,0,n/a,169.9,11,39641,40,1,2,2,0,medium,none
+artesiawater/hydropandas,failed,no_progress,1,0,n/a,331.3,13,78547,52,4,13,13,0,medium,none
+asdf-format/asdf,failed,no_progress,1,0,n/a,215.8,16,73907,156,2,18,18,0,medium,none
+asdf-format/asdf-standard,failed,no_progress,1,0,n/a,132.6,12,61271,22,1,5,5,0,medium,none
+astropy/extension-helpers,failed,no_progress,1,0,n/a,169.2,11,35651,10,3,4,3,1,low,none
+astropy/photutils,failed,no_progress,1,0,n/a,446.2,17,93522,566,4,12,12,0,medium,system_deps
+astropy/regions,not run,error: LLM call failed: the response contained no choices,1,0,n/a,1917.6,3,4323,239,239,0,0,0,none (no actions),none
+astropy/reproject,failed,no_progress,1,0,n/a,261.7,11,40504,151,5,8,8,0,medium,none
+automl/neps,failed,no_progress,1,0,n/a,804.6,13,45056,201,123,9,8,1,low,interpreter_down
+avaiga/taipy-core,failed,no_progress,1,0,n/a,288.4,14,81914,435,288,8,8,0,medium,none
+basxsoftwareassociation/basxconnect,passed (fixed),fixed,1,1,n/a,121.6,4,8710,8,0,2,2,0,high,none
+basxsoftwareassociation/bread,passed (fixed),fixed,1,1,n/a,184.0,5,16653,19,0,7,4,3,medium-high,none
+bdaiinstitute/spatialmath-python,passed (fixed),fixed,1,1,n/a,121.8,4,8996,20,0,2,2,0,high,none
+beeware/briefcase,failed,no_progress,1,0,n/a,203.5,11,33804,354,3,10,10,0,medium,none
+benadida/helios-server,failed,no_progress,1,0,n/a,132.7,13,56733,158,158,0,0,0,none (no actions),none
+benthayer/git-gud,passed (fixed),fixed,1,1,n/a,61.8,4,8128,25,0,1,1,0,high,none
+bioimage-io/spec-bioimage-io,passed (fixed),fixed,1,1,n/a,1164.9,5,19182,56,0,6,6,0,high,none
+biothings/biothings.api,failed,step_cap,1,0,n/a,683.0,14,95410,186,186,66,64,2,low,none
+bitcart/bitcart,failed,no_progress,1,0,n/a,185.0,10,37180,66,66,0,0,0,none (no actions),none
+bmun/huxley,failed,no_progress,1,0,n/a,210.4,13,49259,326,19,12,4,8,low,interpreter_down
+bottlecapdave/homeassistant-octopusenergy,passed (fixed),fixed,1,1,n/a,185.6,5,12479,489,0,5,4,1,medium-high,none
+bradenm/micropy-cli,failed,no_progress,1,0,n/a,104.6,9,30537,83,83,0,0,0,none (no actions),none
+bradyajohnston/molecularnodes,failed,no_progress,1,0,n/a,256.2,14,55105,72,7,12,11,1,low,interpreter_down
+brainglobe/brainrender,failed,no_progress,1,0,n/a,380.2,15,76721,158,1,19,15,4,low,interpreter_down
+brightway-lca/brightway2-io,passed (fixed),fixed,1,1,n/a,142.1,4,13315,23,0,3,3,0,high,none
+calliope-project/calliope,passed (fixed),fixed,1,1,n/a,141.6,5,13304,35,0,5,5,0,high,none
+camdavidsonpilon/lifelines,passed (fixed),fixed,1,1,n/a,185.6,5,17096,25,0,8,8,0,high,none
+cantools/cantools,failed,no_progress,1,0,n/a,200.1,11,41359,27,3,7,7,0,medium,none
+castagnait/plugin.video.netflix,failed,no_progress,1,0,n/a,219.4,12,42417,18,5,2,1,1,low,none
+catalystneuro/roiextractors,failed,no_progress,1,0,n/a,323.9,16,69000,35,2,17,15,2,low,interpreter_down
+cclib/cclib,failed,no_progress,1,0,n/a,242.4,11,42105,160,19,10,7,3,low,conda_fallback
+cda-tum/mqt-bench,passed (fixed),fixed,1,1,n/a,336.7,15,83509,162,0,19,15,4,low,none
+censys/censys-python,passed (fixed),fixed,1,1,n/a,72.3,6,15030,67,0,4,3,1,medium,none
+centre-for-humanities-computing/dacy,failed,no_progress,1,0,n/a,456.3,8,25493,141,141,0,0,0,none (no actions),none
+ceph/ceph-ansible,failed,no_progress,1,0,n/a,151.5,12,43809,75,42,3,3,0,medium,none
+cherrypy/cheroot,passed (fixed),fixed,1,1,n/a,234.0,13,56413,32,0,12,10,2,low,none
+ciscotestautomation/genieparser,failed,no_progress,1,0,n/a,8911.0,8,17051,unknown,unknown,0,0,0,none (no actions),none
+cityofzion/neo3-boa,failed,no_progress,1,0,n/a,346.9,12,57029,109,107,3,3,0,medium,none
+claritychallenge/clarity,failed,step_cap,1,0,n/a,625.1,19,129613,524,524,64,58,6,low,none
+cltk/cltk,failed,no_progress,1,0,n/a,682.0,23,162510,42,3,15,12,3,low,downgrade interpreter_down
+columnflow/columnflow,failed,no_progress,1,0,n/a,383.7,12,46852,66,3,4,4,0,medium,none
+commaai/comma10k,failed,no_progress,1,0,n/a,139.4,11,29766,2,1,1,1,0,medium,none
+compserv/hknweb,failed,no_progress,1,0,n/a,257.5,12,57167,445,2,6,2,4,low,none
+conan-io/conan-package-tools,failed,no_progress,1,0,n/a,146.4,12,39675,2,2,2,2,0,medium,none
+conda-forge/staged-recipes,passed as is,unknown,1,1,n/a,26.9,0,0,0,0,0,0,0,none (no actions),none
+convexengineering/gpkit,failed,no_progress,1,0,n/a,355.1,12,58747,20,3,9,8,1,low,conda_fallback
+cookiecutter/cookiecutter,passed (fixed),fixed,1,1,n/a,62.0,4,8364,51,0,2,2,0,high,none
+couchbase/cbmonitor,failed,model_stopped,1,0,n/a,63.4,4,8499,22,22,1,1,0,medium,none
+cpcloud/protoletariat,passed (fixed),fixed,1,1,n/a,54.3,4,8141,3,0,1,1,0,high,none
+cvxgrp/cvxportfolio,passed (fixed),fixed,1,1,n/a,136.2,6,16061,5,0,4,4,0,high,none
+dagshub/client,failed,no_progress,1,0,n/a,159.4,10,35593,122,122,0,0,0,none (no actions),none
+datactive/bigbang,failed,no_progress,1,0,n/a,594.1,11,32172,75,1,5,5,0,medium,none
+datamol-io/datamol,failed,no_progress,1,0,n/a,394.6,15,102054,197,2,18,17,1,low,interpreter_down
+datamol-io/graphium,failed,no_progress,1,0,n/a,845.5,12,86086,450,23,31,26,5,low,interpreter_down
+dbiir/uer-py,failed,no_progress,1,0,n/a,1138.8,11,82090,161,2,9,9,0,medium,none
+de7vid/klingon-assistant-data,passed (fixed),fixed,1,1,n/a,98.5,5,13063,3,0,2,2,0,high,none
+democracyclub/everyelection,failed,no_progress,1,0,n/a,313.6,12,47461,42,2,10,8,2,low,none
+democracyclub/uk-polling-stations,failed,model_stopped,1,0,n/a,874.4,7,56261,177,177,0,0,0,none (no actions),none
+dfki-ric/phobos,failed,no_progress,1,0,n/a,278.4,11,41053,142,92,7,6,1,low,none
+diefenbach/django-lfs,failed,no_progress,1,0,n/a,645.9,15,67297,1766,32,7,7,0,medium,conda_fallback
+diofant/diofant,passed (fixed),fixed,1,1,n/a,400.0,5,18197,222,0,8,8,0,high,none
+dj-stripe/dj-stripe,passed (fixed),fixed,1,1,n/a,71.7,4,8470,40,0,2,2,0,high,none
+dlubal-software/rfem_python_client,passed (fixed),fixed,1,1,n/a,230.7,5,20689,23,0,12,11,1,medium-high,none
+dnarayanan/powderday,failed,no_progress,1,0,n/a,180.4,8,27003,277,277,0,0,0,none (no actions),none
+dtmilano/androidviewclient,failed,no_progress,1,0,n/a,299.4,12,42509,24,16,4,3,1,low,conda_fallback
+eastsidepreparatoryschool/epschedule,passed as is,unknown,1,1,n/a,115.9,0,0,0,0,0,0,0,none (no actions),none
+ecds/readux,failed,no_progress,1,0,n/a,374.4,21,138592,755,30,37,19,18,low,none
+econ-ark/hark,passed (fixed),fixed,1,1,n/a,229.5,6,19457,9,0,6,6,0,high,none
+eggpi/citationhunt,passed (fixed),fixed,1,1,n/a,81.6,5,13920,17,0,6,6,0,high,none
+elifesciences/elife-bot,failed,no_progress,1,0,n/a,234.9,10,38996,265,265,0,0,0,none (no actions),none
+ellmetha/django-machina,failed,no_progress,1,0,n/a,226.2,16,65630,511,3,10,7,3,low,none
+embeddings-benchmark/mteb,failed,no_progress,1,0,n/a,1085.9,12,56236,54,2,12,11,1,low,none
+emdgroup/baybe,passed (fixed),fixed,1,1,n/a,419.5,16,94733,426,0,25,19,6,medium-high,none
+emi-group/evox,failed,no_progress,1,0,n/a,201.2,10,33644,105,105,0,0,0,none (no actions),none
+ethereum/py-evm,failed,no_progress,1,0,n/a,237.3,11,54618,103,7,6,6,0,medium,none
+eylles/pywal16,failed,no_progress,1,0,n/a,88.2,9,24021,4,4,0,0,0,none (no actions),none
+fabric/fabric,failed,no_progress,1,0,n/a,142.6,11,34940,32,1,7,6,1,low,none
+facebookresearch/hydra,passed (fixed),fixed,1,1,n/a,422.9,15,80310,85,0,20,17,3,low,interpreter_down
+facebookresearch/nevergrad,failed,no_progress,1,0,n/a,367.9,8,26792,183,183,0,0,0,none (no actions),none
+fatal1ty/mashumaro,passed (fixed),fixed,1,1,n/a,124.3,5,14726,59,0,9,9,0,high,none
+fedora-python/portingdb,failed,no_progress,1,0,n/a,124.0,9,27146,9,9,0,0,0,none (no actions),none
+fhempy/fhempy,failed,no_progress,1,0,n/a,334.7,11,60705,125,125,0,0,0,none (no actions),none
+fillll/reddit2telegram,failed,no_progress,1,0,n/a,137.8,8,18436,3,3,0,0,0,none (no actions),none
+fixator10/fixator10-cogs,failed,no_progress,1,0,n/a,99.2,9,27784,273,273,0,0,0,none (no actions),none
+flairNLP/fundus,passed (fixed),fixed,1,1,n/a,80.4,4,8114,6,0,1,1,0,high,none
+flask-middleware/flask-security,passed (fixed),fixed,1,1,n/a,412.7,15,100852,170,0,53,52,1,medium-high,none
+flav-io/flavio,failed,no_progress,1,0,n/a,469.9,12,46997,32,2,7,5,2,low,interpreter_down
+folio-fse/folio_migration_tools,passed (fixed),fixed,1,1,n/a,120.0,6,20338,382,0,12,11,1,medium-high,none
+fonttools/fontbakery,not run,error: LLM call failed: the response contained no choices,1,0,n/a,998.0,15,76530,266,23,20,17,3,low,none
+gamesdonequick/donation-tracker,failed,no_progress,1,0,n/a,187.3,9,21934,2,2,1,1,0,medium,none
+gazzolalab/miv-os,failed,no_progress,1,0,n/a,332.4,17,77211,350,1,24,23,1,low,system_deps
+getnikola/plugins,failed,no_progress,1,0,n/a,310.3,12,45245,827,125,10,9,1,low,interpreter_down
+getsentry/sentry-python,failed,no_progress,1,0,n/a,183.4,8,27072,587,587,0,0,0,none (no actions),none
+giampaolo/pyftpdlib,passed (fixed),fixed,1,1,n/a,157.8,14,43443,22,0,5,4,1,medium,interpreter_down
+giskard-ai/giskard,failed,step_cap,1,0,n/a,1749.4,19,158574,738,47,66,60,6,low,none
+google-deepmind/acme,failed,no_progress,1,0,n/a,307.0,8,25775,1047,1047,0,0,0,none (no actions),none
+google/trax,failed,no_progress,1,0,n/a,1474.7,14,54990,81,65,10,9,1,low,interpreter_down
+google/uncertainty-baselines,failed,no_progress,1,0,n/a,833.2,17,85945,1965,437,15,13,2,low,none
+google/yapf,passed as is,unknown,1,1,n/a,54.7,0,0,0,0,0,0,0,none (no actions),none
+googlecloudplatform/gsutil,failed,no_progress,1,0,n/a,336.3,14,47935,10,4,3,3,0,medium,none
+googlefonts/gftools,failed,no_progress,1,0,n/a,254.4,8,27187,35,35,0,0,0,none (no actions),none
+gpflow/gpflow,passed (fixed),fixed,1,1,n/a,290.1,10,50414,283,0,15,12,3,low,none
+guardrails-ai/guardrails,failed,no_progress,1,0,n/a,864.3,19,101349,102,2,24,17,7,low,interpreter_down
+gymrek-lab/TRTools,passed (fixed),fixed,1,1,n/a,164.7,6,15776,20,0,4,4,0,medium,none
+hackerspace-ntnu/website,failed,no_progress,1,0,n/a,131.1,8,18553,1,1,0,0,0,none (no actions),none
+has2k1/plotnine,failed,no_progress,1,0,n/a,486.7,15,75180,51,2,10,5,5,low,interpreter_down
+hazyresearch/meerkat,failed,no_progress,1,0,n/a,468.7,8,26435,87,87,0,0,0,none (no actions),none
+hhursev/recipe-scrapers,failed,no_progress,1,0,n/a,134.8,11,29026,13,1,1,1,0,medium,none
+hips/autograd,passed (fixed),fixed,1,1,n/a,111.8,5,13078,44,0,6,6,0,high,none
+huggingface/datasets,failed,no_progress,1,0,n/a,1551.9,17,121179,423,9,49,43,6,low,conda_fallback
+ibm/ibmi-bob,failed,no_progress,1,0,n/a,201.4,14,50841,3,3,2,1,1,low,none
+idaholab/civet,failed,no_progress,1,0,n/a,224.5,10,28956,16,16,1,0,1,low,interpreter_down
+ing-bank/probatus,passed (fixed),fixed,1,1,n/a,272.0,5,17452,43,0,6,6,0,high,none
+injectivelabs/sdk-python,failed,no_progress,1,0,n/a,282.4,15,43909,120,8,3,3,0,medium,none
+intake/intake,failed,no_progress,1,0,n/a,368.9,13,83701,67,1,21,17,4,low,none
+internetarchive/brozzler,failed,no_progress,1,0,n/a,153.5,11,41429,40,25,6,5,1,low,none
+iree-org/iree-llvm-sandbox,failed,no_progress,1,0,n/a,400.5,16,87515,476,234,13,11,2,low,none
+islandora/documentation,passed (fixed),fixed,1,1,n/a,67.9,4,7990,1,0,1,1,0,high,none
+iss-mimic/mimic,failed,no_progress,1,0,n/a,179.5,10,34350,17,8,5,5,0,medium,none
+jacebrowning/memegen,passed (fixed),fixed,1,1,n/a,174.2,5,19894,74,0,14,13,1,medium-high,none
+jackdewinter/pymarkdown,passed (fixed),fixed,1,1,n/a,127.3,4,8157,161,0,1,1,0,high,none
+jageo/lobsterpy,passed (fixed),fixed,1,1,n/a,124.2,4,10649,9,0,2,2,0,high,none
+jaraco/inflect,passed (fixed),fixed,1,1,n/a,65.1,4,8691,6,0,3,3,0,high,none
+jaraco/irc,passed (fixed),fixed,1,1,n/a,89.8,10,32875,18,0,3,3,0,high,none
+jaraco/keyring,passed (fixed),fixed,1,1,n/a,180.3,12,42025,31,0,11,7,4,low,conda_fallback
+jazzband/pip-tools,failed,no_progress,1,0,n/a,181.9,12,35908,34,1,5,5,0,medium,none
+jazzband/tablib,failed,no_progress,1,0,n/a,157.7,11,30034,3,1,1,1,0,medium,none
+jazzband/wagtailmenus,passed (fixed),fixed,1,1,n/a,99.6,7,17090,3,0,3,3,0,medium,none
+jmetal/jmetalpy,passed (fixed),fixed,1,1,n/a,164.1,4,12309,10,0,3,3,0,high,none
+johnsnowlabs/nlu,not run,error: LLM call failed: the response contained no choices,1,0,n/a,1555.0,8,22022,363,363,0,0,0,none (no actions),none
+jonlabelle/sublimejsprettier,failed,no_progress,1,0,n/a,104.9,9,23763,4,4,1,1,0,medium,none
+juju/python-libjuju,passed (fixed),fixed,1,1,n/a,215.8,4,12323,22,0,3,3,0,high,none
+jupyter/qtconsole,passed (fixed),fixed,1,1,n/a,81.8,4,8255,18,0,2,2,0,high,none
+karlicoss/hpi,failed,no_progress,1,0,n/a,183.8,11,40421,143,143,0,0,0,none (no actions),none
+kedro-org/kedro,failed,no_progress,1,0,n/a,275.9,11,48549,103,3,9,8,1,low,none
+kerneltuner/kernel_tuner,failed,no_progress,1,0,n/a,195.3,10,33254,57,57,0,0,0,none (no actions),none
+kevinmusgrave/pytorch-metric-learning,failed,no_progress,1,0,n/a,527.6,16,72748,14,1,4,4,0,medium,none
+lagolunatic/wwrando,failed,no_progress,1,0,n/a,189.2,11,41107,59,39,5,5,0,medium,none
+langchain-ai/langgraph,passed (fixed),fixed,1,1,n/a,118.0,5,20477,43,0,9,7,2,medium-high,none
+lark-parser/lark,passed (fixed),fixed,1,1,n/a,143.4,10,32820,19,0,7,7,0,medium,none
+learning-and-intelligent-systems/predicators,failed,no_progress,1,0,n/a,642.4,17,83206,618,11,30,26,4,low,conda_fallback
+lest/prometheus-rpm,passed (fixed),fixed,1,1,n/a,104.0,7,34155,2,0,3,3,0,medium,none
+lhotse-speech/lhotse,failed,step_cap,1,0,n/a,618.9,22,150706,371,22,55,51,4,low,none
+libensemble/libensemble,failed,no_progress,1,0,n/a,402.5,10,47219,178,178,0,0,0,none (no actions),none
+librephotos/librephotos,failed,no_progress,1,0,n/a,934.5,18,112368,458,7,37,22,15,low,none
+lichess4545/heltour,failed,no_progress,1,0,n/a,249.8,19,83939,452,25,25,14,11,low,interpreter_down
+lightkurve/lightkurve,failed,no_progress,1,0,n/a,679.6,13,46823,38,2,6,5,1,low,interpreter_down
+litex-hub/litex-boards,failed,no_progress,1,0,n/a,462.5,17,60847,986,4,7,6,1,low,none
+llm-random/llm-random,failed,no_progress,1,0,n/a,363.6,11,48128,202,13,10,9,1,low,none
+lmcinnes/umap,failed,no_progress,1,0,n/a,665.4,15,68021,84,5,15,14,1,low,conda_fallback interpreter_down
+lsstdesc/gcr-catalogs,failed,no_progress,1,0,n/a,220.3,19,71852,35,2,7,6,1,low,none
+m-o-a-t/moat-mqtt,failed,no_progress,1,0,n/a,257.9,14,63961,83,19,15,13,2,low,none
+mad-lab-fau/biopsykit,failed,no_progress,1,0,n/a,533.2,20,110688,261,4,20,19,1,low,none
+mampfes/hacs_waste_collection_schedule,passed (fixed),fixed,1,1,n/a,169.8,5,15185,31,0,6,6,0,high,none
+mansenfranzen/autodoc_pydantic,passed (fixed),fixed,1,1,n/a,81.7,6,28504,13,0,5,5,0,medium,none
+marimo-team/marimo,failed,no_progress,1,0,n/a,1527.1,19,139758,628,12,46,41,5,low,none
+markqvist/reticulum,failed,no_progress,1,0,n/a,306.7,11,39959,34,8,5,5,0,medium,none
+matchms/matchms,passed (fixed),fixed,1,1,n/a,133.1,5,15419,234,0,12,12,0,high,none
+materialsproject/custodian,passed (fixed),fixed,1,1,n/a,225.7,7,26790,114,0,5,5,0,high,conda_fallback
+materialsvirtuallab/monty,passed (fixed),fixed,1,1,n/a,232.3,5,14288,42,0,11,11,0,high,none
+matthiasvalvekens/pyhanko,failed,no_progress,1,0,n/a,457.8,14,67798,131,13,15,13,2,low,interpreter_down
+mause/duckdb_engine,failed,no_progress,1,0,n/a,271.2,11,42090,16,1,7,7,0,medium,none
+mdolab/openaerostruct,failed,no_progress,1,0,n/a,483.6,11,52539,47,21,6,6,0,medium,conda_fallback system_deps
+mdolab/pygeo,failed,no_progress,1,0,n/a,328.7,13,54964,92,35,16,10,6,low,interpreter_down system_deps
+meltano/sdk,failed,no_progress,1,0,n/a,108.7,9,30050,129,129,0,0,0,none (no actions),none
+menpo/menpo,failed,no_progress,1,0,n/a,488.8,14,78738,245,2,20,17,3,low,conda_fallback interpreter_down
+mercedes-benz/odxtools,failed,no_progress,1,0,n/a,168.5,13,51131,28,6,9,8,1,low,none
+mflowgen/mflowgen,passed (fixed),fixed,1,1,n/a,101.3,5,13841,2,0,2,2,0,high,none
+microsoft/torchgeo,failed,no_progress,1,0,n/a,950.2,17,66797,275,unknown,12,10,2,low,interpreter_down
+microsoftgraph/msgraph-sdk-python-core,failed,no_progress,1,0,n/a,156.2,12,41755,16,3,4,1,3,low,none
+mirageoscience/geoapps,failed,no_progress,1,0,n/a,439.0,12,44979,560,36,10,10,0,medium,none
+miurahr/aqtinstall,failed,no_progress,1,0,n/a,145.2,11,37969,20,2,10,7,3,low,none
+mne-tools/mne-lsl,failed,no_progress,1,0,n/a,204.9,9,26490,41,41,0,0,0,none (no actions),none
+mollie/mollie-api-python,passed (fixed),fixed,1,1,n/a,63.7,4,9834,71,0,3,3,0,high,none
+mopidy/mopidy,passed (fixed),fixed,1,1,n/a,171.2,10,32547,89,0,7,7,0,medium,conda_fallback
+mov-cli/mov-cli,passed as is,unknown,1,1,n/a,45.9,0,0,0,0,0,0,0,none (no actions),none
+mpmath/mpmath,passed (fixed),fixed,1,1,n/a,109.7,5,16498,34,0,6,6,0,high,none
+nabla-ntnu/nablaweb,failed,no_progress,1,0,n/a,419.7,29,144170,806,1,20,8,12,low,interpreter_down
+nakagami/pyfirebirdsql,failed,no_progress,1,0,n/a,216.6,12,36417,14,6,3,2,1,low,none
+naomiproject/naomi,not run,error: LLM call failed: the response contained no choices,1,0,n/a,1006.2,4,7625,77,77,0,0,0,none (no actions),none
+neptune-ai/neptune-client,failed,no_progress,1,0,n/a,553.7,16,86860,108,15,16,12,4,low,none
+netbox-community/netbox,failed,step_cap,1,0,n/a,507.9,21,137615,1808,10,54,24,30,low,conda_fallback
+neurogym/neurogym,failed,no_progress,1,0,n/a,281.2,12,53563,16,5,6,6,0,medium,none
+nextcord/nextcord,passed (fixed),fixed,1,1,n/a,138.1,7,23234,25,0,6,5,1,medium,none
+nixtla/neuralforecast,failed,no_progress,1,0,n/a,1221.9,8,59737,131,131,48,10,38,low,none
+nonebot/nonebot2,passed (fixed),fixed,1,1,n/a,143.5,5,14359,53,0,10,10,0,high,none
+nrbnlulu/strawberry-django-auth,failed,no_progress,1,0,n/a,215.1,19,90062,35,6,8,7,1,low,none
+nschloe/meshio,failed,no_progress,1,0,n/a,326.3,11,53640,78,unknown,12,12,0,medium,none
+numba/llvmlite,failed,no_progress,1,0,n/a,192.9,14,66808,14,1,11,9,2,low,conda_fallback interpreter_down
+oarriaga/paz,failed,no_progress,1,0,n/a,270.0,8,26913,245,245,0,0,0,none (no actions),none
+online-ml/river,failed,no_progress,1,0,n/a,473.2,10,41917,422,422,16,16,0,medium,conda_fallback
+open-cas/open-cas-linux,failed,no_progress,1,0,n/a,190.9,14,57568,1089,910,10,10,0,medium,none
+open-power/op-test,failed,no_progress,1,0,n/a,171.5,12,39184,20,7,4,4,0,medium,none
+open-pulse/openpulse,failed,no_progress,1,0,n/a,665.5,15,89828,673,49,20,17,3,low,none
+open-sdg/sdg-translations,passed (fixed),fixed,1,1,n/a,70.1,4,7982,1,0,1,1,0,high,none
+openml/automlbenchmark,failed,step_cap,1,0,n/a,2132.2,21,438503,191,19,56,52,4,low,conda_fallback
+openqasm/openqasm,failed,no_progress,1,0,n/a,148.0,10,25813,11,7,1,1,0,medium,none
+openreview/openreview-py,failed,no_progress,1,0,n/a,291.7,14,54560,181,4,4,4,0,medium,none
+ourresearch/oadoi,failed,no_progress,1,0,n/a,260.5,11,39366,215,215,0,0,0,none (no actions),none
+owid/etl,failed,no_progress,1,0,n/a,1334.5,32,308198,4315,1728,56,51,5,low,none
+pajbot/pajbot,failed,no_progress,1,0,n/a,427.0,21,108131,174,1,25,21,4,low,downgrade interpreter_down
+pasqal-io/pulser,passed (fixed),fixed,1,1,n/a,272.2,5,18338,308,0,7,7,0,medium,none
+pastas/pastas,failed,no_progress,1,0,n/a,280.5,15,51662,25,2,10,7,3,low,interpreter_down
+peering-manager/peering-manager,failed,no_progress,1,0,n/a,208.2,10,30867,4,1,2,2,0,medium,conda_fallback
+pgeu/pgeu-system,failed,no_progress,1,0,n/a,311.3,18,76859,1267,23,16,12,4,low,interpreter_down
+piccolo-orm/piccolo,failed,no_progress,1,0,n/a,215.2,11,48669,52,3,7,7,0,medium,none
+pika/pika,failed,no_progress,1,0,n/a,179.1,13,45753,30,8,7,6,1,low,interpreter_down
+piskvorky/smart_open,failed,no_progress,1,0,n/a,312.0,14,59557,51,1,14,12,2,low,none
+plasmapy/plasmapy,passed (fixed),fixed,1,1,n/a,152.1,4,8672,2,0,2,2,0,high,none
+platformio/platformio-core,passed (fixed),fixed,1,1,n/a,141.9,6,17939,134,0,8,8,0,high,none
+plotly/dash-bio,passed (fixed),fixed,1,1,n/a,236.7,9,39735,250,0,20,17,3,low,none
+pokepetter/ursina,failed,no_progress,1,0,n/a,223.7,14,48628,14,3,4,4,0,medium,none
+posit-dev/great-tables,passed (fixed),fixed,1,1,n/a,157.4,5,19912,115,0,14,14,0,high,none
+postgrespro/mamonsu,failed,no_progress,1,0,n/a,283.8,12,43518,19,1,7,5,2,low,interpreter_down
+pretalx/pretalx,failed,no_progress,1,0,n/a,279.9,11,35656,114,2,10,5,5,low,none
+project-improv/improv,failed,no_progress,1,0,n/a,310.1,15,67051,115,37,14,13,1,low,none
+psf/pyperf,failed,no_progress,1,0,n/a,199.0,11,41102,8,2,3,3,0,medium,none
+pureqml/qmlcore,failed,no_progress,1,0,n/a,138.1,9,24692,5,5,0,0,0,none (no actions),none
+pydmd/pydmd,passed (fixed),fixed,1,1,n/a,394.3,5,19480,63,0,6,6,0,high,none
+pylabrobot/pylabrobot,failed,no_progress,1,0,n/a,343.8,14,56692,68,6,10,8,2,low,none
+pymanopt/pymanopt,failed,no_progress,1,0,n/a,466.9,13,66542,209,2,10,9,1,low,interpreter_down
+pypa/distutils,failed,no_progress,1,0,n/a,188.3,11,69856,61,1,7,5,2,low,none
+pypa/pip,failed,no_progress,1,0,n/a,352.7,9,30764,119,119,0,0,0,none (no actions),none
+pypa/twine,passed (fixed),fixed,1,1,n/a,93.4,5,15039,44,0,9,9,0,high,none
+pypose/pypose,failed,no_progress,1,0,n/a,1109.3,11,47592,166,20,9,9,0,medium,none
+pysmt/pysmt,failed,no_progress,1,0,n/a,166.9,10,33650,88,88,0,0,0,none (no actions),none
+pysnmp/pysnmp,failed,no_progress,1,0,n/a,113.1,8,21123,12,12,0,0,0,none (no actions),none
+pytest-dev/pytest-xdist,failed,no_progress,1,0,n/a,164.3,12,36761,39,1,5,5,0,medium,downgrade
+python-control/python-control,failed,no_progress,1,0,n/a,606.2,14,48985,88,1,6,6,0,medium,conda_fallback
+python-markdown/markdown,failed,no_progress,1,0,n/a,137.2,16,54479,8,4,3,1,2,low,none
+python-openapi/openapi-core,failed,no_progress,1,0,n/a,118.1,8,26661,167,167,0,0,0,none (no actions),none
+python-poetry/poetry,failed,no_progress,1,0,n/a,258.9,13,49881,215,9,8,6,2,low,none
+python/importlib_metadata,passed (fixed),fixed,1,1,n/a,79.9,6,22602,4,0,4,4,0,high,none
+pyvisa/pyvisa,failed,no_progress,1,0,n/a,134.0,11,32863,17,1,2,2,0,medium,none
+qiboteam/qibo,failed,no_progress,1,0,n/a,1044.9,12,61818,102,5,19,18,1,low,interpreter_down
+qiboteam/qibocal,passed (fixed),fixed,1,1,n/a,383.5,21,104876,636,0,20,18,2,low,interpreter_down
+qiboteam/qibolab,failed,no_progress,1,0,n/a,105.3,8,24571,176,176,0,0,0,none (no actions),none
+qiita-spots/qiita,failed,no_progress,1,0,n/a,607.2,22,181034,192,9,53,52,1,low,conda_fallback
+quantumjot/btrack,failed,no_progress,1,0,n/a,242.3,12,44875,65,1,12,12,0,medium,none
+r-anime/holo,passed (fixed),fixed,1,1,n/a,58.5,4,7983,1,0,1,1,0,high,none
+rcmdnk/homebrew-file,passed (fixed),fixed,1,1,n/a,79.9,4,8725,7,0,3,3,0,high,none
+rdmorganiser/rdmo,passed (fixed),fixed,1,1,n/a,229.7,10,31958,112,0,5,4,1,low,none
+reagento/adaptix,failed,no_progress,1,0,n/a,441.3,16,77061,154,2,18,16,2,low,none
+revoxhere/duino-coin,failed,no_progress,1,0,n/a,202.3,11,35722,18,3,4,3,1,low,none
+rl-institut/spice_ev,passed (fixed),fixed,1,1,n/a,72.1,4,10541,18,0,2,2,0,high,none
+rlberry-py/rlberry,failed,no_progress,1,0,n/a,576.6,13,75955,255,153,8,8,0,medium,none
+robbievanleeuwen/section-properties,failed,no_progress,1,0,n/a,228.9,14,60012,34,1,10,5,5,low,interpreter_down
+roboflow/supervision,failed,no_progress,1,0,n/a,889.7,16,221308,47,4,15,13,2,low,interpreter_down
+robotframework/robotframework,failed,no_progress,1,0,n/a,293.6,10,33211,28,28,0,0,0,none (no actions),none
+rollbar/pyrollbar,failed,step_cap,1,0,n/a,431.7,16,105154,539,539,0,0,0,none (no actions),none
+roshan-research/hazm,failed,no_progress,1,0,n/a,114.9,10,33630,79,79,0,0,0,none (no actions),none
+rstcheck/rstcheck,passed (fixed),fixed,1,1,n/a,64.1,7,21889,11,0,4,4,0,high,none
+rubisco-sfa/ilamb,passed (fixed),fixed,1,1,n/a,202.1,5,22449,24,0,7,5,2,medium-high,system_deps
+sassoftware/python-sasctl,failed,no_progress,1,0,n/a,209.5,8,26931,151,151,0,0,0,none (no actions),none
+sasview/sasview,failed,no_progress,1,0,n/a,625.8,12,46364,1466,246,8,8,0,medium,conda_fallback
+scikit-rf/scikit-rf,failed,no_progress,1,0,n/a,796.6,15,112714,80,1,7,7,0,medium,none
+scitools/iris-grib,failed,no_progress,1,0,n/a,160.4,14,67388,287,2,5,3,2,low,none
+scott-griffiths/bitstring,passed as is,unknown,1,1,n/a,46.5,0,0,0,0,0,0,0,none (no actions),none
+scylladb/sphinx-scylladb-theme,passed (fixed),fixed,1,1,n/a,87.5,4,8110,3,0,1,1,0,high,none
+simplistix/testfixtures,failed,no_progress,1,0,n/a,255.4,9,29005,40,40,0,0,0,none (no actions),none
+skmin-lab/unixmd,failed,no_progress,1,0,n/a,187.0,12,38768,50,12,2,2,0,medium,none
+skrub-data/skrub,failed,no_progress,1,0,n/a,106.7,8,16752,unknown,unknown,0,0,0,none (no actions),none
+smarr/rebench,failed,no_progress,1,0,n/a,139.2,11,40696,28,27,1,1,0,medium,none
+spacetelescope/pysiaf,failed,no_progress,1,0,n/a,246.6,12,39163,40,1,4,3,1,low,none
+spec-first/connexion,failed,no_progress,1,0,n/a,141.5,8,24082,35,35,0,0,0,none (no actions),none
+sphinx-contrib/spelling,passed (fixed),fixed,1,1,n/a,140.5,12,43652,22,0,4,4,0,high,none
+sphinx-gallery/sphinx-gallery,failed,no_progress,1,0,n/a,349.3,14,59255,62,2,11,10,1,low,interpreter_down
+spotify/luigi,failed,no_progress,1,0,n/a,309.0,8,26632,219,219,0,0,0,none (no actions),none
+stan-dev/cmdstanpy,passed (fixed),fixed,1,1,n/a,99.1,4,11958,24,0,3,3,0,high,none
+starsimhub/starsim,failed,no_progress,1,0,n/a,217.6,11,45033,14,1,2,2,0,medium,none
+stopstalk/stopstalk-deployment,failed,no_progress,1,0,n/a,392.8,8,26978,323,295,1,0,1,low,interpreter_down
+strinking/futaba,failed,no_progress,1,0,n/a,123.4,8,18741,2,2,0,0,0,none (no actions),none
+sublimelinter/sublimelinter,failed,no_progress,1,0,n/a,123.3,8,26861,99,99,0,0,0,none (no actions),none
+tcprescott/sahasrahbot,failed,no_progress,1,0,n/a,157.1,8,18430,33,33,0,0,0,none (no actions),none
+tefra/xsdata,passed (fixed),fixed,1,1,n/a,134.0,5,16296,41,0,7,7,0,high,none
+tensorflow/model-analysis,failed,no_progress,1,0,n/a,996.9,13,96119,651,94,28,14,14,low,conda_fallback interpreter_down
+terminusdb/terminusdb-client-python,failed,no_progress,1,0,n/a,166.8,13,33176,15,4,3,2,1,low,interpreter_down
+terrapower/armi,failed,no_progress,1,0,n/a,484.1,15,82758,224,1,23,21,2,low,conda_fallback system_deps
+textext/textext,passed (fixed),fixed,1,1,n/a,111.7,10,31847,17,0,6,5,1,medium,conda_fallback
+theislab/cellrank,failed,no_progress,1,0,n/a,5726.6,12,50851,370,unknown,15,15,0,medium,conda_fallback system_deps
+theislab/scvelo,failed,no_progress,1,0,n/a,1142.7,14,79158,332,22,27,25,2,low,system_deps
+thouska/spotpy,failed,no_progress,1,0,n/a,362.7,13,54668,96,8,10,10,0,medium,system_deps
+timbrel/gitsavvy,failed,no_progress,1,0,n/a,133.8,9,32517,356,356,0,0,0,none (no actions),none
+tishka17/aiogram_dialog,passed (fixed),fixed,1,1,n/a,140.2,9,25314,33,0,7,7,0,high,none
+tmux-python/tmuxp,failed,no_progress,1,0,n/a,183.8,16,71535,48,8,14,14,0,medium,downgrade
+tommadness/kh2randomizer,passed (fixed),fixed,1,1,n/a,231.2,5,13932,51,0,6,6,0,high,none
+tortoise/tortoise-orm,passed (fixed),fixed,1,1,n/a,592.0,20,146872,50,0,46,45,1,low,downgrade
+transientskp/tkp,failed,no_progress,1,0,n/a,196.2,10,31679,25,25,0,0,0,none (no actions),none
+ubernostrum/django-registration,passed (fixed),fixed,1,1,n/a,61.1,4,8891,1,0,1,1,0,high,none
+ucoproject/uco,passed (fixed),fixed,1,1,n/a,43.0,4,8623,7,0,1,1,0,high,none
+ukri-excalibur/excalibur-tests,failed,no_progress,1,0,n/a,334.7,14,60661,46,21,7,6,1,low,interpreter_down
+uploadcare/pyuploadcare,passed (fixed),fixed,1,1,n/a,81.6,7,18913,54,0,4,4,0,medium,none
+uriyyo/fastapi-pagination,failed,no_progress,1,0,n/a,177.6,9,28969,306,306,0,0,0,none (no actions),none
+vacanza/python-holidays,failed,no_progress,1,0,n/a,227.7,13,59724,13,1,8,7,1,low,none
+valory-xyz/trader,failed,no_progress,1,0,n/a,292.6,11,45137,337,unknown,4,3,1,low,interpreter_down
+vertica/verticapy,passed (fixed),fixed,1,1,n/a,6325.4,14,47037,unknown,0,11,6,5,low,interpreter_down
+vespa-engine/pyvespa,passed (fixed),fixed,1,1,n/a,143.4,5,17818,10,0,6,6,0,high,none
+vkbottle/vkbottle,passed (fixed),fixed,1,1,n/a,147.3,6,19624,11,0,4,3,1,medium-high,none
+webcomics/dosage,failed,no_progress,1,0,n/a,288.2,11,43157,21,4,8,8,0,medium,none
+wilcoxjay/mypyvy,failed,no_progress,1,0,n/a,184.8,10,29558,15,2,1,1,0,medium,none
+wind-python/windpowerlib,passed (fixed),fixed,1,1,n/a,84.3,4,14955,11,0,2,2,0,high,none
+wireless-innovation-forum/spectrum-access-system,failed,no_progress,1,0,n/a,456.8,14,62859,117,29,16,13,3,low,system_deps
+wolph/python-progressbar,passed (fixed),fixed,1,1,n/a,87.2,4,8440,21,0,2,2,0,high,none
+wpi-lnl/lnldb,failed,no_progress,1,0,n/a,165.4,8,33599,807,807,7,6,1,low,interpreter_down
+xknx/xknx,failed,no_progress,1,0,n/a,221.4,13,36522,87,1,3,3,0,medium,none
+yourlabs/django-autocomplete-light,failed,no_progress,1,0,n/a,401.3,12,55340,52,35,12,7,5,low,none
+yt-project/unyt,failed,no_progress,1,0,n/a,248.2,13,49910,24,3,8,7,1,low,none
+yubico/yubikey-manager,failed,no_progress,1,0,n/a,205.5,17,71496,130,8,10,9,1,low,conda_fallback interpreter_down
+zappa/zappa,failed,no_progress,1,0,n/a,322.4,12,38486,25,8,3,2,1,low,none
+zostera/django-bootstrap3,passed as is,unknown,1,1,n/a,51.4,0,0,0,0,0,0,0,none (no actions),none
+zostera/django-bootstrap4,passed as is,unknown,1,1,n/a,37.1,0,0,0,0,0,0,0,none (no actions),none
+zostera/django-bootstrap5,passed as is,unknown,1,1,n/a,57.2,0,0,0,0,0,0,0,none (no actions),none
+zulip/python-zulip-api,failed,no_progress,1,0,n/a,321.4,16,77241,38,2,18,15,3,low,conda_fallback

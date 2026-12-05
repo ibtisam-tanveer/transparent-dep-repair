@@ -63,7 +63,7 @@ from repair_tool.diagnose import _find_exception_line
 from repair_tool import era as era_module
 from repair_tool import levers as levers_module
 from repair_tool.localmods import find_local_module
-from evaluation import envbench_check, envbench_source
+from evaluation import envbench_check, envbench_source, run_log
 from evaluation.runtime_reasons import classify_runtime_reason
 from repair_tool.proc import REGISTRY_ENV, reap_registered, run_group
 from repair_tool.runtime import DEFAULT_PLATFORM, docker_available, remove_container
@@ -974,9 +974,13 @@ def main() -> int:
              "isolated in its own clone + subprocess). Start small (2-4) and confirm the LLM "
              "backend doesn't just serialize/degrade under concurrent load before raising it",
     )
+    parser.add_argument(
+        "--no-run-log", action="store_true",
+        help="do not add this run to docs/RUN_LOG.md (its session times are still recorded next to the results)",
+    )
     args = parser.parse_args()
 
-    run(
+    run_logged(args, lambda: run(
         failures_csv=args.failures_csv,
         results_dir=args.results_dir,
         sample=args.sample,
@@ -996,8 +1000,40 @@ def main() -> int:
         container_scale=args.container_scale,
         levers_spec=args.levers,
         source_root=args.source_root,
-    )
+    ))
     return 0
+
+
+def run_logged(args, call) -> None:
+    """Run the evaluation with the session recorded (start, end, workers, commit, model as the server lists it) and
+    the run-log ledger updated afterwards. Nothing in the logging may stop or fail a run."""
+    def warn(what, exc):
+        print(f"warning: {what} failed ({type(exc).__name__}: {exc}); the run itself is unaffected", file=sys.stderr)
+
+    session = None
+    try:
+        session = run_log.start_session(args.results_dir, args.tag, args.workers, sys.argv[:])
+    except Exception as exc:  # noqa: BLE001
+        warn("recording the session start", exc)
+    outcome = "completed"
+    try:
+        call()
+    except KeyboardInterrupt:
+        outcome = "interrupted"
+        raise
+    except BaseException as exc:
+        outcome = f"failed: {type(exc).__name__}"
+        raise
+    finally:
+        try:
+            if session:
+                run_log.end_session(args.results_dir, args.tag, session, outcome)
+            results = os.path.join(args.results_dir, f"{args.tag}.jsonl")
+            default = os.path.abspath(args.results_dir) == os.path.abspath(DEFAULT_RESULTS_DIR)
+            if default and not args.no_run_log and os.path.exists(results):
+                run_log.add_run(results, args.results_dir)
+        except Exception as exc:  # noqa: BLE001
+            warn("updating the run log", exc)
 
 
 if __name__ == "__main__":

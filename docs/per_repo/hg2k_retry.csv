@@ -1,0 +1,3 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+hg2k/4110897,failed,no_progress,1,0,no,55.9,17,42129,unknown,unknown,3,0,3,low,none
+hg2k/6a9e5ef2921c0214eeeb,failed,no_progress,1,0,no,59.3,10,23450,unknown,unknown,2,0,2,low,interpreter_down

@@ -1,0 +1,2 @@
+repository,result,stop_reason,notebooks,notebooks_fixed,import_resolved,seconds,model_calls,tokens,missing_imports_start,missing_imports_end,actions,grounded,model_proposed,lowest_confidence,levers_used
+skrub-data/skrub,failed,no_progress,1,0,n/a,273.5,12,71721,105,5,14,14,0,medium,none
