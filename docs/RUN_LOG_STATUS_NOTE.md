@@ -34,5 +34,6 @@ Per-repository files (`docs/per_repo/`): `pilot_docker_v4`, `pilot_host_v3`, `hg
 
 ## Not done / not tested
 - Reading the model list from the live server (`GET /models`) is tested only with a fake response.
-- `tests.test_run_log` is not yet in `.github/workflows/tests.yml`.
+- `tests.test_run_log` runs in `.github/workflows/tests.yml`; the check against the real saved runs is skipped there,
+  because the raw results are local only.
 - `code/evaluation/samples/demo_one.csv` (4 December, input of the `demo_live` run) is untracked and not part of this task.
