@@ -280,6 +280,41 @@ class HarnessHook(Workspace):
         self.assertEqual((start["model_host"], start["model_version"]), ("models.invalid", "model list not readable (OSError)"))
 
 
+class ReplaySession(Workspace):
+    """A run without a model (the EnvBench replay) gets the same start/end record, with no model fields to fill."""
+
+    def start(self, **details):
+        with mock.patch.object(rl.urllib.request, "urlopen", side_effect=AssertionError("no server may be contacted")), \
+                mock.patch.dict(os.environ, {"OPENAI_API_KEY": "sk-secret-fake", "KISTE_API_TOKEN": "kiste-secret-fake"}):
+            session = rl.start_replay_session(self.results, "replay_t", ["envbench_replay.py", "run"], details)
+        return session, rl.read_jsonl(os.path.join(self.results, "replay_t.sessions.jsonl"))
+
+    def test_start_records_time_commit_command_and_what_the_caller_observed(self):
+        session, events = self.start(image_id="sha256:abc", workers=2, container_timeout_s=600)
+        e = events[0]
+        self.assertEqual((e["event"], e["kind"], e["session_id"]), ("start", "replay", session))
+        self.assertEqual((e["image_id"], e["workers"], e["container_timeout_s"]), ("sha256:abc", 2, 600))
+        self.assertTrue(e["git_commit"] and e["time"].endswith("+00:00"))
+        self.assertEqual(e["argv"], ["envbench_replay.py", "run"])
+
+    def test_model_fields_say_not_applicable_instead_of_unknown(self):
+        _, events = self.start()
+        self.assertTrue(all(events[0][k].startswith("not applicable") for k in ("model", "model_host", "model_version")))
+
+    def test_no_key_reaches_the_log_and_no_server_is_contacted(self):
+        _, events = self.start()  # urlopen is patched to fail the test if it is called
+        text = json.dumps(events)
+        for secret in ("sk-secret-fake", "kiste-secret-fake"):
+            self.assertNotIn(secret, text)
+
+    def test_end_closes_the_session_so_a_wall_clock_can_be_derived(self):
+        session, _ = self.start()
+        rl.end_session(self.results, "replay_t", session, "completed")
+        events = rl.read_jsonl(os.path.join(self.results, "replay_t.sessions.jsonl"))
+        self.assertEqual([e["event"] for e in events], ["start", "end"])
+        self.assertEqual(events[1]["outcome"], "completed")
+
+
 class Annotations(unittest.TestCase):
     def test_every_quoted_sentence_is_really_in_the_file_it_cites(self):
         ann = rl.load_annotations()

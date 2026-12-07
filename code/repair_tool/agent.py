@@ -50,7 +50,7 @@ import sys
 import tempfile
 from dataclasses import dataclass, field
 
-from . import agent_tools, levers
+from . import agent_tools, credentials, levers
 from . import diagnose as diagnose_module
 from .venv_manager import get_fresh_venv_python, get_fresh_workspace_copy, get_venv_python, get_workspace_copy
 
@@ -392,7 +392,8 @@ def agent_repair(
     # auth layer correctly rejected with 401. Whichever token is the most
     # specific override present wins; OPENAI_API_KEY is the fallback for
     # when only the default OpenAI path is configured.
-    api_key = os.environ.get("KISTE_API_TOKEN") or os.environ.get("OPENAI_API_KEY")
+    # Chosen by the server's host (credentials.py), so the kiste token is never sent to another server (e.g. SAIA).
+    api_key = credentials.api_key_for(AGENT_BASE_URL)
     if not api_key:
         return AgentResult(target=path, fixed=False, error=_API_KEY_MISSING_MESSAGE)
 

@@ -681,7 +681,8 @@ def server_model_info(model: str, base_url: str, api_key: str) -> str:
     """What the endpoint itself reports about the requested model (OpenAI-compatible GET /models), as recorded text."""
     if not base_url:
         return ""
-    request = urllib.request.Request(base_url.rstrip("/") + "/models", headers={"Authorization": f"Bearer {api_key}"})
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    request = urllib.request.Request(base_url.rstrip("/") + "/models", headers=headers)
     with urllib.request.urlopen(request, timeout=10) as response:
         listed = json.load(response).get("data") or []
     for entry in listed:
@@ -699,7 +700,8 @@ def start_session(results_dir: str, tag: str, workers: int, argv: list[str]) -> 
     base_url = os.environ.get("OPENAI_BASE_URL") or ""
     model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
     try:
-        version = server_model_info(model, base_url, os.environ.get("OPENAI_API_KEY", ""))
+        from repair_tool import credentials  # the same key, chosen by the same host rule, as the model calls use
+        version = server_model_info(model, base_url, credentials.api_key_for(base_url))
     except Exception as exc:  # noqa: BLE001 - a missing model list must never stop a run
         version = f"model list not readable ({type(exc).__name__})"
     event = {
@@ -708,6 +710,26 @@ def start_session(results_dir: str, tag: str, workers: int, argv: list[str]) -> 
         "git_changed": changed[:50], "model": model, "model_host": urllib.parse.urlsplit(base_url).hostname or "",
         "model_version": version, "argv": argv,
     }
+    _append(results_dir, tag, event)
+    return session_id
+
+
+def start_replay_session(results_dir: str, tag: str, argv: list[str], details: dict | None = None) -> str:
+    """Session start for a run that makes NO model calls (the EnvBench replay): when, which commit of this project (and
+    whether files under code/ were uncommitted), the command, plus whatever `details` the caller observed (image id,
+    pyright version, timeouts ...). The model fields say "not applicable" -- they are not unknown, there is no model.
+    Never reads a key, never contacts a server."""
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    session_id = f"{now.isoformat()}-{os.getpid()}"
+    head = _git("rev-parse", "HEAD")
+    changed = [line for line in _git("status", "--porcelain", "--untracked-files=all", "--", "code").splitlines() if line]
+    event = {
+        "event": "start", "session_id": session_id, "time": now.isoformat(), "kind": "replay",
+        "git_commit": (head[:7] + (f" + {len(changed)} uncommitted file(s) under code/" if changed else "")) if head else "",
+        "git_changed": changed[:50], "model": "not applicable (no model calls)", "model_host": "not applicable",
+        "model_version": "not applicable", "argv": argv,
+    }
+    event.update(details or {})
     _append(results_dir, tag, event)
     return session_id
 

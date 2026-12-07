@@ -14,6 +14,7 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from . import credentials
 from .diagnose import Diagnosis
 
 try:
@@ -159,7 +160,7 @@ def request_fix(diagnosis: Diagnosis, code: str, error_text: str) -> LLMFixSugge
     # LLM_SETUP_kiste.md: KISTE_API_TOKEN checked first -- see agent.py's
     # matching comment for the real bug this ordering fixes (a .env with
     # both vars set sent the wrong key to the wrong backend).
-    api_key = os.environ.get("KISTE_API_TOKEN") or os.environ.get("OPENAI_API_KEY")
+    api_key = credentials.api_key_for(OPENAI_BASE_URL)  # by the server's host; see credentials.py
     if not api_key:
         return LLMFixSuggestion(error=_API_KEY_MISSING_MESSAGE, model=OPENAI_MODEL, temperature=TEMPERATURE)
 

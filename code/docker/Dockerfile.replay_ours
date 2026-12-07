@@ -1,0 +1,17 @@
+# The image the tool itself ran in (Dockerfile.envbench), adjusted ONLY so that EnvBench's own evaluation wrapper can
+# run in it for the replay (evaluation/envbench_replay.py): `jq` (the wrapper counts missing imports with it) and the
+# working directory /data/project (the wrapper uses relative paths, and EnvBench's image has WORKDIR /data/project),
+# and it runs as root like EnvBench's image does (the wrapper's `chmod -R 777 .` fails on a mounted checkout otherwise;
+# the in-place run used the non-root user mambauser -- a stated difference).
+# Nothing else changes, so the replay in "our image" differs from the replay in theirs by the image alone.
+#
+# Build (once):  docker build --platform linux/amd64 -f docker/Dockerfile.replay_ours \
+#                  -t repair-tool-replay-ours:1-linux-amd64 docker/
+FROM repair-tool-runtime-envbench:1-linux-amd64
+
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends jq \
+ && rm -rf /var/lib/apt/lists/* \
+ && mkdir -p /data/project
+WORKDIR /data/project
