@@ -40,6 +40,7 @@ The thesis investigates the following research questions. Table~\ref{tab:rqs} sh
 % They differ from the vision document of June 2026, where RQ2 is transparency, RQ3 asks whether transparency costs effectiveness or efficiency
 % (compared with a repair-only baseline) and RQ4 is trust. The scope question (new RQ2) emerged from the pilot evaluation. The overhead question is
 % not answered by any measurement in the repository and has therefore been dropped here -- confirm this with the advisor.
+% Author's decision 2026-12-08: keep these four; the cost of transparency is reported descriptively (Chapters 4 and 6).
 
 \begin{table}[ht]
   \centering
@@ -51,7 +52,7 @@ The thesis investigates the following research questions. Table~\ref{tab:rqs} sh
     \hline
     RQ1 & Effectiveness of the repair on notebooks & Chapter~\ref{ch:evaluation} \\
     RQ2 & Share of failures that dependency repair can address & Chapters~\ref{ch:background} and~\ref{ch:evaluation} \\
-    RQ3 & Transparent, provenance-tagged repair decisions & Chapters~\ref{ch:approach} and~\ref{ch:implementation} \\
+    RQ3 & Transparent, provenance-tagged repair decisions & Chapters~\ref{ch:approach}, \ref{ch:implementation} and~\ref{ch:evaluation} \\
     RQ4 & Effect of explanations on developer trust & Future work (Chapter~\ref{ch:conclusion}) \\
     \hline
   \end{tabular}
@@ -64,11 +65,11 @@ The thesis makes the following contributions.
 \begin{enumerate}
   \item \textbf{A transparent repair tool for notebooks.} An agentic repair system for Python notebooks and repositories. An \ac{LLM} agent calls a small set of tools to run the project, diagnose the error, look up package metadata, install packages, edit code and verify the result; the model proposes, and only re-execution accepts (Chapter~\ref{ch:approach}).
   \item \textbf{A two-axis provenance model.} Every repair step is labelled along two axes: how the decision was \emph{grounded} (package-registry metadata, deterministic check, or model proposal) and whether it was \emph{verified} by execution. Together, the axes yield a confidence level and a human-readable repair report (Chapter~\ref{ch:approach}).
-  \item \textbf{A characterisation of the failures.} A cause-based taxonomy of dependency failures and a measurement of how much of a sample of real notebook failures lies within the reach of dependency repair (Chapters~\ref{ch:background} and~\ref{ch:evaluation}). In a pilot of 26 notebooks, roughly two thirds of the failures that could be examined were not package problems at all.
+  \item \textbf{A characterisation of the failures.} A cause-based taxonomy of dependency failures and a measurement of how much of a sample of real notebook failures lies within the reach of dependency repair (Chapters~\ref{ch:background} and~\ref{ch:evaluation}). In a pilot of 26 notebooks, all drawn from failures labelled as dependency-related, roughly two thirds of those that could be examined turned out not to be package problems (about half if failing shell commands are counted as dependency problems).
   \item \textbf{An execution layer and an evaluation harness.} A reproducible runtime for repairs, including a container option, and a harness that records for each notebook why it failed and what the tool did (Chapter~\ref{ch:implementation}). Building it surfaced an engineering finding on Apple-Silicon machines: under the Rosetta emulation used by Docker, a process that holds a ZeroMQ context cannot start any child process, which silently breaks Jupyter-kernel-based tooling.
-  \item \textbf{An honest, small-scale evaluation.} Of the 25 notebooks that could be examined, the tool repaired one; this corresponds to 1 of 9--13 genuine package problems, depending on how borderline cases are counted. Six optional repair levers raised this to 2 of 13 on the same 13 in-scope notebooks (four of the 13 were not re-run with the levers). These numbers are too small to support a rate and are reported with their caveats (Chapter~\ref{ch:evaluation}).
+  \item \textbf{An evaluation on three collections, reported with its limits.} Of the 25 notebooks that could be examined, the tool repaired one; this corresponds to 1 of 9--13 genuine package problems, depending on how borderline cases are counted. Six optional repair levers raised this to 2 of 13 on the same 13 in-scope notebooks (four of the 13 were not re-run with the levers). These numbers are too small to support a rate. On a sample of 400 single-file scripts of the HG2.9K benchmark, the tool resolves the imports of 33.0\,\% (19.2\,\% run to the end), level with the oldest of the published tools compared and below the newer ones. On the 329 Python repositories of EnvBench it passes 104 (31.6\,\%) when its own environment is checked, and 103 of these passes survive an approximate replay in the benchmark's image; model and budget differ from those of the published results (Chapter~\ref{ch:evaluation}).
 \end{enumerate}
-% TODO: author to confirm -- numbers in contribution 3 and 5 are taken from PILOT_SUMMARY.md and LEVERS_RESULTS.md in the repository (code/); re-check them against those files after any further runs.
+% TODO: author to confirm -- numbers in contribution 3 and 5 are taken from PILOT_SUMMARY.md, LEVERS_RESULTS.md, HG2K_RESULTS.md, ENVBENCH_RESULTS.md and ENVBENCH_REPLAY_RESULTS.md in the repository (code/); re-check them against those files after any further runs.
 
 The contribution is deliberately \emph{not} a new agent architecture, nor a record-breaking success rate. Agentic and hybrid designs already exist in recent work, and competing with large agent systems on success rate is not the aim. The contribution is the application to scientific notebooks, the treatment of transparency as a first-class output, in the form of a structured, provenance-based confidence for every fix, and the measurement of how much of the problem is in scope for such a tool.% TODO: author to confirm the positioning (framing taken from docs/THESIS_DIRECTION_for_supervisor.md).
 
@@ -76,15 +77,16 @@ The motivation for combining classical and \ac{LLM} techniques comes from the li
 
 \section{Scope and Non-Goals}\label{sec:scope}
 
-The thesis concerns \emph{dependency failures of Python notebooks and scripts}: missing or incompatible packages, interpreter versions, and code that uses an \ac{API} which a newer library version removed. The following are outside its scope.
+The thesis concerns \emph{dependency failures of Python notebooks, scripts and repositories}: missing or incompatible packages, interpreter versions, and code that uses an \ac{API} which a newer library version removed. The following are outside its scope.
 
 \begin{itemize}
   \item Failures caused by missing data, hard-coded local paths, external programs or ordinary bugs in the author's own code. The tool detects and reports them, but it does not attempt to fix them (Chapter~\ref{ch:evaluation} quantifies their share).
-  \item Software with its own test suite as the success criterion, and the construction of environments for arbitrary repositories at scale.
-  \item A study with human participants (RQ4) and a comparison against the tools of the literature on a common benchmark.
-  \item Claims of statistical generality. The evaluation is a pilot on a small sample with one language model, one random seed and one machine.
+  \item A project's own test suite as the success criterion. For whole repositories, success means that all imports resolve, not that the software behaves correctly.
+  \item A study with human participants (RQ4).
+  \item A controlled comparison with the tools of the literature. Their published results on shared benchmarks are set next to those of this thesis, but the tools are not re-run.
+  \item Claims of statistical generality. The notebook evaluation is a small pilot; the benchmark runs are larger, but all use one language model, one random seed and one machine, and each headline figure comes from a single run.
 \end{itemize}
 
 \section{Structure of the Thesis}\label{sec:structure}
 
-Chapter~\ref{ch:background} explains what a dependency configuration is, how it decays, why notebooks are especially fragile, and introduces the failure taxonomy. Chapter~\ref{ch:related-work} reviews classical, \ac{LLM}-based and agentic approaches and derives the research gap. Chapter~\ref{ch:approach} presents the concept: the agent loop, its tools, verification by execution and the provenance model. Chapter~\ref{ch:implementation} describes the implementation, including interpreter provisioning, the container runtime and the evaluation harness. Chapter~\ref{ch:evaluation} reports the dataset, the pilot results, the scope finding, the worked examples and the threats to validity. Chapter~\ref{ch:conclusion} summarises the findings and outlines future work. The appendices contain usage notes and the measured data.
+Chapter~\ref{ch:background} explains what a dependency configuration is, how it decays, why notebooks are especially fragile, and introduces the failure taxonomy. Chapter~\ref{ch:related-work} reviews classical, \ac{LLM}-based and agentic approaches and derives the research gap. Chapter~\ref{ch:approach} presents the concept: the agent loop, its tools, verification by execution and the provenance model. Chapter~\ref{ch:implementation} describes the implementation, including interpreter provisioning, the container runtime and the evaluation harness. Chapter~\ref{ch:evaluation} evaluates the tool on scientific notebooks and two benchmarks, reports the scope finding, the provenance of the repairs and their cost, and discusses the threats to validity. Chapter~\ref{ch:conclusion} summarises the findings and outlines future work. The appendices contain usage notes and the measured data.
