@@ -35,7 +35,8 @@ Key fix (`repair_tool/credentials.py`, used by `agent.py`, `llm.py`, `run_log.py
 ## Not done / limits
 - Only the 104 passes were replayed; failures count as failures (a lower bound).
 - One replay per repository; no variance. PyPI/conda state on 2026-12-06 matters (conda not date-limited).
-- Not added to `.github/workflows/tests.yml`: the three new test modules.
+- The three new test modules run in `.github/workflows/tests.yml`; the check against the real saved run is skipped
+  there, because the raw results are local only.
 - The SAIA-readiness items (launcher preflight reads only `.env`; dirty-tree flag from the untracked `demo_one.csv`; response `model` /
   `system_fingerprint` capture; signal handling) are **not** done; only the key bug and the replay record were.
 - The replay runs are not rows of `docs/RUN_LOG.md` (they are not repair runs); their records are in the gitignored results folder.
