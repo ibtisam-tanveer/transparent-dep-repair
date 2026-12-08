@@ -5,6 +5,11 @@ Samuel, MSc Web Engineering / TUC). The tool repairs broken Python
 dependency configurations — in notebooks and whole repositories — and
 explains every decision it makes, rather than just applying a fix silently.
 
+## Read the thesis
+
+**[Thesis as PDF](thesis/thesis.pdf)** (work in progress, 9 December 2026). Drafted so far: Chapter 1 (Introduction),
+Chapter 3 (State of the Art) and Chapter 6 (Evaluation). The other chapters and the abstract are still to be written.
+
 - `code/` — implementation (transparent dependency repair); see
   [`code/README.md`](code/README.md) for the full build, phase by phase
 - `docs/` — notes, meeting minutes, documentation
@@ -31,7 +36,8 @@ Example transparency reports are in
 
 ## Where things are
 
-- **Thesis:** `thesis/` (LaTeX sources in `thesis/content/`, bibliography in `thesis/references.bib`). The thesis is a work in progress.
+- **Thesis:** `thesis/` (LaTeX sources in `thesis/content/`, bibliography in `thesis/references.bib`, compiled
+  [PDF](thesis/thesis.pdf)). After changing the sources, rebuild the PDF with `make` in `thesis/` and commit it with them.
 - **Evaluation results:** one write-up per dataset, each with its method, limits and open points:
   [`code/ENVBENCH_RESULTS.md`](code/ENVBENCH_RESULTS.md) (EnvBench, Python subset),
   [`code/HG2K_RESULTS.md`](code/HG2K_RESULTS.md) (HG2.9K gists) and the earlier pilot and notebook evaluations listed in
