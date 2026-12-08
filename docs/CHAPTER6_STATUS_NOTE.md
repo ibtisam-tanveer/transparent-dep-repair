@@ -26,12 +26,9 @@ excerpt, what the labels do not say); 6.7 cost, including the transparency-overh
 - **Transparency cost** is stated as "negligible by design", explicitly not as a measurement.
 - **Model build:** the chapter says it cannot be established.
 
-## Chapter 1 now disagrees with Chapter 6 (not edited)
-- Section 1.5 lists "a comparison against the tools of the literature on a common benchmark" and "environments for
-  arbitrary repositories at scale" as out of scope, and calls the evaluation a pilot with one seed. Chapter 6 reports
-  HG2.9K and EnvBench.
-- Contribution 5 mentions only the pilot.
-- The research-question table maps RQ3 to Chapters 4 and 5 only; Chapter 6 also answers it.
+## Chapter 1
+The points where it disagreed with Chapter 6 (scope and non-goals, contributions, research-question table, thesis
+structure) were fixed on 2026-12-09 (commit `7386779`).
 
 ## Depends on chapters not yet written
 Chapter 6 refers to the cause taxonomy "of Chapter 2" and to grounding and verification "introduced in Chapter 4".
