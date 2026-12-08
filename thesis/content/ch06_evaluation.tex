@@ -1,2 +1,379 @@
 \chapter{Evaluation}\label{ch:evaluation}
-% TODO: draft this chapter (not yet written).
+% Rule for this chapter: every number comes from a results file of the repository, named in a "Source:" comment, or
+% carries a "TODO verify" comment.
+
+This chapter evaluates the tool on three collections of Python code: notebooks that accompany biomedical publications, single-file scripts for which earlier tools have published results, and whole repositories of an environment-setup benchmark. It addresses how effectively the tool repairs real scientific notebooks (RQ1), what share of their failures dependency repair can address at all (RQ2), and what the recorded provenance of the repairs shows (RQ3). The question whether this information helps developers (RQ4) is not studied.
+
+\section{Experimental Setup}\label{sec:eval-setup}
+% Source: code/PILOT_SUMMARY.md, code/LEVERS_RESULTS.md, code/HG2K_RESULTS.md Sect. 3, code/ENVBENCH_RESULTS.md Sect. 3,
+% the <tag>.meta.json settings of the runs, docs/RUN_LOG.md, docs/RUN_METADATA_STATUS_NOTE.md.
+
+All runs reported here use one language model, \texttt{Qwen3.6-35B-A3B-MLX-8bit}, an open-weights model served by a university server through an OpenAI-compatible interface, with the sampling temperature set to zero. % TODO verify: add a citation for the model (no bibliography entry yet).
+The server does not reveal which build of the model answers: its responses repeat the requested name and carry no system fingerprint. This was checked after the runs, so the exact build behind them cannot be established. A temperature of zero did not make the runs deterministic (Section~\ref{sec:eval-envbench-variance}).
+
+The agent loop and the model calls run on the host. Every action that executes code runs in a Docker container for \texttt{linux/amd64}, which is emulated on the Apple-Silicon machine used for all runs. A random seed of 42 fixes the samples and the order in which items are processed; it does not control the answers of the model.
+
+Besides its baseline behaviour, the tool has optional repair strategies, here called \emph{levers}. Six of them are used in this chapter:
+\begin{itemize}
+  \item \emph{downgrade}: search progressively older releases of a package and re-run the project after each;
+  \item \emph{conda fallback}: retry through conda when pip cannot build a package;
+  \item \emph{system dependencies}: provide known system components, for example the R language, through conda;
+  \item \emph{interpreter step-down}: rebuild the environment on an older Python version;
+  \item \emph{bounded fallback}: before giving up, point the model to an option it has not tried, at most three times;
+  \item \emph{code forward}: consider migrating the code to the current \ac{API} of a library instead of only installing an older version.
+\end{itemize}
+Further levers that resolve all packages as of a past date were switched off in all runs reported here; the baseline does, however, limit an installation without a version bound to releases that existed at the repository's last commit. Table~\ref{tab:eval-budgets} lists the settings. Every run stops an item after three steps without progress. The reproducibility record of all runs, including aborted and invalid ones, is the run log in the project repository (\texttt{docs/RUN\_LOG.md}).
+
+\begin{table}[ht]
+  \centering
+  \caption{Settings of the evaluation runs. The time budget includes the factor of three that compensates for emulation.}
+  \label{tab:eval-budgets}
+  \small
+  \begin{tabular}{@{}lrlrr@{}}
+    \hline
+    Run & Items & Levers & Tool-call limit & Time budget per item \\
+    \hline
+    Notebook pilot & 26 notebooks & none & 30 & 30 min \\
+    Lever experiment & 9 notebooks & six & 30 & 30 min \\
+    HG2.9K sample & 400 scripts & six & 30 & 30 min \\
+    EnvBench (Python) & 329 repositories & six & 150 & 60 min \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Datasets and Metrics}\label{sec:eval-data}
+% Source: code/dataset/NOTES_2023.md, code/HG2K_RESULTS.md Sect. 1 and 5, code/ENVBENCH_RESULTS.md Sect. 1, 2 and 5.
+
+\paragraph{Scientific notebooks (primary).}
+The notebooks come from the 2023 re-run of the study by Samuel and Mietchen \cite{samuel2024computational}. In its database, 9{,}101 executions raised an exception, spread over 1{,}282 repositories. Each was labelled with the cause taxonomy of Chapter~\ref{ch:background} from the stored error text: 6{,}588 as a missing dependency (category~A), 94 as a removed or changed \ac{API} (C), 85 as a version conflict (D) and 2{,}150 as not a dependency failure (E); a further 184 were excluded. Moved or renamed imports (B) cannot be told apart from missing modules in the stored data, so none carries that label. This collection is the primary one because it is real scientific code.
+
+\paragraph{HG2.9K (secondary).}
+HG2.9K is the hard subset of Gistable \cite{horton2018gistable}: 2{,}891 single-file scripts (\emph{gists}) that still fail with an import error after a naive resolution of their dependencies \cite{horton2019dockerizeme}. Several earlier tools report results on it, which allows a comparison. It is evaluated here on a seeded random sample of 400 gists.
+
+\paragraph{EnvBench (tertiary).}
+The Python part of EnvBench consists of 329 repositories, each pinned to one commit, that the benchmark's own deterministic setup script could not configure \cite{eliseeva2025envbench}. All 329 are evaluated. It tests repository scale, with declared dependency files and build steps, which is the setting the tool was built for.
+
+\paragraph{Metrics.}
+Three definitions of success are used. \emph{Strict} success means that the program runs to the end with exit code zero. \emph{Import-resolved} success, the criterion of earlier work on gists, means that no import failure remains; later runtime errors and time-outs are allowed, whereas a syntax error never counts, because the imports are then not reached. The \emph{EnvBench metric} asks whether the static type checker pyright reports no unresolved import (\texttt{reportMissingImports}). The denominator is always the whole sample: an item that could not be run counts as a failure unless stated otherwise. Intervals are 95\,\% intervals, by Wilson's method for the two larger collections and exact for the small pilot.
+
+\section{Scientific Notebooks: Scope and Repair}\label{sec:eval-notebooks}
+% Source: code/PILOT_SUMMARY.md (final runs pilot_docker_v4 and pilot_host_v3), code/LEVERS_RESULTS.md,
+% code/HG2K_RESULTS.md Sect. 6.2 and 7. Anchoring figures as verified for Chapter 1.
+
+The two studies cited in Chapter~\ref{ch:introduction} show how large the problem is. Pimentel et al.\ found that 24.11\,\% of attempted notebook executions ran without errors \cite{pimentel2019large}. In the study of Samuel and Mietchen, 10{,}388 notebooks had all declared dependencies installed and were re-run, and 1{,}203 of them ran without any error \cite{samuel2024computational}.
+
+The pilot takes 26 notebooks from 26 different repositories: 18 with a confirmed missing dependency and four candidates each of categories C and D (the data contain no confirmed case of these two). The selection matters for what follows: \emph{all 26 were drawn from failures that the stored data mark as dependency-related}. No notebook of category~E was sampled. The pilot is therefore not a random sample of all failing notebooks. One repository could not be cloned, which leaves 25 notebooks.
+
+\subsection{Why the notebooks fail (RQ2)}\label{sec:eval-scope}
+
+Table~\ref{tab:eval-pilot} shows how the 25 notebooks ended in the container run, according to the last failing execution.
+
+\begin{table}[ht]
+  \centering
+  \caption{Outcome of the 25 notebooks of the pilot that could be examined (container run).}
+  \label{tab:eval-pilot}
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+    Outcome & Notebooks & Share \\
+    \hline
+    Repaired & 1 & 4\,\% \\
+    Package or version problem, not repaired & 8 & 32\,\% \\
+    Missing data, network or time limit & 9 & 36\,\% \\
+    Failing shell command or external program & 4 & 16\,\% \\
+    Other error in the code & 3 & 12\,\% \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Only 9 of the 25 notebooks (36\,\%) turned out to be a Python package problem. The other 16, roughly two thirds, ended on missing data, external programs, the network or time limit, or errors in the author's code. The figure depends on how the four shell-command failures are counted. The original study's data treat such an error as dependency-related; counted that way, 13 of 25 notebooks (52\,\%) are package-related. A second run directly on the host gave 28\,\% and 44\,\% for the two ways of counting.
+
+This result needs to be read with care. It rests on 25 notebooks, on the error of the last run, which cannot show whether a longer time limit would have led further, and on a sample restricted to failures already marked as dependency-related. Whether such a large share of non-dependency failures is a property of scientific notebooks in particular is an \emph{open question}. HG2.9K cannot settle it: its scripts were selected because they fail on an import, so it cannot show the natural rate of other failures. It does show that failures other than failing imports also appear in simple single-file scripts (70 of 400 gists end on such a runtime error), so the problem may be general rather than specific to notebooks.
+
+\subsection{How many are repaired (RQ1)}\label{sec:eval-pilot-repair}
+
+The tool, without levers, repaired \textbf{one} of the 25 notebooks. Of the package problems it attempted, this is 1 of 9 as the run classified them, or 1 of 13 when the four shell-command notebooks are counted as in scope. With so few cases no success rate is meaningful: the interval for 1 of 9 reaches from about 0.3\,\% to 48\,\%. The run directly on the host repaired none of 11.
+
+The one repair, in the notebook \texttt{modulome\_mtb}, installed \texttt{pymodulon==0.2.1}. The package name was confirmed in the registry and the notebook ran afterwards, so the action carries the confidence label \emph{high}.
+
+The eight package problems that were not repaired show where the baseline falls short. One needs a commercially licensed toolkit. Among the others are version bounds that were not old enough, a wrongly guessed Python version, a missing system component (the R language) and packages that could not be built; for two the cause is unclear or probably lies in the code or data. In all eight the tool stopped because the same error kept returning.
+
+The nine package-problem notebooks were run again with the six levers. The number repaired rose from one to two, that is, from 1 of 13 to 2 of 13 in-scope notebooks (the four shell-command notebooks were not re-run). The interval for 2 of 13 is about 2\,\% to 45\,\%. The additional repair, \texttt{h5n1-cambodia}, is a chain of three steps: install R through conda, search older releases of \texttt{rpy2}, and replace the removed call \texttt{DataFrame.from\_csv} with \texttt{read\_csv} in the code. With all six levers, or all but the interpreter step-down, this notebook was repaired in 3 of 3 runs, against 0 of 4 runs without levers. The provision of system components is necessary for it; the contribution of the other levers could not be separated with so few runs. The levers also cost more: 172 instead of 122 model calls for the nine notebooks.
+
+\section{HG2.9K: Single-File Scripts}\label{sec:eval-hg2k}
+% Source: code/HG2K_RESULTS.md Sect. 4-9 (run hg2k_main with hg2k_retry).
+
+Of the 400 gists, 398 were attempted; two exceeded the context window of the model and count as failures. A static check shows that 144 gists (36\,\%) are written in Python~2, that is, they do not parse as Python~3. The tool targets Python~3.
+
+\begin{table}[ht]
+  \centering
+  \caption{Success on the 400 sampled gists of HG2.9K. ``No edit'' counts successes without a change to the script itself.}
+  \label{tab:eval-hg2k-rates}
+  \begin{tabular}{@{}lrrrr@{}}
+    \hline
+    Criterion & Gists & Rate & 95\,\% interval & No edit \\
+    \hline
+    Strict (runs to the end) & 77 & 19.2\,\% & 15.7--23.4\,\% & 51 \\
+    Import-resolved & 132 & 33.0\,\% & 28.6--37.8\,\% & 72 \\
+    No import error left (sensitivity) & 144 & 36.0\,\% & 31.4--40.8\,\% & -- \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The third row follows the wording of the earlier tools most literally; it is higher than the import-resolved rate because the latter also counts a final error that the tool itself classifies as a dependency failure, such as a removed library attribute, as unresolved. Of the 77 gists that run to the end, 7 ran without any action, 44 were repaired through the environment alone and 26 with an edit of the code. Of the others, 145 still fail on an import, 99 end with a syntax error, 70 with another runtime error, 5 exceed the time limit, for 2 the final state was not observed, and 2 were not run.
+
+The language version separates the sample clearly (Table~\ref{tab:eval-hg2k-py}). The seven strict successes on Python~2 gists all required code edits.
+
+\begin{table}[ht]
+  \centering
+  \caption{HG2.9K sample split by the static Python~2 flag.}
+  \label{tab:eval-hg2k-py}
+  \begin{tabular}{@{}lrrr@{}}
+    \hline
+    Stratum & Gists & Strict & Import-resolved \\
+    \hline
+    Parses as Python 3 & 256 & 27.3\,\% & 43.8\,\% \\
+    Python 2 syntax & 144 & 4.9\,\% & 13.9\,\% \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Comparison with earlier tools}\label{sec:eval-hg2k-comparison}
+
+Table~\ref{tab:eval-hg2k-comparison} places the result next to published figures on the same dataset. None of the earlier tools was re-run for this thesis.
+
+\begin{table}[ht]
+  \centering
+  \caption{Published results on HG2.9K and the result of this thesis. The figures are not measured under identical conditions (see text). Percentages for the rows ``measured by PLLM'' and for PLLM are computed from the published counts.}
+  \label{tab:eval-hg2k-comparison}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\linewidth}rr@{}}
+    \hline
+    Tool and source of the figure & Gists & Rate \\
+    \hline
+    pipreqs, as run in \cite{ye2022pyego} & 297 of 2{,}891 & 10.27\,\% \\
+    DockerizeMe \cite{horton2019dockerizeme} & 892 of 2{,}891 & 30.85\,\% \\
+    PyEGo \cite{ye2022pyego} & 1{,}334 of 2{,}891 & 46.14\,\% \\
+    ReadPyE, as measured by PLLM \cite{bartlett2025lastdependency} & 1{,}365 of 2{,}891 & 47.22\,\% \\
+    PLLM, one run \cite{bartlett2025lastdependency} & about 1{,}440 of 2{,}891 & about 49.8\,\% \\
+    PLLM, ten runs combined \cite{bartlett2025lastdependency} & 1{,}583 of 2{,}891 & 54.76\,\% \\
+    \hline
+    This tool, import-resolved & 132 of 400 & 33.0\,\% \\
+    This tool, strict & 77 of 400 & 19.2\,\% \\
+    \hline
+  \end{tabular}
+\end{table}
+% TODO verify: ReadPyE's own HG2.9K figure (Cheng et al., TSE 2024) was not accessible; only PLLM's measurement is given.
+% TODO verify: that PLLM's 1,583 is the aggregate of the ten runs is inferred from the paper's text, not stated in those words.
+
+On the import-resolved criterion the tool is \textbf{level with DockerizeMe and below the three newer tools}. The published figure of DockerizeMe lies inside the interval of this tool, so no difference is demonstrated; the gap to PyEGo, ReadPyE and PLLM is 13 to 22 percentage points. No record is claimed.
+
+The comparison is indicative, not controlled:
+\begin{itemize}
+  \item The earlier tools were run on all 2{,}891 gists, this tool on a random sample of 400.
+  \item The criteria differ in detail, and so do the environments: this tool works in a Python~3.11 container and may edit the code, which the others do not.
+  \item The runs took place years apart. Packages have since left the Python Package Index; DockerizeMe itself resolved 888 instead of 892 gists when PyEGo's authors re-ran it \cite{ye2022pyego}.
+  \item PLLM's best figure combines ten runs; the figure of this tool comes from one run.
+\end{itemize}
+
+Much of the gap is connected with the Python version. PyEGo's successes under Python 3.8 and 3.9 amount to 27.9\,\% of all gists \cite{ye2022pyego}; the successes of this tool on gists that parse as Python~3 amount to 28.0\,\% of its sample. The rest of PyEGo's lead comes from the 528 gists that it solves with Python~2.7. This is an observation across numbers of different kinds, not a controlled comparison.
+
+Many of the gists that still lack a module need one that no package index can provide. By their names, the most frequent ones belong to applications that embed Python (for example Sublime Text, IDA, Maya or Blender), to old graphical toolkits, or to the Python~2 standard library. This classification is by name only.
+
+\section{EnvBench: Whole Repositories}\label{sec:eval-envbench}
+% Source: code/ENVBENCH_RESULTS.md Sect. 2, 4-6 and 9 (envbench_py_main with envbench_py_retry).
+
+EnvBench counts a repository as configured when, after its setup, pyright reports no unresolved import. To reuse the repair loop unchanged, this check is placed in the repository as the single file to be repaired, with pyright version 1.1.414; the agent may not edit it. The check is applied to the environment that the tool built, which is called \emph{in-place} scoring below. A first attempt with a limit of 30 tool calls was stopped after 22 repositories and discarded, because the limit counts tool calls rather than model turns; all repositories were then run with a limit of 150.
+
+The tool passes \textbf{104 of 329 repositories (31.6\,\%)}: 96 after repair and 8 without any action. For reference, the 95\,\% interval is 26.8--36.8\,\%; it does not cover the variation between runs. Of the 225 repositories that do not pass, 178 still have third-party imports unresolved, 43 have only imports of the repository's own or generated modules left, which no installation can fix, 3 fail for other reasons and 1 could not be run.
+
+The tool reduces the problem more often than it finishes it. On the 323 repositories with a count before and after, the number of unresolved imports fell in 254, and its median fell from \textbf{53 to 2}. Yet 95 of the 224 attempted failures end with five or fewer unresolved imports, while a pass requires zero. The pass rate falls with the size of the initial problem (Table~\ref{tab:eval-envbench-size}). In 49 of the failures the tool installed nothing at all.
+
+\begin{table}[ht]
+  \centering
+  \caption{EnvBench: pass rate by the number of unresolved imports at the start (three repositories have no starting count).}
+  \label{tab:eval-envbench-size}
+  \begin{tabular}{@{}lrrr@{}}
+    \hline
+    Unresolved imports at the start & Repositories & Passed & Share \\
+    \hline
+    0 & 8 & 8 & 100\,\% \\
+    1--10 & 42 & 24 & 57\,\% \\
+    11--50 & 104 & 40 & 38\,\% \\
+    51--200 & 97 & 22 & 23\,\% \\
+    more than 200 & 75 & 9 & 12\,\% \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Relation to the published results}\label{sec:eval-envbench-paper}
+
+The best Python result in the EnvBench paper is 22 of 329 repositories (6.69\,\%), obtained by an agent with shell access using GPT-4o; its other five configurations reach between 2.74\,\% and 5.47\,\% \cite{eliseeva2025envbench}. The figure of 31.6\,\% \textbf{is not a like-for-like win} over these results:
+\begin{itemize}
+  \item The paper scores a setup \emph{script} that is replayed in a fresh container of the benchmark's image; in-place scoring is more forgiving. Section~\ref{sec:eval-replay} addresses this difference.
+  \item The model, the agent and the budget differ: an open-weights model with up to 150 tool calls against GPT-4o with 30 iterations.
+  \item Eight repositories pass here without any action, although the benchmark's own script could not configure them.
+  \item The tool was run once, and the paper does not state how many runs its figures rest on.
+\end{itemize}
+
+\subsection{Variation between runs}\label{sec:eval-envbench-variance}
+% Source: code/ENVBENCH_RESULTS.md Sect. 10A.
+
+Two follow-up experiments measure how much a repetition would change the result. First, 47 repositories on which the tool had installed nothing were attempted again. Two now passed and 21 ended with fewer unresolved imports, but 23 again did nothing and one did not run. Giving up early is thus partly chance. Counting the two new passes would give at most 106 of 329 (32.2\,\%); this is an upper bound, since only failures were repeated.
+
+Second, 30 repositories, chosen to cover the different outcomes and not at random, were run three more times. The runs passed 8, 7 and 8 of them, against 8 in the main run. Seven repositories passed all three times, 21 never, and 2 sometimes; one repository that passed in the main run passed in none of the three. The number of passes was therefore stable, at 7 to 8 across four runs, although the number of unresolved imports of individual repositories varied strongly. These counts on small samples are not an interval for all 329 repositories. The headline figure remains 104.
+
+\subsection{Replay validation}\label{sec:eval-replay}
+% Source: code/ENVBENCH_REPLAY_RESULTS.md.
+
+To remove the difference in scoring, each of the 104 passes was rewritten as a setup script: the interpreter, the declared dependency files and the agent's installations in their order. The scripts were run from scratch through the benchmark's own evaluation code in its published image. This is an \textbf{approximate reconstruction, not an exact replay}: the versions that the declared installations had resolved to, their indirect dependencies and the success of each single installation had not been recorded. Installations with pip were limited to releases that existed at the end of the original run; installations through conda, and those of one repository on an old interpreter, could not be limited in this way.
+
+\begin{table}[ht]
+  \centering
+  \caption{EnvBench under different scoring. Repositories that failed in place were not replayed and count as failures.}
+  \label{tab:eval-replay}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth}rr@{}}
+    \hline
+    Scoring & Passed & of 329 \\
+    \hline
+    EnvBench paper, best configuration \cite{eliseeva2025envbench} & 22 & 6.69\,\% \\
+    This tool, in place & 104 & 31.61\,\% \\
+    This tool, scripts replayed in the tool's own image\textsuperscript{a} & 103 & 31.31\,\% \\
+    This tool, scripts replayed in EnvBench's image & 103 & 31.31\,\% \\
+    The same, counting only repositories finished within 600\,s & 97 & 29.48\,\% \\
+    \hline
+  \end{tabular}
+
+  \smallskip
+  \textsuperscript{a}\,After one re-run, with a longer limit, of two repositories that had run out of time.
+\end{table}
+
+\textbf{103 of the 104 passes survive} in EnvBench's image. The exception is the repository \texttt{flask-security}. It fails because the wrapper of the benchmark creates a folder named \texttt{build\_output} inside the repository, after which the packaging tool can no longer tell which folder is the package. This is a property of the wrapper and appears in both images. The only pass that had involved a code edit succeeds with and without the edit, and the eight repositories that need no action also pass in the benchmark's image.
+
+Two checks support the result. A control script that creates the interpreter but installs nothing fails on all eight repositories tried, with between 87 and 636 unresolved imports, so the passes are not an artefact of a check that cannot fail. And although the benchmark does not fix the version of pyright, a side measurement with version 1.1.414 equalled the official count in all 96 repositories where it was obtained.
+
+Emulation is a threat here. The benchmark's harness does not enforce its 600\,s limit strictly, and six passes took between 664\,s and 1{,}227\,s; without them the figure is 29.48\,\%.
+
+The replay shows that the in-place scoring does not explain the distance to the published 6.69\,\%. What does explain it is not tested here. The comparison is now like-for-like in the \emph{scoring procedure} only; model, agent loop and budget still differ.
+
+\section{Transparency of the Repairs (RQ3)}\label{sec:eval-transparency}
+% Source: code/ENVBENCH_RESULTS.md Sect. 7, code/HG2K_RESULTS.md Sect. 6.5, code/PILOT_SUMMARY.md Sect. 3,
+% code/evaluation/examples/transparency/ (README.md, qiboteam__qibocal.md), code/repair_tool/agent.py.
+
+For every action that changes the environment or the code, the tool records two things, introduced in Chapter~\ref{ch:approach}. The \emph{grounding} states where the action came from: it is \emph{registry-grounded} if a lookup had resolved the package name before the installation, through an existence check against \ac{PyPI} or a short list of known aliases, or if the versions came from the release history there, and \emph{model-proposed} otherwise. The \emph{verification} states whether a passing check followed. A fixed table combines the two into a confidence label: registry-grounded and verified is \emph{high}, model-proposed and verified \emph{medium-high}, registry-grounded and unverified \emph{medium}, and model-proposed and unverified \emph{low}. This is a structured, provenance-based confidence, not a probability of correctness.
+
+Table~\ref{tab:eval-provenance} summarises the labels of the repaired items on the two larger collections.
+
+\begin{table}[ht]
+  \centering
+  \caption{Provenance of the repairs. Items that passed without any action are not included. The ``weakest label'' of an item is the lowest confidence among its actions.}
+  \label{tab:eval-provenance}
+  \begin{tabular}{@{}lrr@{}}
+    \hline
+     & EnvBench & HG2.9K \\
+    \hline
+    Repaired items & 96 & 70 \\
+    Fix actions & 717 & 162 \\
+    \quad registry-grounded & 633 (88\,\%) & 106 (65\,\%) \\
+    \quad model-proposed & 84 (12\,\%) & 56 (35\,\%) \\
+    Items with every action registry-grounded & 69 & 41 \\
+    \hline
+    Weakest label of the item: high & 61 & 26 \\
+    \quad medium-high & 11 & 2 \\
+    \quad medium & 12 & 24 \\
+    \quad low & 12 & 17 \\
+    \quad no labelled action & 0 & 1 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The share of registry-grounded actions depends on the kind of code. In repositories, most repairs are installations of known packages; in the gists, code edits are more frequent, and these are always model-proposed. Almost all gists with a weakest label of \emph{low} needed such an edit. In the notebook pilot, the single accepted repair was labelled \emph{high}; among all installations attempted in the container run, 40 were registry-grounded and 50 model-proposed, almost all of them unverified because nothing passed.
+
+\subsection{An example report}\label{sec:eval-qibocal}
+
+From the recorded data, without any further model call, the tool produces a report for each project that sorts the actions into those to \emph{definitely check}, those to \emph{be aware} of, and the rest. The repository \texttt{qibocal} is an instructive case. It passes, with the unresolved imports falling from 636 to 0 after 20 actions. The report nevertheless asks the reader to check two of them: the model's decision to lower the Python version, and its edit that wraps an import in \texttt{try}/\texttt{except}. Table~\ref{tab:eval-qibocal} shows an excerpt.
+
+\begin{table}[ht]
+  \centering
+  \caption{Excerpt of the transparency report for \texttt{qibocal} (4 of 20 actions). In total, 2 actions are marked ``definitely check'', 17 ``be aware'' and 1 is labelled high.}
+  \label{tab:eval-qibocal}
+  \small
+  \begin{tabular}{@{}rllll@{}}
+    \hline
+    No. & Action & Grounding & Verification & Confidence \\
+    \hline
+    1 & install \texttt{numpy==2.0.0} & registry & unverified & medium \\
+    11 & lower the Python version & model & unverified & low \\
+    12 & edit the code & model & unverified & low \\
+    20 & install \texttt{inotify==0.2.10} & registry & verified & high \\
+    \hline
+  \end{tabular}
+\end{table}
+
+The replay of Section~\ref{sec:eval-replay} showed that the edit was not needed for the repository to pass. One case, however, says nothing about how reliable the labels are in general.
+
+\subsection{What the labels do not say}\label{sec:eval-label-limits}
+
+Three limits follow from how the labels are produced. \emph{Registry-grounded} means that a lookup knows the name, not that it is the right package for the import. \emph{Verified} is given to all changes made since the previous check when a check passes, so it does not show which of them was needed. And \emph{unverified} does not mean wrong, only that no passing check followed; in \texttt{qibocal}, 17 registry-grounded installations are unverified for this reason. The records are also not complete: two of the 20 actions of this report lack the package name.
+
+In answer to RQ3, the repair process can be made transparent by recording the source and the check of every action while it happens, and the result can be turned into a report that points a reader to the weakest steps. Whether the confidence labels agree with the actual correctness of the fixes has not been tested, and whether the report helps developers is the subject of RQ4; both remain future work.
+
+\section{Cost}\label{sec:eval-cost}
+% Source: docs/RUN_LOG.md and docs/run_log.csv (pilot_docker_v4, hg2k_headline, envbench_py_headline and their parts),
+% docs/RUN_LOG_STATUS_NOTE.md, code/HG2K_RESULTS.md Sect. 6.6, code/ENVBENCH_RESULTS.md Sect. 8.
+
+Table~\ref{tab:eval-cost} gives the effort per collection. The university server has no price per token, so no monetary cost is stated. Times are those of the individual item, including the emulated container.
+
+\begin{table}[ht]
+  \centering
+  \caption{Effort per collection; means per item in brackets, seconds as mean / median. The pilot did not record a time per notebook; its 26 notebooks took 51.9 minutes with two parallel workers, and cost is recorded for 25 of them.}
+  \label{tab:eval-cost}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \hline
+    Collection & Items & Model calls & Tokens & Seconds per item \\
+    \hline
+    Notebook pilot & 26 & 299 (12.0) & 1{,}176{,}266 (47{,}050.6) & not recorded \\
+    HG2.9K sample & 400 & 4{,}723 (11.8) & 15{,}099{,}144 (37{,}747.9) & 128 / 51 \\
+    EnvBench & 329 & 3{,}494 (10.6) & 15{,}767{,}673 (47{,}926.1) & 380 / 220 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+For HG2.9K and EnvBench, these are the figures of the reported results, in which a repeated attempt replaces the first one. The effort actually spent is slightly higher: 3{,}561 instead of 3{,}494 model calls for EnvBench, and 4{,}735 instead of 4{,}723 for HG2.9K. Unsuccessful items cost the most: an EnvBench repository that was repaired took 6.6 model calls on average, one that was not 12.8; for gists the figures are 7.9 and 12.9.
+
+\paragraph{The cost of transparency.}
+The overhead of the transparency described above is negligible \emph{by design}. No model call is made to produce a label or a report. The grounding of an action is read from lookups that the repair already performs, because the agent is instructed to confirm a package name before installing it. The verification is the same re-execution that decides whether a repair is accepted. The confidence label is a table lookup, and the report is generated afterwards from the stored records. This is an argument from the construction of the tool, not a measurement: the effort in Table~\ref{tab:eval-cost} is that of the whole repair, and no run without the recording was made to isolate its share.
+
+\section{Comparison with a Second Model}\label{sec:eval-saia}
+% TODO: SAIA model-comparison results. Not run yet (waiting for the API key). Plan: a small sample first, the same items and
+% seed as the runs above; compare success, per-item agreement, provenance/confidence and cost; record the exact model and
+% version. Do not fill in any figure before the run.
+
+\emph{This comparison has not been carried out yet.}
+
+\section{Threats to Validity}\label{sec:eval-threats}
+% Source: the "limits" / "caveats" sections of the results files named above.
+
+\paragraph{Non-determinism and single runs.}
+The model's answers vary between runs, and each headline result is one run with one seed and one model, whose exact build is unknown. The variation was measured only on parts of EnvBench (Section~\ref{sec:eval-envbench-variance}). In the notebook experiments, single notebooks changed their outcome between identical runs.
+
+\paragraph{Emulation and time limits.}
+All containers were emulated, which is slower than native execution and can turn a slow step into a failure. In the replay, time-outs were reported separately, and 29.48\,\% is the figure that counts only repositories finished in time. Emulation also caused false results during development: Jupyter kernels could not start child processes under it, which produced spurious time-outs in early pilot runs. These runs are superseded and not used.
+
+\paragraph{Reliability of the harness.}
+In one attempt, the connection to the model server was missing, every repository failed at its first model call, and the harness still reported no errors. These runs are marked invalid and were repeated; the script that starts the EnvBench runs now refuses to start without a reachable server.
+
+\paragraph{Reconstruction.}
+The replay rebuilds the setups from what was recorded and is not exact. It re-scores only the passes, once each.
+
+\paragraph{Selection and size.}
+The notebook pilot is small and drawn from failures marked as dependency-related. HG2.9K was evaluated on a sample. The limit on tool calls for EnvBench was raised after a first, discarded attempt. Several explanations of failures rest on module names alone.
+
+\paragraph{Comparability.}
+The comparisons with earlier tools are indicative, not controlled: datasets are shared, but environments, criteria, models, budgets and the state of the package index differ. ReadPyE is reported only as measured by others.
+% TODO verify: PLLM's threats-to-validity section has not been read in full; do not cite it before that.
+
+\section{Summary}\label{sec:eval-summary}
+
+On scientific notebooks the repair success is low: one of 25 without levers, and 2 of 13 in-scope notebooks with them (RQ1). Between about half and two thirds of the examined failures, depending on how shell commands are counted, were not package problems, although all had been marked as dependency-related; whether this holds for notebooks in general, or beyond notebooks, is open (RQ2). On HG2.9K the result is mid-table: level with DockerizeMe and below the newer tools. On EnvBench it passes 31.6\,\% in place, and the replay shows that this figure is not an artefact of in-place scoring, while the difference in model and budget to the published results remains. The contributions of this work therefore do not lie in a record success rate. They lie in the transparency of the repairs, which are labelled by source and verification (RQ3), and in the characterisation of what dependency repair can and cannot reach (RQ2).
