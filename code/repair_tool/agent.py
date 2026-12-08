@@ -50,7 +50,7 @@ import sys
 import tempfile
 from dataclasses import dataclass, field
 
-from . import agent_tools, credentials, levers
+from . import agent_tools, credentials, levers, served_model
 from . import diagnose as diagnose_module
 from .venv_manager import get_fresh_venv_python, get_fresh_workspace_copy, get_venv_python, get_workspace_copy
 
@@ -503,6 +503,7 @@ def _agent_repair_loop(
                 quota_exhausted=getattr(exc, "type", None) == "insufficient_quota",
             )
 
+        served_model.observe(response)
         llm_calls += 1
         usage = getattr(response, "usage", None)
         tokens = getattr(usage, "total_tokens", None) if usage is not None else None

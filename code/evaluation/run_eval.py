@@ -39,6 +39,7 @@ import json
 import os
 import random
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -58,6 +59,7 @@ from evaluation._repo_runner import (
 )
 from repair_tool import diagnose as diagnose_module
 from repair_tool import pypi
+from repair_tool import served_model
 from repair_tool.agent import DEFAULT_NO_PROGRESS_LIMIT, TraceStep
 from repair_tool.diagnose import _find_exception_line
 from repair_tool import era as era_module
@@ -1005,8 +1007,9 @@ def main() -> int:
 
 
 def run_logged(args, call) -> None:
-    """Run the evaluation with the session recorded (start, end, workers, commit, model as the server lists it) and
-    the run-log ledger updated afterwards. Nothing in the logging may stop or fail a run."""
+    """Run the evaluation with the session recorded (start, end, workers, commit, model as the server lists it and as
+    its responses report it) and the run-log ledger updated afterwards -- also when the run is stopped by SIGTERM or
+    SIGHUP. Nothing in the logging may stop or fail a run."""
     def warn(what, exc):
         print(f"warning: {what} failed ({type(exc).__name__}: {exc}); the run itself is unaffected", file=sys.stderr)
 
@@ -1015,6 +1018,46 @@ def run_logged(args, call) -> None:
         session = run_log.start_session(args.results_dir, args.tag, args.workers, sys.argv[:])
     except Exception as exc:  # noqa: BLE001
         warn("recording the session start", exc)
+    began = time.monotonic()
+    finished = []
+
+    def finish(outcome: str) -> None:
+        if finished:
+            return
+        finished.append(outcome)
+        try:
+            if session:
+                run_log.end_session(args.results_dir, args.tag, session, outcome, awake_s=time.monotonic() - began)
+            results = os.path.join(args.results_dir, f"{args.tag}.jsonl")
+            default = os.path.abspath(args.results_dir) == os.path.abspath(DEFAULT_RESULTS_DIR)
+            if default and not args.no_run_log and os.path.exists(results):
+                run_log.add_run(results, args.results_dir)
+        except Exception as exc:  # noqa: BLE001
+            warn("updating the run log", exc)
+
+    def stopped(signum, _frame):
+        if finished:
+            return  # already writing the end record; the process is about to exit anyway
+        signal.signal(signum, signal.SIG_DFL)
+        try:
+            finish(f"stopped by {signal.Signals(signum).name}")
+        finally:
+            os.kill(os.getpid(), signum)  # then end exactly as it would have without the record
+
+    watched = []
+    for name in ("SIGTERM", "SIGHUP"):
+        signum = getattr(signal, name, None)
+        # only where the default (die) applies: under nohup SIGHUP is ignored and must stay ignored
+        if signum is None or signal.getsignal(signum) != signal.SIG_DFL:
+            continue
+        try:
+            signal.signal(signum, stopped)
+            watched.append(signum)
+        except ValueError:  # not the main thread
+            break
+
+    previous_log = os.environ.get(served_model.ENV)
+    os.environ[served_model.ENV] = os.path.abspath(run_log.served_log_path(args.results_dir, args.tag))
     outcome = "completed"
     try:
         call()
@@ -1025,15 +1068,13 @@ def run_logged(args, call) -> None:
         outcome = f"failed: {type(exc).__name__}"
         raise
     finally:
-        try:
-            if session:
-                run_log.end_session(args.results_dir, args.tag, session, outcome)
-            results = os.path.join(args.results_dir, f"{args.tag}.jsonl")
-            default = os.path.abspath(args.results_dir) == os.path.abspath(DEFAULT_RESULTS_DIR)
-            if default and not args.no_run_log and os.path.exists(results):
-                run_log.add_run(results, args.results_dir)
-        except Exception as exc:  # noqa: BLE001
-            warn("updating the run log", exc)
+        finish(outcome)
+        for signum in watched:
+            signal.signal(signum, signal.SIG_DFL)
+        if previous_log is None:
+            os.environ.pop(served_model.ENV, None)
+        else:
+            os.environ[served_model.ENV] = previous_log
 
 
 if __name__ == "__main__":

@@ -6,11 +6,16 @@ cd "$(dirname "$0")/.."
 TAG="$1"; SAMPLE="$2"; WORKERS="$3"; shift 3
 # The model server is on the university network (VPN needed off campus). Without it every repository fails at its
 # first model call within seconds and the run "finishes" with only errors -- refuse to start instead.
-BASE_URL=$(grep -E '^OPENAI_BASE_URL=' .env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"'"'"'')
+# Same precedence as the tool: a variable already set in the shell (even empty) wins over .env.
+if [ -n "${OPENAI_BASE_URL+set}" ]; then
+  BASE_URL="$OPENAI_BASE_URL"
+else
+  BASE_URL=$(grep -E '^OPENAI_BASE_URL=' .env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"'"'"'')
+fi
 if [ -n "$BASE_URL" ]; then
   CODE=$(curl -sS -m 15 -o /dev/null -w '%{http_code}' "$BASE_URL" 2>/dev/null)
   if [ "$CODE" = "000" ] || [ -z "$CODE" ]; then
-    echo "model server not reachable ($(echo "$BASE_URL" | sed -E 's#(https?://[^/]+).*#\1#')): connect the VPN, then start again" >&2
+    echo "model server not reachable ($(echo "$BASE_URL" | sed -E 's#(https?://[^/]+).*#\1#')): check the network (the university server needs the VPN), then start again" >&2
     exit 3
   fi
 fi

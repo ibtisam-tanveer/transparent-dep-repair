@@ -9,7 +9,7 @@ Outputs: docs/RUN_LOG.md, docs/run_log.csv, docs/per_repo/<tag>.csv. Nothing is 
 `run_eval.py` calls `start_session` / `end_session` / `add_run` around every run, so new runs record their own times.
 
 Where a value comes from, in this order: the run's own files (result rows, `<tag>.meta.json`, `<tag>.config.json`,
-`<tag>.sessions.jsonl`); then, for a few older runs, a figure quoted in a committed write-up, listed with the exact
+`<tag>.sessions.jsonl`, `<tag>.served_models.log`); then, for a few older runs, a figure quoted in a committed write-up, listed with the exact
 quote in `run_log_annotations.json` and marked "(write-up)" in the ledger. Otherwise "unknown".
 """
 
@@ -34,6 +34,7 @@ sys.path.insert(0, CODE)
 
 from evaluation import analyze_envbench as ae  # noqa: E402
 from evaluation import analyze_hg2k as ah  # noqa: E402
+from repair_tool import served_model  # noqa: E402
 
 UNKNOWN = "unknown"
 ROOT = os.path.dirname(CODE)
@@ -85,11 +86,15 @@ def tag_of(results_path: str, results_dir: str = RESULTS) -> str:
     return rel[: -len(".jsonl")] if rel.endswith(".jsonl") else rel
 
 
+# reports and the EnvBench replay's inputs and harness output: files in there are not evaluation runs
+_NOT_RUN_FOLDERS = ("transparency", "envbench_replay")
+
+
 def saved_tags(results_dir: str = RESULTS) -> list[str]:
     """Every run with a result file or a metadata file, including those in sub-folders such as invalid_no_llm_connection."""
     tags = set()
     for folder, dirs, files in os.walk(results_dir):
-        dirs[:] = [d for d in dirs if d != "transparency"]
+        dirs[:] = [d for d in dirs if d not in _NOT_RUN_FOLDERS]
         for name in files:
             for suffix in (".jsonl", ".meta.json"):
                 if name.endswith(suffix) and not name.endswith(".sessions.jsonl"):
@@ -259,6 +264,33 @@ def result_text(dataset: str, rows: list[dict], status: str) -> str:
 
 # ------------------------------------------------------------------ run metadata
 
+# what `server_model_info` / `start_session` write when the server's list told nothing: the session log keeps the reason,
+# the ledger says "unknown"
+_NO_VERSION = ("model list not readable", "model not in the server's list")
+SLEEP_NOTE_FROM_S = 60
+
+
+def served_log_path(results_dir: str, tag: str) -> str:
+    return os.path.join(results_dir, f"{tag}.served_models.log")
+
+
+def served_text(entries: list[dict]) -> str:
+    parts = []
+    for e in entries:
+        fingerprint = f"system_fingerprint {e['system_fingerprint']}" if e["system_fingerprint"] else "no system_fingerprint"
+        parts.append(f"{e['model'] or 'no model name'}, {fingerprint} ({e['responses']} responses)")
+    return "; ".join(parts)
+
+
+def model_version_text(served: list[dict], listed: str, covers: bool) -> str:
+    """What the responses reported, then what the server's model list said; "unknown" when there is neither."""
+    parts = []
+    if served:
+        parts.append("responses: " + served_text(served) + ("" if covers else " [not every session recorded]"))
+    if listed:
+        parts.append("server list: " + listed)
+    return " | ".join(parts) or UNKNOWN
+
 def parse_time(text: str):
     m = _ISO.search(str(text or ""))
     if not m:
@@ -322,7 +354,7 @@ def session_facts(sessions: list[dict], rows: list[dict]) -> dict:
     for key in ("workers", "git_commit", "model_version"):
         values = []
         for e in ordered:
-            if e.get(key) not in (None, "") and str(e[key]) not in values:
+            if e.get(key) not in (None, "") and str(e[key]) not in values and not str(e[key]).startswith(_NO_VERSION):
                 values.append(str(e[key]))
         if values and covers:
             facts[key] = " then ".join(values)
@@ -332,6 +364,8 @@ def session_facts(sessions: list[dict], rows: list[dict]) -> dict:
         facts["end"] = last
         facts["wall_clock_s"] = (last - began[0]).total_seconds()
         facts["active_s"] = sum(spans)
+        if all(ends[i].get("awake_s") is not None for i in starts):
+            facts["asleep_s"] = max(0.0, facts["active_s"] - sum(ends[i]["awake_s"] for i in starts))
     return facts
 
 
@@ -370,6 +404,8 @@ def build_run_row(tag: str, results_dir: str = RESULTS, annotations: dict | None
     notes = [ann.get("note", ""), note]
     if isinstance(n_sessions, int) and n_sessions > 1:
         notes.append(f"{n_sessions} sessions (paused/resumed); model and settings are those in the last session's metadata")
+    if facts.get("asleep_s", 0) >= SLEEP_NOTE_FROM_S:
+        notes.append(f"the computer was asleep for about {_num(round(facts['asleep_s']))} s of the active time")
     row = {
         "date": date,
         "end": facts["end"].isoformat() if "end" in facts else pick("end", None),
@@ -377,7 +413,8 @@ def build_run_row(tag: str, results_dir: str = RESULTS, annotations: dict | None
         "n_repos": len(records), "repos_not_run": sum(r["_skipped"] for r in records), "n_items": len(rows),
         "sessions": n_sessions,
         "model": meta.get("model") or UNKNOWN,
-        "model_version": facts.get("model_version") or UNKNOWN,
+        "model_version": model_version_text(served_model.summarize(served_log_path(results_dir, tag)),
+                                            facts.get("model_version", ""), facts.get("covers", False)),
         "runtime": setting("runtime"), "seed": setting("seed"), "sample": setting("sample"),
         "max_steps_per_file": setting("max_steps_per_file"), "per_file_budget_s": setting("per_file_budget_seconds"),
         "levers": setting("levers"),
@@ -688,6 +725,10 @@ def server_model_info(model: str, base_url: str, api_key: str) -> str:
     for entry in listed:
         if entry.get("id") == model:
             kept = {k: v for k, v in entry.items() if k in ("id", "created", "owned_by", "version", "root")}
+            # kiste (omlx) answers with the time of the request here: that is no date of the model, so leave it out
+            now = dt.datetime.now(dt.timezone.utc).timestamp()
+            if isinstance(kept.get("created"), (int, float)) and abs(now - kept["created"]) < 300:
+                del kept["created"]
             return json.dumps(kept, sort_keys=True)
     return f"model not in the server's list of {len(listed)}"
 
@@ -707,7 +748,8 @@ def start_session(results_dir: str, tag: str, workers: int, argv: list[str]) -> 
     event = {
         "event": "start", "session_id": session_id, "time": now.isoformat(), "workers": workers,
         "git_commit": (head[:7] + (f" + {len(changed)} uncommitted file(s) under code/" if changed else "")) if head else "",
-        "git_changed": changed[:50], "model": model, "model_host": urllib.parse.urlsplit(base_url).hostname or "",
+        "git_dirty": bool(changed), "git_changed": changed[:50], "model": model,
+        "model_host": urllib.parse.urlsplit(base_url).hostname or "",
         "model_version": version, "argv": argv,
     }
     _append(results_dir, tag, event)
@@ -734,9 +776,13 @@ def start_replay_session(results_dir: str, tag: str, argv: list[str], details: d
     return session_id
 
 
-def end_session(results_dir: str, tag: str, session_id: str, outcome: str) -> None:
+def end_session(results_dir: str, tag: str, session_id: str, outcome: str, awake_s: float | None = None) -> None:
+    """`awake_s` is the session's duration on the monotonic clock, which does not advance while the computer sleeps."""
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-    _append(results_dir, tag, {"event": "end", "session_id": session_id, "time": now.isoformat(), "outcome": outcome})
+    event = {"event": "end", "session_id": session_id, "time": now.isoformat(), "outcome": outcome}
+    if awake_s is not None:
+        event["awake_s"] = round(awake_s, 1)
+    _append(results_dir, tag, event)
 
 
 def _append(results_dir: str, tag: str, event: dict) -> None:

@@ -14,7 +14,7 @@ import os
 import re
 from dataclasses import dataclass, field
 
-from . import credentials
+from . import credentials, served_model
 from .diagnose import Diagnosis
 
 try:
@@ -200,5 +200,6 @@ def request_fix(diagnosis: Diagnosis, code: str, error_text: str) -> LLMFixSugge
         except Exception as exc:  # noqa: BLE001 - any SDK/network failure -> "no fix", never a crash
             return LLMFixSuggestion(error=f"LLM call failed: {exc}", model=OPENAI_MODEL, temperature=TEMPERATURE)
 
+    served_model.observe(response)
     content = response.choices[0].message.content or ""
     return _parse_response(content)
